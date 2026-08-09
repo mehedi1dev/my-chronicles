@@ -78,11 +78,11 @@ This project ships with the SEO groundwork already in place:
 - `src/components/ui/SEO.jsx` — sets a unique `<title>` and meta description per page (see it used at the top of each file in `src/pages`).
 - Routes are code-split with `React.lazy` so the initial JS payload is much smaller (better Core Web Vitals).
 
-**Before deploying**, replace every `https://your-domain.com` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your real domain, and add a real `og-image.png` (1200×630px) to `public/`.
+**Before deploying**, replace every `https://meetmehedi.com/` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your real domain, and add a real `og-image.png` (1200×630px) to `public/`.
 
 ### Getting found on Google — realistic next steps
 
-Good on-page SEO (what's already set up here) makes your site *eligible* to rank well, but it alone won't put you at #1 for competitive terms. What actually moves the needle, roughly in order of impact:
+Good on-page SEO (what's already set up here) makes your site _eligible_ to rank well, but it alone won't put you at #1 for competitive terms. What actually moves the needle, roughly in order of impact:
 
 1. **Submit your sitemap** in [Google Search Console](https://search.google.com/search-console) and request indexing for your homepage.
 2. **Get backlinks** — link to your site from GitHub, LinkedIn, Twitter/X, dev.to, Hashnode, and anywhere else you're active. Backlinks from other sites are the single biggest ranking factor.
@@ -91,3 +91,6 @@ Good on-page SEO (what's already set up here) makes your site *eligible* to rank
 5. **Keep Core Web Vitals fast** — this project's code-splitting and lightweight design already help here; run [PageSpeed Insights](https://pagespeed.web.dev) after deploying to check.
 6. **Use a custom domain** (not a subdomain of a free host) — it reads as more credible/permanent to Google and is easier to build backlinks toward.
 7. **Be patient** — new sites typically take weeks to months to get properly indexed and start ranking, even with everything done right.
+
+"name": "Mehedi",
+"alternateName": ["Mehedi Portfolio", "Mehedi Dev"],

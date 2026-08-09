@@ -13,7 +13,10 @@ import ContactPreview from "../components/sections/ContactPreview";
 export default function Home() {
   return (
     <>
-      <SEO title="Home" description="Mehedi — Full Stack Software Developer building products with React, .NET, and AI. Explore projects, skills, travels, and more." />
+      <SEO
+        title="Mehedi — Portfolio"
+        description="Mehedi's official portfolio — Full Stack Software Developer building products with React, .NET, and AI."
+      />
       <Hero />
       <About />
       <TechHighlights />
