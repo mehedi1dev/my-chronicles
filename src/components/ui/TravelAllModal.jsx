@@ -21,7 +21,7 @@ export default function TravelAllModal({ stories }) {
           <p className="font-display font-semibold">{s.title}</p>
           <div className="mt-1 flex flex-wrap gap-3 text-xs opacity-55">
             <span className="flex items-center gap-1"><MapPin size={11} /> {s.location}</span>
-            <span className="flex items-center gap-1"><CloudSun size={11} /> {s.weather}</span>
+            {s.weather && <span className="flex items-center gap-1"><CloudSun size={11} /> {s.weather}</span>}
           </div>
           <p className="mt-1.5 text-sm opacity-70">{s.experience}</p>
         </motion.div>

@@ -2,8 +2,25 @@
 // Travel stories are derived from `destinations` here (not stored twice) so
 // the interactive map and the stories carousel always share one source.
 import db from "../../db/travels.json";
+import { driveImage } from "../utils/driveImage";
 
-export const destinations = db.destinations;
+// "2022-01-16" -> "Jan 16, 2022". Parsed as a local date so it never shifts
+// a day because of the viewer's time zone.
+function formatVisit(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+// Oldest trip first; destinations without a visit date (wishlist) go last.
+export const destinations = db.destinations
+  .map((d) => ({
+    ...d,
+    date: d.visited && d.visitedOn ? formatVisit(d.visitedOn) : "Wishlist",
+    images: (d.images || []).map((url) => driveImage(url)),
+    memories: d.memories || [],
+  }))
+  .sort((a, b) => (a.visitedOn || "9999").localeCompare(b.visitedOn || "9999"));
+
 export const travelMotivations = db.travelMotivations;
 
 export const travelStories = destinations
@@ -11,11 +28,12 @@ export const travelStories = destinations
   .map((d) => ({
     id: `${d.id}-story`,
     title: d.storyTitle,
-    location: `${d.name}, ${d.country}`,
+    location: `${d.name}, ${d.area || d.country}`,
     date: d.date,
     weather: d.weather,
     experience: d.description,
-    memories: d.memories || [],
+    memories: d.memories,
+    images: d.images,
   }));
 
 // Quick stats + turning-point style "passport stamps" derived straight from

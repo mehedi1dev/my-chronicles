@@ -6,6 +6,14 @@ export default function TravelGallery({ destinations }) {
     .flatMap((d) => d.images.map((url, i) => ({ url, caption: `${d.name}, ${d.country}`, key: `${d.id}-${i}` })))
     .slice(0, 15);
 
+  if (photos.length === 0) {
+    return (
+      <p className="rounded-2xl border border-dashed border-current/15 py-12 text-center text-sm opacity-55">
+        📸 Photos from the trips are on their way — check back soon.
+      </p>
+    );
+  }
+
   return (
     <div className="columns-2 gap-3 sm:columns-3 lg:columns-4 [&>*]:mb-3">
       {photos.map((p, i) => (

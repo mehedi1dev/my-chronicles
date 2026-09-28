@@ -2,10 +2,14 @@
 // overlapping date ranges (e.g. a degree done alongside a job) render side
 // by side instead of stacking awkwardly.
 
-function toFraction(ym) {
+// Accepts "YYYY-MM" or a bare "YYYY". A bare year means January when it's a
+// start date and December when it's an end date, so "2018"–"2022" spans
+// the full years.
+function toFraction(ym, isEnd = false) {
   if (!ym) return null;
-  const [y, m] = ym.split("-").map(Number);
-  return y + (m - 1) / 12;
+  const [y, m] = String(ym).split("-").map(Number);
+  const month = m || (isEnd ? 12 : 1);
+  return y + (month - 1) / 12;
 }
 
 export function layoutJourney(events) {
@@ -16,7 +20,7 @@ export function layoutJourney(events) {
     .map((e) => ({
       ...e,
       startF: toFraction(e.start),
-      endF: e.end ? toFraction(e.end) : nowFraction + 0.4,
+      endF: e.end ? toFraction(e.end, true) : nowFraction + 0.4,
     }))
     .sort((a, b) => a.startF - b.startF);
 

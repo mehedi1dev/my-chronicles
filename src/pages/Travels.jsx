@@ -11,11 +11,11 @@ import { travelStories, destinations } from "../data/travels";
 export default function Travels() {
   return (
     <>
-      <SEO title="Travels" description="An interactive map, travel stories, and photo gallery from trips across Asia, the Middle East, and beyond." />
+      <SEO title="Travels" description="An interactive map, travel stories, and photo gallery from trips across Bangladesh — Sajek, Bandarban, Kaptai Lake, Cox's Bazar, and historic Sonargaon and Baliati." />
       <PageHero
         eyebrow="Travels"
         title="Coding from wherever the view is good"
-        subtitle="Mountains, coastlines, and the odd co-working space with excellent coffee."
+        subtitle="Hill tracts, old palaces, a big blue lake, and the world's longest sea beach."
         theme="travel"
       />
 

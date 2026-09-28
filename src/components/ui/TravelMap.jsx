@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { MapPin, Calendar, ArrowRight, ExternalLink, Globe2, Mountain, Waves, Droplet, CloudRain, Building2, ChevronDown } from "lucide-react";
+import { MapPin, Calendar, ExternalLink, Globe2, Mountain, Waves, Droplet, CloudRain, Building2, Landmark, FerrisWheel, ChevronDown, ImageOff } from "lucide-react";
 import { destinations } from "../../data/travels";
 import Modal from "./Modal";
 
@@ -12,7 +12,10 @@ import Modal from "./Modal";
 // falling back to a generic pin icon for anything not listed here.
 const CATEGORY_META = {
   mountain: { label: "Mountains", icon: Mountain },
-  sea: { label: "Sea", icon: Waves },
+  hills: { label: "Hills", icon: Mountain },
+  heritage: { label: "Heritage", icon: Landmark },
+  park: { label: "Theme park", icon: FerrisWheel },
+  sea: { label: "Sea & beach", icon: Waves },
   lake: { label: "Lake", icon: Droplet },
   waterfall: { label: "Waterfall", icon: CloudRain },
   city: { label: "City", icon: Building2 },
@@ -179,9 +182,11 @@ export default function TravelMap() {
               <span className="flex items-center gap-1"><Calendar size={12} /> {active.date}</span>
             </div>
             <h3 className="font-display text-xl font-semibold">{active.name}, {active.country}</h3>
-            <p className="mt-1 flex items-center gap-1.5 text-sm opacity-60">
-              {active.from} <ArrowRight size={12} /> {active.to}
-            </p>
+            {active.area && (
+              <p className="mt-1 flex items-center gap-1.5 text-sm opacity-60">
+                <MapPin size={12} /> {active.area}
+              </p>
+            )}
             <p className="mt-3 text-sm leading-relaxed opacity-80">{active.description}</p>
 
             <a
@@ -195,6 +200,11 @@ export default function TravelMap() {
             </a>
 
             <p className="mt-4 mb-2 font-mono text-xs uppercase tracking-wide opacity-50">Photos</p>
+            {active.images.length === 0 ? (
+              <div className="flex h-24 items-center justify-center gap-2 rounded-xl border border-dashed border-current/15 text-xs opacity-50">
+                <ImageOff size={14} /> Photos coming soon
+              </div>
+            ) : (
             <div
               className={`grid gap-2 ${
                 active.images.length <= 2
@@ -214,6 +224,7 @@ export default function TravelMap() {
                 />
               ))}
             </div>
+            )}
           </div>
         )}
       </Modal>

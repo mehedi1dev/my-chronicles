@@ -67,58 +67,20 @@
       "featured": false
     }
   ],
-  "educationTimeline": [
+  "education": [
     {
-      "year": "2019",
-      "title": "Started self-teaching web development",
-      "detail": "HTML, CSS, JavaScript fundamentals."
+      "id": "msc-mis",
+      "degree": "Master of Science in Management Information Systems",
+      "institution": "Daffodil International University",
+      "period": "2024",
+      "desc": "Added a management layer on top of engineering — how information systems, data and technology drive business decisions."
     },
     {
-      "year": "2020",
-      "title": "B.Sc. in Computer Science — began",
-      "detail": "Formal CS foundation alongside self-study."
-    },
-    {
-      "year": "2022",
-      "title": "First professional role",
-      "detail": "Frontend developer at an agency."
-    },
-    {
-      "year": "2023",
-      "title": "B.Sc. in Computer Science — completed",
-      "detail": "Graduated with focus on software engineering."
-    },
-    {
-      "year": "2024",
-      "title": "Began AI & Computer Vision specialization",
-      "detail": "Self-directed coursework in ML and CV."
-    },
-    {
-      "year": "2026",
-      "title": "Full Stack + AI Engineer",
-      "detail": "Merging both disciplines in production work."
-    }
-  ],
-  "onlineCourses": [
-    {
-      "name": "Deep Learning Specialization",
-      "provider": "DeepLearning.AI",
-      "status": "Completed"
-    },
-    {
-      "name": "Computer Vision Nanodegree",
-      "provider": "Udacity",
-      "status": "Completed"
-    },
-    {
-      "name": "Advanced React Patterns",
-      "provider": "Epic React",
-      "status": "Completed"
-    },
-    {
-      "name": "Machine Learning Engineering for Production",
-      "provider": "DeepLearning.AI",
-      "status": "In Progress"
+      "id": "bsc-cse",
+      "degree": "Bachelor of Science in Computer Science & Engineering",
+      "institution": "Bangladesh University of Business & Technology",
+      "period": "2018 — 2022",
+      "desc": "My foundation in computer science — programming, data structures, algorithms, databases and software engineering."
     }
   ],
   "books": [
@@ -145,34 +107,25 @@
   ],
   "certifications": [
     {
-      "name": "Microsoft Certified: Azure Developer Associate",
-      "category": "Cloud",
-      "year": "2025"
+      "id": "nextjs-react",
+      "name": "Next.js 15 & React - The Complete Guide",
+      "provider": "Udemy",
+      "year": null,
+      "status": "In progress"
     },
     {
-      "name": "AWS Certified Developer – Associate",
-      "category": "Cloud",
-      "year": "2024"
+      "id": "python-developer",
+      "name": "The Complete Python Developer",
+      "provider": "Udemy",
+      "year": "2024",
+      "status": "Completed"
     },
     {
-      "name": "Meta React Advanced Certificate",
-      "category": "Frontend",
-      "year": "2023"
-    },
-    {
-      "name": "TensorFlow Developer Certificate",
-      "category": "AI",
-      "year": "2025"
-    },
-    {
-      "name": "Node.js Application Development",
-      "category": "Backend",
-      "year": "2022"
-    },
-    {
-      "name": "PostgreSQL for Developers",
-      "category": "Databases",
-      "year": "2023"
+      "id": "web-hosting",
+      "name": "Web Hosting - Create And Host Your Website Online!",
+      "provider": "Udemy - Free Course",
+      "year": "2024",
+      "status": "Completed"
     }
   ],
   "games": {

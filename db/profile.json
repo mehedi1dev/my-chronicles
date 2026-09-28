@@ -25,19 +25,21 @@
       "suffix": "+"
     },
     {
-      "label": "Years coding",
-      "value": 6,
+      "label": "Years of experience",
+      "value": 3,
       "suffix": "+"
     },
     {
       "label": "Technologies",
-      "value": 24,
-      "suffix": ""
+      "value": 0,
+      "suffix": "",
+      "derive": "skillCount"
     },
     {
-      "label": "Countries visited",
-      "value": 9,
-      "suffix": ""
+      "label": "Places explored",
+      "value": 0,
+      "suffix": "",
+      "derive": "placesVisited"
     },
     {
       "label": "Repositories",
@@ -60,318 +62,87 @@
       "suffix": ""
     }
   ],
-  "techStack": [
-    {
-      "name": "React",
-      "category": "Frontend",
-      "status": "6 yrs experience"
-    },
-    {
-      "name": "Next.js",
-      "category": "Frontend",
-      "status": "6 yrs experience"
-    },
-    {
-      "name": "TypeScript",
-      "category": "Frontend",
-      "status": "4 yrs experience"
-    },
-    {
-      "name": "JavaScript",
-      "category": "Frontend",
-      "status": "6 yrs experience"
-    },
-    {
-      "name": "Node.js",
-      "category": "Backend",
-      "status": "6 yrs experience"
-    },
-    {
-      "name": "Express",
-      "category": "Backend",
-      "status": "6 yrs experience"
-    },
-    {
-      "name": "ASP.NET",
-      "category": "Backend",
-      "status": "4 yrs experience"
-    },
-    {
-      "name": "C#",
-      "category": "Backend",
-      "status": "4 yrs experience"
-    },
-    {
-      "name": "REST API",
-      "category": "Backend",
-      "status": "6 yrs experience"
-    },
-    {
-      "name": "SQL Server",
-      "category": "Database",
-      "status": "4 yrs experience"
-    },
-    {
-      "name": "PostgreSQL",
-      "category": "Database",
-      "status": "4 yrs experience"
-    },
-    {
-      "name": "MongoDB",
-      "category": "Database",
-      "status": "3 yrs experience"
-    },
-    {
-      "name": "Docker",
-      "category": "DevOps",
-      "status": "3 yrs experience"
-    },
-    {
-      "name": "Git",
-      "category": "DevOps",
-      "status": "6 yrs experience"
-    },
-    {
-      "name": "Azure",
-      "category": "Cloud",
-      "status": "2 yrs experience"
-    },
-    {
-      "name": "AWS",
-      "category": "Cloud",
-      "status": "2 yrs experience"
-    },
-    {
-      "name": "Python",
-      "category": "AI",
-      "status": "4 yrs experience"
-    },
-    {
-      "name": "TensorFlow",
-      "category": "AI",
-      "status": "Practicing"
-    },
-    {
-      "name": "OpenCV",
-      "category": "AI",
-      "status": "2 yrs experience"
-    },
-    {
-      "name": "Machine Learning",
-      "category": "AI",
-      "status": "Practicing"
-    },
-    {
-      "name": "Rust",
-      "category": "Backend",
-      "status": "Future target"
-    },
-    {
-      "name": "Kubernetes",
-      "category": "DevOps",
-      "status": "Future target"
-    }
-  ],
   "skillGroups": [
     {
       "id": "frontend",
       "title": "Frontend",
       "skills": [
-        {
-          "name": "React",
-          "years": 6,
-          "projects": 30,
-          "status": "6 yrs experience"
-        },
-        {
-          "name": "Next.js",
-          "years": 4,
-          "projects": 18,
-          "status": "6 yrs experience"
-        },
-        {
-          "name": "TypeScript",
-          "years": 4,
-          "projects": 22,
-          "status": "4 yrs experience"
-        },
-        {
-          "name": "TailwindCSS",
-          "years": 4,
-          "projects": 26,
-          "status": "6 yrs experience"
-        }
+        "React",
+        "JavaScript",
+        "TypeScript",
+        "Tailwind CSS",
+        "AntD",
+        "Redux"
       ]
     },
     {
       "id": "backend",
       "title": "Backend",
       "skills": [
-        {
-          "name": "Node.js / Express",
-          "years": 6,
-          "projects": 28,
-          "status": "6 yrs experience"
-        },
-        {
-          "name": "ASP.NET Core",
-          "years": 4,
-          "projects": 14,
-          "status": "4 yrs experience"
-        },
-        {
-          "name": "C#",
-          "years": 4,
-          "projects": 14,
-          "status": "4 yrs experience"
-        },
-        {
-          "name": "REST API Design",
-          "years": 6,
-          "projects": 35,
-          "status": "6 yrs experience"
-        }
+        "Node.js",
+        "Express",
+        ".NET Core",
+        "Microservices"
       ]
     },
     {
       "id": "database",
       "title": "Database",
       "skills": [
-        {
-          "name": "SQL Server",
-          "years": 5,
-          "projects": 16,
-          "status": "4 yrs experience"
-        },
-        {
-          "name": "PostgreSQL",
-          "years": 4,
-          "projects": 18,
-          "status": "4 yrs experience"
-        },
-        {
-          "name": "MongoDB",
-          "years": 4,
-          "projects": 15,
-          "status": "3 yrs experience"
-        }
+        "MongoDB",
+        "MS SQL Server",
+        "PostgreSQL"
       ]
     },
     {
-      "id": "cloud",
-      "title": "Cloud",
+      "id": "tools-devops",
+      "title": "Tools & DevOps",
       "skills": [
-        {
-          "name": "Azure",
-          "years": 3,
-          "projects": 9,
-          "status": "2 yrs experience"
-        },
-        {
-          "name": "AWS",
-          "years": 3,
-          "projects": 8,
-          "status": "2 yrs experience"
-        }
-      ]
-    },
-    {
-      "id": "ai",
-      "title": "AI",
-      "skills": [
-        {
-          "name": "Python",
-          "years": 5,
-          "projects": 20,
-          "status": "4 yrs experience"
-        },
-        {
-          "name": "TensorFlow",
-          "years": 2,
-          "projects": 6,
-          "status": "Practicing"
-        },
-        {
-          "name": "OpenCV",
-          "years": 2,
-          "projects": 7,
-          "status": "2 yrs experience"
-        },
-        {
-          "name": "Computer Vision",
-          "years": 2,
-          "projects": 6,
-          "status": "Practicing"
-        }
-      ]
-    },
-    {
-      "id": "devops",
-      "title": "DevOps",
-      "skills": [
-        {
-          "name": "Docker",
-          "years": 3,
-          "projects": 12,
-          "status": "3 yrs experience"
-        },
-        {
-          "name": "Git / GitHub Actions",
-          "years": 6,
-          "projects": 40,
-          "status": "6 yrs experience"
-        }
-      ]
-    },
-    {
-      "id": "tools",
-      "title": "Tools",
-      "skills": [
-        {
-          "name": "VS Code",
-          "years": 6,
-          "projects": 40,
-          "status": "6 yrs experience"
-        },
-        {
-          "name": "Postman",
-          "years": 5,
-          "projects": 30,
-          "status": "6 yrs experience"
-        },
-        {
-          "name": "Figma",
-          "years": 3,
-          "projects": 10,
-          "status": "Practicing"
-        }
+        "Git",
+        "GitHub",
+        "ClickUp",
+        "Figma",
+        "Docker"
       ]
     }
   ],
   "experience": [
     {
-      "year": "2024 — Now",
-      "role": "Senior Full Stack Engineer",
-      "org": "Independent / Freelance",
-      "desc": "Building AI-assisted web products end to end — from ASP.NET/Node APIs to React interfaces, with computer vision pipelines bolted on where it counts."
+      "id": "aml-senior",
+      "period": "2025 — Present",
+      "role": "Senior Executive, Software Development",
+      "org": "AML Media Group",
+      "desc": "Stepped up to a senior role on the same team — building and maintaining full-stack applications with React on the front end, Node.js/Express and .NET Core services on the back end, backed by MongoDB and MS SQL Server.",
+      "tech": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        ".NET Core",
+        "MS SQL Server"
+      ]
     },
     {
-      "year": "2022 — 2024",
-      "role": "Full Stack Developer",
-      "org": "Product Studio",
-      "desc": "Owned features across the stack for B2B SaaS tools; introduced TypeScript, CI pipelines and a component library."
+      "id": "aml-executive",
+      "period": "2023 — 2024",
+      "role": "Executive, Software Development",
+      "org": "AML Media Group",
+      "desc": "Started my professional career here — building web applications with React and JavaScript, Express APIs on top of MongoDB, and deploying to Azure.",
+      "tech": [
+        "React",
+        "JavaScript",
+        "Express",
+        "MongoDB",
+        "Azure"
+      ]
     },
     {
-      "year": "2020 — 2022",
-      "role": "Frontend Developer",
-      "org": "Agency Work",
-      "desc": "Shipped dozens of marketing sites and dashboards in React, focused on performance and motion design."
-    },
-    {
-      "year": "2019",
-      "role": "Started the journey",
-      "org": "Self-taught",
-      "desc": "Wrote the first 'Hello World', got hooked, never looked back."
+      "id": "bsc",
+      "period": "2018 — 2022",
+      "role": "B.Sc. in Computer Science & Engineering",
+      "org": "Bangladesh University of Business & Technology",
+      "desc": "Where it all started — programming fundamentals, data structures, algorithms, databases and software engineering.",
+      "tech": []
     }
   ],
   "currentlyLearning": [

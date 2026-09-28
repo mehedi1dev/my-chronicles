@@ -3,6 +3,10 @@ import { motion } from "framer-motion";
 const STATUS_COLOR = {
   "Future target": "var(--color-violet)",
   Practicing: "var(--color-coral)",
+  Frontend: "var(--color-teal)",
+  Backend: "var(--color-amber)",
+  Database: "var(--color-violet)",
+  "Tools & DevOps": "var(--color-coral)",
 };
 
 function colorFor(status) {

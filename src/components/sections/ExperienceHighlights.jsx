@@ -9,7 +9,7 @@ export default function ExperienceHighlights() {
         <SectionTitle eyebrow="Journey" title="A quick look at how I got here" />
         <div className="space-y-8">
           {experience.map((item, i) => (
-            <ExperienceCard key={item.year} item={item} index={i} isLast={i === experience.length - 1} />
+            <ExperienceCard key={item.id} item={item} index={i} isLast={i === experience.length - 1} />
           ))}
         </div>
       </div>

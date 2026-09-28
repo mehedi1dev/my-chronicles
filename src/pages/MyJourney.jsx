@@ -11,7 +11,7 @@ export default function MyJourney() {
       <PageHero
         eyebrow="My Journey"
         title="From lecture halls to production deploys"
-        subtitle="University, jobs, side quests, and the odd hobby that didn't quite stick — laid out chronologically, with overlapping chapters (like a Master's done alongside a full-time job) running side by side in matching colors."
+        subtitle="University, work, and everything in between — laid out chronologically, with overlapping chapters (like a Master's done alongside a full-time job) running side by side in matching colors."
         theme="education"
       />
 

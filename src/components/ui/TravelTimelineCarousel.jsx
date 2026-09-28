@@ -68,28 +68,36 @@ export default function TravelTimelineCarousel({ stories }) {
       <Modal open={!!active} onClose={() => setActive(null)}>
         {active && (
           <div>
-            <div
-              className="mb-5 flex h-40 w-full items-center justify-center rounded-2xl text-4xl"
-              style={{
-                background:
-                  "linear-gradient(135deg, color-mix(in srgb, var(--color-amber) 35%, transparent), color-mix(in srgb, var(--color-teal) 35%, transparent))",
-              }}
-            >
-              📸
-            </div>
+            {active.images?.[0] ? (
+              <img src={active.images[0]} alt={active.title} className="mb-5 h-40 w-full rounded-2xl object-cover" />
+            ) : (
+              <div
+                className="mb-5 flex h-40 w-full items-center justify-center rounded-2xl text-4xl"
+                style={{
+                  background:
+                    "linear-gradient(135deg, color-mix(in srgb, var(--color-amber) 35%, transparent), color-mix(in srgb, var(--color-teal) 35%, transparent))",
+                }}
+              >
+                📸
+              </div>
+            )}
             <h3 className="font-display text-xl font-semibold">{active.title}</h3>
             <div className="mt-2 flex flex-wrap gap-3 text-xs opacity-60">
               <span className="flex items-center gap-1"><MapPin size={12} /> {active.location}</span>
               <span className="flex items-center gap-1"><Calendar size={12} /> {active.date}</span>
-              <span className="flex items-center gap-1"><CloudSun size={12} /> {active.weather}</span>
+              {active.weather && <span className="flex items-center gap-1"><CloudSun size={12} /> {active.weather}</span>}
             </div>
             <p className="mt-4 text-sm leading-relaxed opacity-80">{active.experience}</p>
-            <p className="mt-4 font-mono text-xs uppercase tracking-wide opacity-50">Memories</p>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {active.memories.map((m) => (
-                <li key={m} className="rounded-full bg-current/5 px-3 py-1 text-xs opacity-70">{m}</li>
-              ))}
-            </ul>
+            {active.memories.length > 0 && (
+              <>
+                <p className="mt-4 font-mono text-xs uppercase tracking-wide opacity-50">Memories</p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {active.memories.map((m) => (
+                    <li key={m} className="rounded-full bg-current/5 px-3 py-1 text-xs opacity-70">{m}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         )}
       </Modal>

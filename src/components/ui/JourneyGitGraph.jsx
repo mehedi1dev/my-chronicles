@@ -21,11 +21,14 @@ function laneColor(lane) {
   return lane === 0 ? TRUNK_COLOR : BRANCH_COLORS[(lane - 1) % BRANCH_COLORS.length];
 }
 
+// Dates may be "YYYY-MM" or a bare "YYYY" — bare years render as just the year.
 function formatRange(start, end) {
   const fmt = (ym) => {
-    const [y, m] = ym.split("-").map(Number);
+    const [y, m] = String(ym).split("-").map(Number);
+    if (!m) return String(y);
     return new Date(y, m - 1).toLocaleDateString("en-US", { month: "short", year: "numeric" });
   };
+  if (end && fmt(start) === fmt(end)) return fmt(start);
   return `${fmt(start)}${end ? ` — ${fmt(end)}` : " — Present"}`;
 }
 
@@ -91,7 +94,7 @@ export default function JourneyGitGraph({ events }) {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-center gap-4 text-xs opacity-60">
-        {["work", "education", "life"].map((type) => {
+        {["work", "education", "life"].filter((type) => events.some((e) => e.type === type)).map((type) => {
           const Icon = TYPE_ICON[type];
           return (
             <span key={type} className="flex items-center gap-1.5 capitalize">
