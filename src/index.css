@@ -184,6 +184,27 @@ html:not(.dark) .glass {
 .animate-float {
   animation: float 7s ease-in-out infinite;
 }
+
+/* Hero orbit: a ring spins; each item on it counter-spins at the same speed so it
+   stays upright. Hovering the orbit pauses everything. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-cw,
+.orbit-ccw {
+  animation: orbit-spin var(--orbit-dur, 90s) linear infinite;
+}
+.orbit-ccw {
+  animation-direction: reverse;
+}
+.orbit-host:hover .orbit-cw,
+.orbit-host:hover .orbit-ccw,
+.orbit-host:focus-within .orbit-cw,
+.orbit-host:focus-within .orbit-ccw {
+  animation-play-state: paused;
+}
 .animate-float-slow {
   animation: float 11s ease-in-out infinite;
 }

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ALL_LINKS } from "../../data/socials";
 import { useT } from "../../i18n";
 
-// Fixed bar, bottom left (sm and up): GitHub, LinkedIn, Facebook, Email.
+// Fixed bar, bottom left (only on wide screens, where it can’t cover page content): GitHub, LinkedIn, Facebook, Email.
 export default function FloatingSocial() {
   const t = useT();
   return (
@@ -10,7 +10,7 @@ export default function FloatingSocial() {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.6, duration: 0.6 }}
-      className="fixed bottom-6 left-6 z-40 hidden flex-col items-center gap-2.5 sm:flex"
+      className="fixed bottom-6 left-6 z-40 hidden flex-col items-center gap-2.5 min-[1400px]:flex"
     >
       {ALL_LINKS.map(({ id, icon: Icon, href, label, labelBn, brand }) => (
         <a

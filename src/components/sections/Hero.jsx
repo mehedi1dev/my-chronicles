@@ -119,112 +119,15 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Right: signature element — terminal + boarding pass + visiting card */}
-        <div className="relative h-[430px] sm:h-[470px]">
-          <motion.div
-            initial={{ opacity: 0, y: 30, rotate: -2 }}
-            animate={{ opacity: 1, y: 0, rotate: -2 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="glass animate-float absolute left-0 top-0 w-[85%] max-w-sm rounded-2xl p-3.5 shadow-2xl"
-          >
-            <div className="mb-2.5 flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-              <span className="ml-2 font-mono text-[10px] opacity-50">profile.ts</span>
-            </div>
-            <div className="space-y-1 font-mono text-[13px] leading-relaxed">
-              {CODE_LINES.map((line, i) => (
-                <motion.p
-                  key={i}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.6 + i * 0.15 }}
-                  style={{ paddingLeft: line.indent * 16 }}
-                >
-                  <span style={{ color: line.indent ? "var(--tx-teal)" : "var(--tx-amber)" }}>
-                    {line.text}
-                  </span>
-                </motion.p>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* '</>' coding badge — blinking cursor, same treatment as the coffee mug */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="animate-float glass absolute -left-3 top-[108px] flex h-11 w-11 items-center justify-center rounded-full shadow-xl sm:top-[122px]"
-          >
-            <span className="font-mono text-xs font-bold" style={{ color: "var(--tx-teal)" }}>
-              &lt;/&gt;<span className="animate-blink" style={{ color: "var(--tx-amber)" }}>|</span>
-            </span>
-          </motion.div>
-
-          {/* Smaller animated coffee mug with rising steam */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="animate-float-slower glass absolute right-0 top-0 flex items-center justify-center rounded-full shadow-xl"
-            style={{ height: 92, width: 92 }}
-          >
-            <CoffeeMug size={50} />
-          </motion.div>
-
-          {/* Travel badge — gently banking plane */}
-          <motion.div
-            animate={{ rotate: [-8, 8, -8], y: [0, -6, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="glass absolute right-[88px] top-[78px] flex h-10 w-10 items-center justify-center rounded-full shadow-lg sm:top-[86px]"
-          >
-            <Plane size={16} style={{ color: "var(--tx-teal)" }} />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30, rotate: 3 }}
-            animate={{ opacity: 1, y: 0, rotate: 3 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="glass animate-float-slow absolute top-[108px] right-0 w-56 rounded-2xl p-4 shadow-2xl sm:top-[120px]"
-          >
-            <p className="font-mono text-[10px] uppercase tracking-widest opacity-50">{t("Boarding Pass", "বোর্ডিং পাস")}</p>
-            <div className="mt-2 flex items-center justify-between">
-              <div>
-                <p className="font-display text-lg font-semibold">DHK</p>
-                <p className="text-[10px] opacity-50">{t("Home", "বাড়ি")}</p>
-              </div>
-              <span className="opacity-40">✈</span>
-              <div className="text-right">
-                <p className="font-display text-lg font-semibold">???</p>
-                <p className="text-[10px] opacity-50">{t("Next stop", "পরের গন্তব্য")}</p>
-              </div>
-            </div>
-            <div className="mt-2 flex justify-between border-t border-dashed border-current/20 pt-1.5 text-[10px] opacity-50">
-              <span>{t("Seat: 4A", "সিট: 4A")}</span>
-              <span>{t("Gate: Curiosity", "গেট: কৌতূহল")}</span>
-            </div>
-          </motion.div>
-
-          {/* Game badge — controller pulse */}
-          <motion.div
-            animate={{ scale: [1, 1.12, 1] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            className="glass absolute left-[44%] top-[220px] flex h-10 w-10 items-center justify-center rounded-full shadow-lg sm:top-[240px]"
-          >
-            <Gamepad2 size={16} style={{ color: "var(--tx-violet)" }} />
-          </motion.div>
-
-          <VisitingCard />
-          <FunCard />
-        </div>
+        {/* Right: photo with the cards and badges orbiting around it */}
+        <HeroOrbit />
       </div>
 
       <motion.a
         href="#about"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-50"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 opacity-50 lg:block"
         aria-label={t("Scroll down", "নিচে স্ক্রল করুন")}
       >
         <ArrowDown size={20} />
@@ -262,7 +165,7 @@ function FunCard() {
       animate={{ opacity: 1, y: 0, rotate: 5 }}
       whileHover={{ rotate: 0, scale: 1.03 }}
       transition={{ duration: 0.8, delay: 0.65 }}
-      className="glass animate-float absolute bottom-0 right-0 w-52 overflow-visible rounded-t-2xl pb-3.5 shadow-2xl"
+      className="glass relative w-52 shrink-0 overflow-visible rounded-t-2xl pb-3.5 shadow-2xl"
       style={{
         clipPath:
           "polygon(0 0, 100% 0, 100% 90%, 93% 100%, 86% 88%, 79% 100%, 72% 88%, 65% 100%, 58% 88%, 51% 100%, 44% 88%, 37% 100%, 30% 88%, 23% 100%, 16% 88%, 9% 100%, 2% 88%, 0 96%)",
@@ -314,7 +217,7 @@ function VisitingCard() {
       animate={{ opacity: 1, y: 0, rotate: -4 }}
       whileHover={{ rotate: 0, scale: 1.03 }}
       transition={{ duration: 0.8, delay: 0.55 }}
-      className="glass animate-float-slow absolute bottom-0 left-2 z-30 w-56 rounded-2xl p-4 shadow-2xl sm:left-4"
+      className="glass relative w-56 shrink-0 rounded-2xl p-4 shadow-2xl"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -356,5 +259,189 @@ function VisitingCard() {
         </div>
       </div>
     </motion.div>
+  );
+}
+
+// ---------- Orbit: photo in the centre, cards on the outer ring, badges on the inner ring ----------
+
+function CodeCard() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, rotate: -2 }}
+      animate={{ opacity: 1, y: 0, rotate: -2 }}
+      whileHover={{ rotate: 0, scale: 1.03 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+      className="glass w-64 shrink-0 rounded-2xl p-3.5 shadow-2xl"
+    >
+      <div className="mb-2 flex items-center gap-1.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
+        <span className="ml-2 font-mono text-[10px] opacity-50">profile.ts</span>
+      </div>
+      <div className="space-y-0.5 font-mono text-[11px] leading-relaxed">
+        {CODE_LINES.map((line, i) => (
+          <motion.p key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 + i * 0.15 }} style={{ paddingLeft: line.indent * 14 }}>
+            <span style={{ color: line.indent ? "var(--tx-teal)" : "var(--tx-amber)" }}>{line.text}</span>
+          </motion.p>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+function PassCard() {
+  const t = useT();
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, rotate: 3 }}
+      animate={{ opacity: 1, y: 0, rotate: 3 }}
+      whileHover={{ rotate: 0, scale: 1.03 }}
+      transition={{ duration: 0.8, delay: 0.4 }}
+      className="glass w-52 shrink-0 rounded-2xl p-4 shadow-2xl"
+    >
+      <p className="font-mono text-[10px] uppercase tracking-widest opacity-50">{t("Boarding Pass", "বোর্ডিং পাস")}</p>
+      <div className="mt-2 flex items-center justify-between">
+        <div>
+          <p className="font-display text-lg font-semibold">DHK</p>
+          <p className="text-[10px] opacity-50">{t("Home", "বাড়ি")}</p>
+        </div>
+        <span className="opacity-40">✈</span>
+        <div className="text-right">
+          <p className="font-display text-lg font-semibold">???</p>
+          <p className="text-[10px] opacity-50">{t("Next stop", "পরের গন্তব্য")}</p>
+        </div>
+      </div>
+      <div className="mt-2 flex justify-between border-t border-dashed border-current/20 pt-1.5 text-[10px] opacity-50">
+        <span>{t("Seat: 4A", "সিট: 4A")}</span>
+        <span>{t("Gate: Curiosity", "গেট: কৌতূহল")}</span>
+      </div>
+    </motion.div>
+  );
+}
+
+const BADGES = [
+  {
+    id: "mug",
+    el: (
+      <span className="glass flex h-16 w-16 items-center justify-center rounded-full shadow-xl">
+        <CoffeeMug size={36} />
+      </span>
+    ),
+  },
+  {
+    id: "plane",
+    el: (
+      <motion.span animate={{ rotate: [-8, 8, -8] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="glass flex h-11 w-11 items-center justify-center rounded-full shadow-lg">
+        <Plane size={17} style={{ color: "var(--tx-teal)" }} />
+      </motion.span>
+    ),
+  },
+  {
+    id: "game",
+    el: (
+      <motion.span animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }} className="glass flex h-11 w-11 items-center justify-center rounded-full shadow-lg">
+        <Gamepad2 size={17} style={{ color: "var(--tx-violet)" }} />
+      </motion.span>
+    ),
+  },
+  {
+    id: "code",
+    el: (
+      <span className="glass flex h-11 w-11 items-center justify-center rounded-full shadow-xl">
+        <span className="font-mono text-xs font-bold" style={{ color: "var(--tx-teal)" }}>
+          &lt;/&gt;<span className="animate-blink" style={{ color: "var(--tx-amber)" }}>|</span>
+        </span>
+      </span>
+    ),
+  },
+];
+
+// Places children evenly on a ring of the given radius. The ring spins; each child
+// counter-spins so it stays upright. `dir` = "cw" | "ccw".
+function Ring({ radius, dir, duration, offset = 0, items, z }) {
+  const spin = dir === "cw" ? "orbit-cw" : "orbit-ccw";
+  const counter = dir === "cw" ? "orbit-ccw" : "orbit-cw";
+  return (
+    <div className={`pointer-events-none absolute inset-0 ${spin}`} style={{ "--orbit-dur": `${duration}s`, zIndex: z }}>
+      {items.map((item, i) => {
+        const a = offset + (360 / items.length) * i;
+        return (
+          <div key={item.id} className="absolute left-1/2 top-1/2" style={{ transform: `rotate(${a}deg) translateX(${radius}px) rotate(${-a}deg)` }}>
+            <div className="-translate-x-1/2 -translate-y-1/2">
+              <div className={`pointer-events-auto ${counter}`}>{item.el}</div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Portrait({ size }) {
+  const t = useT();
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.8 }}
+      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full p-1.5 shadow-2xl"
+      style={{ width: size, height: size, background: "conic-gradient(from 200deg, var(--color-amber), var(--color-teal), var(--color-violet), var(--color-amber))" }}
+    >
+      <img
+        src={portrait}
+        alt={t("S. M. Mehedi", "এস. এম. মেহেদী")}
+        width={size}
+        height={size}
+        fetchPriority="high"
+        className="h-full w-full rounded-full border-4 border-[var(--color-paper)] object-cover object-top dark:border-[var(--color-ink)]"
+        style={{ background: "var(--color-amber)" }}
+      />
+    </motion.div>
+  );
+}
+
+const OrbitPath = ({ radius }) => (
+  <span
+    aria-hidden="true"
+    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-current/15"
+    style={{ width: radius * 2, height: radius * 2 }}
+  />
+);
+
+function HeroOrbit() {
+  const cards = [
+    { id: "code", el: <CodeCard /> },
+    { id: "pass", el: <PassCard /> },
+    { id: "fun", el: <FunCard /> },
+    { id: "biz", el: <VisitingCard /> },
+  ];
+  return (
+    <>
+      {/* Desktop: full orbit — cards on the outer ring, badges on the inner ring */}
+      <div className="hidden h-[490px] items-center justify-center lg:flex xl:h-[600px]">
+        <div className="orbit-host relative h-[600px] w-[600px] shrink-0 scale-[0.8] xl:scale-100">
+          <OrbitPath radius={120} />
+          <OrbitPath radius={228} />
+          <Portrait size={150} />
+          <Ring radius={120} dir="ccw" duration={60} offset={20} items={BADGES} z={10} />
+          <Ring radius={228} dir="cw" duration={110} offset={225} items={cards} z={20} />
+        </div>
+      </div>
+
+      {/* Mobile / tablet: photo with the badge orbit, then the cards in a swipe row */}
+      <div className="lg:hidden">
+        <div className="orbit-host relative mx-auto h-[290px] w-[290px]">
+          <OrbitPath radius={112} />
+          <Portrait size={150} />
+          <Ring radius={112} dir="ccw" duration={50} offset={20} items={BADGES} z={10} />
+        </div>
+        <div className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto px-6 py-4">
+          {[cards[3], cards[0], cards[1], cards[2]].map((c) => (
+            <div key={c.id} className="snap-center">{c.el}</div>
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
