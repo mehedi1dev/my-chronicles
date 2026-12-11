@@ -16,29 +16,33 @@ function MottoDisc() {
   const tr = useT();
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % STEPS.length), 2200);
-    return () => clearInterval(t);
-  }, []);
+    const t = setTimeout(() => setI((n) => (n + 1) % STEPS.length), 2200);
+    return () => clearTimeout(t);
+  }, [i]); // restarts after a dot is clicked
   const step = STEPS[i];
 
   return (
     <div
       className="glass relative flex h-56 w-56 flex-col items-center justify-center overflow-hidden rounded-full shadow-2xl sm:h-64 sm:w-64"
-      role="img"
+      role="group"
       aria-label={tr.tr(profile, "tagline")}
     >
       {/* progress dots around the rim */}
       {STEPS.map((s, n) => {
         const angle = (n / STEPS.length) * 2 * Math.PI - Math.PI / 2;
         return (
-          <span
+          <button
+            type="button"
             key={s.word}
-            className="absolute h-2.5 w-2.5 rounded-full transition-all duration-500"
+            onClick={() => setI(n)}
+            aria-label={tr.tr(s, "word")}
+            aria-pressed={n === i}
+            className="absolute z-10 h-2.5 w-2.5 cursor-pointer rounded-full transition-all duration-500 before:absolute before:-inset-2 before:content-[''] hover:scale-150"
             style={{
               left: `calc(50% + ${Math.cos(angle) * 42}% - 5px)`,
               top: `calc(50% + ${Math.sin(angle) * 42}% - 5px)`,
               background: n === i ? s.color : "color-mix(in srgb, currentColor 18%, transparent)",
-              transform: n === i ? "scale(1.5)" : "scale(1)",
+              transform: n === i ? "scale(1.5)" : undefined,
             }}
           />
         );
