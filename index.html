@@ -9,110 +9,107 @@
       content="HC5_38t7CA66lKIwJf0dFQWwkUXcNUq8yHjZzX7CQl8"
     />
 
-    <!-- Primary SEO -->
-    <title>Mehedi — Portfolio | Full Stack Developer & AI Engineer</title>
+    <!-- Primary SEO (each page overrides title, description and canonical via src/components/ui/SEO.jsx) -->
+    <title>S. M. Mehedi — Full Stack Developer & AI Engineer</title>
     <meta
       name="description"
-      content="Mehedi's official portfolio — Full Stack Software Developer building products with React, .NET, and AI. Projects, skills, and work."
-    />
-    <meta
-      name="description"
-      content="Mehedi — Full Stack Software Developer crafting products with React, .NET, and AI. Coffee-fueled, mountain-and-sea-loving engineer building the future of intelligent software."
+      content="S. M. Mehedi — Full Stack Software Developer in Dhaka, Bangladesh, building products with React, Node.js, .NET Core and AI. Projects, skills, experience and contact."
     />
     <meta
       name="keywords"
-      content="Mehedi, Full Stack Developer, AI Engineer, React Developer, ASP.NET Developer, Computer Vision, Machine Learning, Software Engineer Portfolio"
+      content="S. M. Mehedi, Mehedi, Full Stack Developer, Software Engineer Bangladesh, React Developer, Node.js Developer, .NET Core Developer, AI Engineer, Dhaka"
     />
-    <meta name="author" content="Mehedi" />
+    <meta name="author" content="S. M. Mehedi" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://meetmehedi.com/" />
 
-    <!-- IMPORTANT: replace this with your real deployed domain before going live -->
-    <link rel="canonical" href="https://meetmehedi.com//" />
-
-    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, etc.) -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://meetmehedi.com//" />
-    <meta
-      property="og:title"
-      content="Mehedi — Full Stack Developer & AI Engineer"
-    />
+    <meta property="og:site_name" content="S. M. Mehedi" />
+    <meta property="og:url" content="https://meetmehedi.com/" />
+    <meta property="og:title" content="S. M. Mehedi — Full Stack Developer & AI Engineer" />
     <meta
       property="og:description"
-      content="Full Stack Software Developer crafting products with React, .NET, and AI — coffee-fueled and always building something new."
+      content="Full Stack Software Developer in Dhaka, building products with React, Node.js, .NET Core and AI."
     />
-    <meta property="og:image" content="https://meetmehedi.com//og-image.png" />
     <meta property="og:locale" content="en_US" />
+    <!--
+      Social preview image: add a 1200×630 PNG at public/og-image.png, then
+      uncomment these two lines and switch twitter:card to "summary_large_image".
+      <meta property="og:image" content="https://meetmehedi.com/og-image.png" />
+      <meta name="twitter:image" content="https://meetmehedi.com/og-image.png" />
+    -->
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Mehedi — Full Stack Developer & AI Engineer"
-    />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="S. M. Mehedi — Full Stack Developer & AI Engineer" />
     <meta
       name="twitter:description"
-      content="Full Stack Software Developer crafting products with React, .NET, and AI."
+      content="Full Stack Software Developer in Dhaka, building products with React, Node.js, .NET Core and AI."
     />
-    <meta name="twitter:image" content="https://meetmehedi.com//og-image.png" />
 
-    <meta name="theme-color" content="#0b0f19" />
+    <meta name="theme-color" content="#f7f5f0" />
+
+    <!-- Apply the saved theme before first paint (light by default) — prevents a flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          // Light by default; a saved choice from the theme toggle wins.
+          if (t === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts load without blocking the first paint; text shows in the system font for a moment, then swaps. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
 
     <!-- Structured data: helps Google understand who this site is about -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Mehedi",
-        "alternateName": [
-          "Mehedi Portfolio",
-          "Mehedi Dev",
-          "Mehedi Software Engineer",
-          "Mehedi AI Engineer",
-          "Meet Mehedi",
-          "Mehedi Full Stack Developer",
-          "Mehedi React Developer"
-        ],
-        "jobTitle": "Full Stack Software Developer",
-        "url": "https://meetmehedi.com//",
-        "sameAs": [
-          "https://github.com/mehedi",
-          "https://linkedin.com/in/mehedi"
-        ],
-        "worksFor": {
-          "@type": "Organization",
-          "name": "AML Media Group"
-        },
-        "alumniOf": [
+        "@graph": [
           {
-            "@type": "CollegeOrUniversity",
-            "name": "Daffodil International University"
+            "@type": "WebSite",
+            "@id": "https://meetmehedi.com/#website",
+            "url": "https://meetmehedi.com/",
+            "name": "S. M. Mehedi",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://meetmehedi.com/#person" }
           },
           {
-            "@type": "CollegeOrUniversity",
-            "name": "Bangladesh University of Business & Technology"
+            "@type": "Person",
+            "@id": "https://meetmehedi.com/#person",
+            "name": "S. M. Mehedi",
+            "alternateName": ["Mehedi", "Meet Mehedi"],
+            "jobTitle": "Full Stack Software Developer",
+            "url": "https://meetmehedi.com/",
+            "sameAs": ["https://github.com/mehedi1dev"],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Dhaka",
+              "addressCountry": "BD"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "AML Media Group"
+            },
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Daffodil International University"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Bangladesh University of Business & Technology"
+              }
+            ],
+            "knowsAbout": ["React","Next.js","TypeScript","JavaScript","Redux","React Query","Tailwind CSS","Node.js","Express.js",".NET Core Web API","REST APIs","PostgreSQL","MongoDB","SQL Server","Model Context Protocol (MCP)","n8n"]
           }
-        ],
-        "knowsAbout": [
-          "React",
-          "JavaScript",
-          "TypeScript",
-          "Redux",
-          "Tailwind CSS",
-          "Node.js",
-          "Express",
-          ".NET Core",
-          "Microservices",
-          "MongoDB",
-          "MS SQL Server",
-          "PostgreSQL",
-          "Docker"
         ]
       }
     </script>

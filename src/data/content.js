@@ -6,6 +6,6 @@ export const education = db.education;
 export const books = db.books;
 export const certifications = db.certifications;
 export const games = db.games;
-export const photography = db.photography;
 export const communityEvents = db.communityEvents;
 export const proudestMoment = db.proudestMoment;
+export const degreeBlend = db.degreeBlend;

@@ -1,0 +1,1397 @@
+{
+  "_readme": "Pastimes page. watched[].category: movies | anime | books. imdb.rating comes from IMDb's public ratings dataset (Dec 2026); image = any poster URL (currently Wikipedia copies; replace freely). Add \"imageFit\": \"contain\" for logos so they are not cropped, and \"imageBg\" to set the colour behind them (default near-black). games[].series lists the games inside a series card. Every field except title is optional.",
+  "watched": [
+    {
+      "id": "the-odyssey",
+      "category": "movies",
+      "title": "The Odyssey",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2026",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Christopher Nolan"
+        ]
+      },
+      "desc": "Christopher Nolan's epic take on Homer's poem — Odysseus's long, perilous voyage home after the Trojan War.",
+      "descBn": "হোমারের মহাকাব্য নিয়ে ক্রিস্টোফার নোলানের বিশাল ক্যানভাসের ছবি — ট্রয়ের যুদ্ধের পর ওডিসিয়াসের দীর্ঘ, বিপদসংকুল ঘরে ফেরার যাত্রা।",
+      "tags": [
+        "Epic",
+        "Adventure",
+        "Mythology"
+      ],
+      "tagsBn": [
+        "মহাকাব্যিক",
+        "অ্যাডভেঞ্চার",
+        "পুরাণ"
+      ],
+      "imdb": {
+        "id": "tt33764258",
+        "rating": 8.3
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/9/90/The_Odyssey_%282026_film%29_poster.jpg"
+    },
+    {
+      "id": "interstellar",
+      "category": "movies",
+      "title": "Interstellar",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2014",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Christopher Nolan"
+        ]
+      },
+      "desc": "Explorers travel through a wormhole near Saturn to find humanity a new home, while time bends between a father and his daughter.",
+      "descBn": "মানবজাতির জন্য নতুন আবাস খুঁজতে একদল অভিযাত্রী শনি গ্রহের কাছের এক ওয়ার্মহোল পেরিয়ে যায় — আর বাবা-মেয়ের মাঝখানে বেঁকে যায় সময়।",
+      "tags": [
+        "Sci-fi",
+        "Drama",
+        "Space"
+      ],
+      "tagsBn": [
+        "সায়েন্স-ফিকশন",
+        "ড্রামা",
+        "মহাকাশ"
+      ],
+      "imdb": {
+        "id": "tt0816692",
+        "rating": 8.7
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg"
+    },
+    {
+      "id": "pursuit-of-happyness",
+      "category": "movies",
+      "title": "The Pursuit of Happyness",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2006",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Gabriele Muccino"
+        ]
+      },
+      "desc": "Will Smith as Chris Gardner — a struggling salesman raising his young son through homelessness while chasing an unpaid stockbroker internship.",
+      "descBn": "ক্রিস গার্ডনারের চরিত্রে উইল স্মিথ — সংগ্রামী এক সেলসম্যান, যে গৃহহীন অবস্থায় ছোট্ট ছেলেকে আগলে রেখে ছুটে চলে বিনা বেতনের এক স্টকব্রোকার ইন্টার্নশিপের পেছনে।",
+      "tags": [
+        "Drama",
+        "Biography",
+        "Inspiring"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "জীবনী",
+        "অনুপ্রেরণা"
+      ],
+      "imdb": {
+        "id": "tt0454921",
+        "rating": 8
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/8/81/Poster-pursuithappyness.jpg"
+    },
+    {
+      "id": "lord-of-the-rings",
+      "category": "movies",
+      "title": "The Lord of the Rings trilogy",
+      "type": "Film trilogy",
+      "typeBn": "চলচ্চিত্র ট্রিলজি",
+      "year": "2001–2003",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Peter Jackson"
+        ]
+      },
+      "desc": "Frodo and the Fellowship set out to destroy the One Ring — Tolkien's Middle-earth brought to life across three films.",
+      "descBn": "ওয়ান রিং ধ্বংস করতে বেরিয়ে পড়ে ফ্রোডো আর তার ফেলোশিপ — টলকিনের মিডল-আর্থ জীবন্ত হয়ে ওঠে তিনটি ছবিজুড়ে।",
+      "tags": [
+        "Fantasy",
+        "Adventure",
+        "Epic"
+      ],
+      "tagsBn": [
+        "ফ্যান্টাসি",
+        "অ্যাডভেঞ্চার",
+        "মহাকাব্যিক"
+      ],
+      "imdb": {
+        "id": "tt0120737",
+        "rating": 8.9,
+        "note": "avg of 3 films",
+        "noteBn": "৩টি ছবির গড়"
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/f/fb/Lord_Rings_Fellowship_Ring.jpg"
+    },
+    {
+      "id": "the-hobbit",
+      "category": "movies",
+      "title": "The Hobbit trilogy",
+      "type": "Film trilogy",
+      "typeBn": "চলচ্চিত্র ট্রিলজি",
+      "year": "2012–2014",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Peter Jackson"
+        ]
+      },
+      "desc": "Bilbo Baggins joins Gandalf and thirteen dwarves on a quest to reclaim the Lonely Mountain from the dragon Smaug.",
+      "descBn": "ড্রাগন স্মগের কবল থেকে লোনলি মাউন্টেন উদ্ধারের অভিযানে গ্যান্ডালফ আর তেরো বামনের সঙ্গী হয় বিলবো ব্যাগিন্স।",
+      "tags": [
+        "Fantasy",
+        "Adventure"
+      ],
+      "tagsBn": [
+        "ফ্যান্টাসি",
+        "অ্যাডভেঞ্চার"
+      ],
+      "imdb": {
+        "id": "tt0903624",
+        "rating": 7.7,
+        "note": "avg of 3 films",
+        "noteBn": "৩টি ছবির গড়"
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/a/a9/The_Hobbit_trilogy_dvd_cover.jpg"
+    },
+    {
+      "id": "good-will-hunting",
+      "category": "movies",
+      "title": "Good Will Hunting",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "1997",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Gus Van Sant"
+        ]
+      },
+      "desc": "A self-taught genius working as a janitor at MIT learns to face his past with the help of a therapist played by Robin Williams.",
+      "descBn": "এমআইটি-তে ঝাড়ুদারের কাজ করা এক স্বশিক্ষিত জিনিয়াস রবিন উইলিয়ামসের থেরাপিস্ট চরিত্রের সাহায্যে নিজের অতীতের মুখোমুখি হতে শেখে।",
+      "tags": [
+        "Drama",
+        "Mathematics"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "গণিত"
+      ],
+      "imdb": {
+        "id": "tt0119217",
+        "rating": 8.4
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Good_Will_Hunting.png/250px-Good_Will_Hunting.png"
+    },
+    {
+      "id": "man-who-knew-infinity",
+      "category": "movies",
+      "title": "The Man Who Knew Infinity",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2015",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Matt Brown"
+        ]
+      },
+      "desc": "The true story of Srinivasa Ramanujan, the self-taught Indian mathematician, and his partnership with G. H. Hardy at Cambridge.",
+      "descBn": "স্বশিক্ষিত ভারতীয় গণিতবিদ শ্রীনিবাস রামানুজন আর কেমব্রিজে জি. এইচ. হার্ডির সঙ্গে তাঁর জুটির সত্যি গল্প।",
+      "tags": [
+        "Biography",
+        "Drama",
+        "Mathematics"
+      ],
+      "tagsBn": [
+        "জীবনী",
+        "ড্রামা",
+        "গণিত"
+      ],
+      "imdb": {
+        "id": "tt0787524",
+        "rating": 7.2
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/d/d8/The_Man_Who_Knew_Infinity_%28film%29.jpg"
+    },
+    {
+      "id": "sherlock",
+      "category": "movies",
+      "title": "Sherlock",
+      "type": "TV series",
+      "typeBn": "টিভি সিরিজ",
+      "year": "2010–2017",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Mark Gatiss",
+          "Steven Moffat"
+        ]
+      },
+      "desc": "Benedict Cumberbatch and Martin Freeman bring Holmes and Watson into modern-day London.",
+      "descBn": "বেনেডিক্ট কাম্বারব্যাচ আর মার্টিন ফ্রিম্যান হোমস-ওয়াটসন জুটিকে নিয়ে আসেন আজকের লন্ডনে।",
+      "tags": [
+        "Mystery",
+        "Crime",
+        "Detective"
+      ],
+      "tagsBn": [
+        "রহস্য",
+        "ক্রাইম",
+        "গোয়েন্দা"
+      ],
+      "imdb": {
+        "id": "tt1475582",
+        "rating": 9
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/6/6c/Sherlock_TAB.jpeg"
+    },
+    {
+      "id": "hirak-rajar-deshe",
+      "category": "movies",
+      "title": "Hirak Rajar Deshe",
+      "titleBn": "হীরক রাজার দেশে",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "1980",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Satyajit Ray"
+        ],
+        "namesBn": [
+          "সত্যজিৎ রায়"
+        ]
+      },
+      "desc": "Goopy and Bagha return to outwit a tyrant king who brainwashes his subjects — a musical fantasy with sharp political satire.",
+      "descBn": "প্রজাদের মগজধোলাই করা এক অত্যাচারী রাজাকে জব্দ করতে ফিরে আসে গুপী-বাঘা — ধারালো রাজনৈতিক ব্যঙ্গে ভরা এক মিউজিক্যাল ফ্যান্টাসি।",
+      "tags": [
+        "Fantasy",
+        "Musical",
+        "Satire",
+        "Bengali"
+      ],
+      "tagsBn": [
+        "ফ্যান্টাসি",
+        "মিউজিক্যাল",
+        "ব্যঙ্গ",
+        "বাংলা"
+      ],
+      "imdb": {
+        "id": "tt0080856",
+        "rating": 8.8
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/e/e0/Hirak_Rajar_Deshe_poster.jpg"
+    },
+    {
+      "id": "lalsalu",
+      "category": "movies",
+      "title": "Lalsalu",
+      "titleBn": "লালসালু",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2001",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Tanvir Mokammel"
+        ],
+        "namesBn": [
+          "তানভীর মোকাম্মেল"
+        ]
+      },
+      "desc": "Based on Syed Waliullah's novel — a drifter builds power in a village around a fake shrine, in a study of faith, fear and exploitation.",
+      "descBn": "সৈয়দ ওয়ালীউল্লাহর উপন্যাস অবলম্বনে — এক ভবঘুরে ভুয়া মাজার ঘিরে গ্রামে নিজের প্রতিপত্তি গড়ে তোলে; বিশ্বাস, ভয় আর শোষণের এক নিখুঁত ছবি।",
+      "tags": [
+        "Drama",
+        "Bangladeshi",
+        "Literary"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "বাংলাদেশি",
+        "সাহিত্য"
+      ],
+      "imdb": {
+        "id": "tt0374812",
+        "rating": 7.7
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/7/7c/Lalsalu_movie.jpeg"
+    },
+    {
+      "id": "pather-panchali",
+      "category": "movies",
+      "title": "Pather Panchali",
+      "titleBn": "পথের পাঁচালী",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "1955",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Satyajit Ray"
+        ],
+        "namesBn": [
+          "সত্যজিৎ রায়"
+        ]
+      },
+      "desc": "Satyajit Ray's debut — young Apu and his sister Durga growing up in a poor Bengal village, from Bibhutibhushan Bandyopadhyay's novel.",
+      "descBn": "সত্যজিৎ রায়ের প্রথম ছবি — বাংলার এক দরিদ্র গ্রামে ছোট্ট অপু আর তার দিদি দুর্গার বেড়ে ওঠা, বিভূতিভূষণ বন্দ্যোপাধ্যায়ের উপন্যাস থেকে।",
+      "tags": [
+        "Drama",
+        "Bengali",
+        "Classic"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "বাংলা",
+        "ক্লাসিক"
+      ],
+      "imdb": {
+        "id": "tt0048473",
+        "rating": 8.2
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/7/77/Pather_panchali_poster_in_color_1.jpg"
+    },
+    {
+      "id": "feluda-films",
+      "category": "movies",
+      "title": "Feluda films",
+      "subtitle": "Sabyasachi Chakrabarty as Feluda",
+      "subtitleBn": "ফেলুদার চরিত্রে সব্যসাচী চক্রবর্তী",
+      "type": "Film series",
+      "typeBn": "চলচ্চিত্র সিরিজ",
+      "year": "2003–2016",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Sandip Ray"
+        ],
+        "namesBn": [
+          "সন্দীপ রায়"
+        ]
+      },
+      "desc": "Sandip Ray's adaptations of his father's detective stories, with Sabyasachi Chakrabarty as the sharp-witted Feluda.",
+      "descBn": "বাবার লেখা গোয়েন্দা কাহিনি নিয়ে সন্দীপ রায়ের ছবি, তীক্ষ্ণবুদ্ধি ফেলুদার চরিত্রে সব্যসাচী চক্রবর্তী।",
+      "tags": [
+        "Detective",
+        "Bengali",
+        "Mystery"
+      ],
+      "tagsBn": [
+        "গোয়েন্দা",
+        "বাংলা",
+        "রহস্য"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/5/5b/Bombaier_bombete.jpg",
+      "series": [
+        {
+          "title": "Bombaiyer Bombete",
+          "year": "2003",
+          "imdb": {
+            "id": "tt0457805",
+            "rating": 7.2
+          }
+        },
+        {
+          "title": "Kailashey Kelenkari",
+          "year": "2007",
+          "imdb": {
+            "id": "tt1392889",
+            "rating": 7
+          }
+        },
+        {
+          "title": "Tintorettor Jishu",
+          "year": "2008",
+          "imdb": {
+            "id": "tt0458178",
+            "rating": 6.9
+          }
+        },
+        {
+          "title": "Gorosthaney Sabdhan",
+          "year": "2010",
+          "imdb": {
+            "id": "tt2136956",
+            "rating": 6.9
+          }
+        },
+        {
+          "title": "Double Feluda",
+          "year": "2016",
+          "imdb": {
+            "id": "tt6376380",
+            "rating": 6.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "mucize",
+      "category": "movies",
+      "title": "Mucize",
+      "subtitle": "The Miracle",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2015",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Mahsun Kırmızıgül"
+        ]
+      },
+      "desc": "A teacher posted to a remote mountain village in 1960s Turkey, and an unlikely marriage that changes the whole community — a heartfelt drama about kindness.",
+      "descBn": "ষাটের দশকের তুরস্কে প্রত্যন্ত এক পাহাড়ি গ্রামে বদলি হয়ে আসা এক শিক্ষক, আর এক অপ্রত্যাশিত বিয়ে, যা বদলে দেয় পুরো গ্রামকে — মানুষের প্রতি মমতার এক হৃদয়ছোঁয়া গল্প।",
+      "tags": [
+        "Drama",
+        "Turkish",
+        "Heartwarming"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "তুর্কি",
+        "হৃদয়ছোঁয়া"
+      ],
+      "imdb": {
+        "id": "tt3138782",
+        "rating": 7.6
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/8/8d/The_Miracle_2015_poster.jpg"
+    },
+    {
+      "id": "predator-badlands",
+      "category": "movies",
+      "title": "Predator: Badlands",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2025",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Dan Trachtenberg"
+        ]
+      },
+      "desc": "A young Predator outcast teams up with an android played by Elle Fanning on a deadly planet — the franchise told from the hunter's side.",
+      "descBn": "এক প্রাণঘাতী গ্রহে এলি ফ্যানিংয়ের অ্যান্ড্রয়েড চরিত্রের সঙ্গে জোট বাঁধে দলছুট এক তরুণ প্রিডেটর — এবার গল্পটা শিকারির চোখে।",
+      "tags": [
+        "Sci-fi",
+        "Action"
+      ],
+      "tagsBn": [
+        "সায়েন্স-ফিকশন",
+        "অ্যাকশন"
+      ],
+      "imdb": {
+        "id": "tt31227572",
+        "rating": 7.2
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/9/90/Predator_Badlands_Poster.jpg"
+    },
+    {
+      "id": "big-bang-theory",
+      "category": "movies",
+      "title": "The Big Bang Theory",
+      "type": "TV series",
+      "typeBn": "টিভি সিরিজ",
+      "year": "2007–2019",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Chuck Lorre",
+          "Bill Prady"
+        ]
+      },
+      "desc": "Socially awkward scientists, their neighbour Penny, and a lot of physics, comics and friendship.",
+      "descBn": "সামাজিকভাবে একটু আনাড়ি কয়েকজন বিজ্ঞানী, তাদের প্রতিবেশী পেনি, আর প্রচুর পদার্থবিজ্ঞান, কমিকস আর বন্ধুত্ব।",
+      "tags": [
+        "Sitcom",
+        "Comedy"
+      ],
+      "tagsBn": [
+        "সিটকম",
+        "কমেডি"
+      ],
+      "imdb": {
+        "id": "tt0898266",
+        "rating": 8.1
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/5/56/The_Big_Bang_Theory_Season_1.jpg"
+    },
+    {
+      "id": "loki",
+      "category": "movies",
+      "title": "Loki",
+      "type": "TV series",
+      "typeBn": "টিভি সিরিজ",
+      "year": "2021–2023",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Michael Waldron"
+        ]
+      },
+      "desc": "Tom Hiddleston's god of mischief is pulled into the Time Variance Authority and across branching timelines.",
+      "descBn": "টম হিডলস্টনের দুষ্টুমির দেবতা ধরা পড়ে টাইম ভ্যারিয়েন্স অথরিটির হাতে, তারপর ছুটে চলে ভাগ হয়ে যাওয়া নানা টাইমলাইনে।",
+      "tags": [
+        "Marvel",
+        "Sci-fi",
+        "Fantasy"
+      ],
+      "tagsBn": [
+        "মার্ভেল",
+        "সায়েন্স-ফিকশন",
+        "ফ্যান্টাসি"
+      ],
+      "imdb": {
+        "id": "tt9140554",
+        "rating": 8.2
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/c/c9/Loki_season_1_poster.jpeg"
+    },
+    {
+      "id": "visionquest",
+      "category": "movies",
+      "title": "VisionQuest",
+      "type": "TV series",
+      "typeBn": "টিভি সিরিজ",
+      "year": "2026",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Terry Matalas"
+        ]
+      },
+      "desc": "A WandaVision spin-off — Paul Bettany returns as the synthezoid Vision on a journey to rediscover who he is.",
+      "descBn": "WandaVision-এর স্পিন-অফ — নিজেকে নতুন করে খুঁজে পাওয়ার যাত্রায় সিনথেজয়েড ভিশন হয়ে ফিরছেন পল বেটানি।",
+      "tags": [
+        "Marvel",
+        "Sci-fi",
+        "Superhero"
+      ],
+      "tagsBn": [
+        "মার্ভেল",
+        "সায়েন্স-ফিকশন",
+        "সুপারহিরো"
+      ],
+      "imdb": {
+        "id": "tt23112594",
+        "rating": 7.6
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/d/d5/VisionQuest_logo.jpg",
+      "imageFit": "contain"
+    },
+    {
+      "id": "dragon-ball",
+      "category": "anime",
+      "title": "Dragon Ball",
+      "type": "Anime series",
+      "typeBn": "অ্যানিমে সিরিজ",
+      "year": "1986–1989",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Akira Toriyama"
+        ]
+      },
+      "desc": "Young Goku's adventures hunting the seven Dragon Balls — where the legendary franchise began.",
+      "descBn": "সাতটি ড্রাগন বলের খোঁজে ছোট্ট গোকুর অ্যাডভেঞ্চার — কিংবদন্তি এই ফ্র্যাঞ্চাইজির শুরু এখান থেকেই।",
+      "tags": [
+        "Action",
+        "Adventure",
+        "Martial arts"
+      ],
+      "tagsBn": [
+        "অ্যাকশন",
+        "অ্যাডভেঞ্চার",
+        "মার্শাল আর্ট"
+      ],
+      "imdb": {
+        "id": "tt0088509",
+        "rating": 8.5
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c9/DB_Tank%C5%8Dbon.png/250px-DB_Tank%C5%8Dbon.png"
+    },
+    {
+      "id": "one-piece",
+      "category": "anime",
+      "title": "One Piece",
+      "type": "Anime series",
+      "typeBn": "অ্যানিমে সিরিজ",
+      "year": "1999–",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Eiichiro Oda"
+        ]
+      },
+      "desc": "Monkey D. Luffy and his Straw Hat crew sail the Grand Line in search of the legendary treasure, the One Piece.",
+      "descBn": "কিংবদন্তি গুপ্তধন ওয়ান পিসের খোঁজে স্ট্র হ্যাট দলকে নিয়ে গ্র্যান্ড লাইনে পাড়ি জমায় মাঙ্কি ডি. লুফি।",
+      "tags": [
+        "Adventure",
+        "Action",
+        "Pirates"
+      ],
+      "tagsBn": [
+        "অ্যাডভেঞ্চার",
+        "অ্যাকশন",
+        "জলদস্যু"
+      ],
+      "imdb": {
+        "id": "tt0388629",
+        "rating": 9
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/9/90/One_Piece%2C_Volume_61_Cover_%28Japanese%29.jpg/330px-One_Piece%2C_Volume_61_Cover_%28Japanese%29.jpg"
+    },
+    {
+      "id": "jujutsu-kaisen",
+      "category": "anime",
+      "title": "Jujutsu Kaisen",
+      "type": "Anime series",
+      "typeBn": "অ্যানিমে সিরিজ",
+      "year": "2020–",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Gege Akutami"
+        ]
+      },
+      "desc": "Yuji Itadori swallows a cursed finger and joins a school of sorcerers fighting deadly curses. Animated by MAPPA.",
+      "descBn": "অভিশপ্ত এক আঙুল গিলে ফেলে ইউজি ইতাদোরি যোগ দেয় ভয়ংকর অভিশাপের বিরুদ্ধে লড়া জাদুকরদের এক স্কুলে। অ্যানিমেশন MAPPA-র।",
+      "tags": [
+        "Dark fantasy",
+        "Action"
+      ],
+      "tagsBn": [
+        "ডার্ক ফ্যান্টাসি",
+        "অ্যাকশন"
+      ],
+      "imdb": {
+        "id": "tt12343534",
+        "rating": 8.5
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/4/46/Jujutsu_kaisen.jpg/330px-Jujutsu_kaisen.jpg"
+    },
+    {
+      "id": "lord-of-mysteries",
+      "category": "anime",
+      "title": "Lord of Mysteries",
+      "type": "Animated series",
+      "typeBn": "অ্যানিমেটেড সিরিজ",
+      "year": "2025",
+      "credit": {
+        "label": "Based on the novel by",
+        "labelBn": "মূল উপন্যাস:",
+        "names": [
+          "Cuttlefish That Loves Diving"
+        ]
+      },
+      "desc": "Klein Moretti wakes up in a Victorian-style world of steam, secret orders and eldritch powers.",
+      "descBn": "ক্লাইন মোরেত্তির ঘুম ভাঙে বাষ্পযন্ত্র, গুপ্ত সংঘ আর রহস্যময় অতিপ্রাকৃত শক্তিতে ভরা এক ভিক্টোরিয়ান ধাঁচের দুনিয়ায়।",
+      "tags": [
+        "Mystery",
+        "Fantasy",
+        "Donghua"
+      ],
+      "tagsBn": [
+        "রহস্য",
+        "ফ্যান্টাসি",
+        "দংহুয়া"
+      ],
+      "imdb": {
+        "id": "tt28618556",
+        "rating": 8.5
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/1/18/Lord_of_Mysteries%2C_Volume_1%2C_print_cover.jpg"
+    },
+    {
+      "id": "black-clover",
+      "category": "anime",
+      "title": "Black Clover",
+      "type": "Anime series",
+      "typeBn": "অ্যানিমে সিরিজ",
+      "year": "2017–2021",
+      "credit": {
+        "label": "Created by",
+        "labelBn": "নির্মাতা:",
+        "names": [
+          "Yūki Tabata"
+        ]
+      },
+      "desc": "Asta, born without magic in a world where everyone has it, sets out to become the Wizard King. Animated by Studio Pierrot.",
+      "descBn": "যে দুনিয়ায় সবারই জাদু আছে, সেখানে জাদু ছাড়াই জন্মানো আস্তার পণ — সে উইজার্ড কিং হবেই। অ্যানিমেশন Studio Pierrot-এর।",
+      "tags": [
+        "Action",
+        "Fantasy"
+      ],
+      "tagsBn": [
+        "অ্যাকশন",
+        "ফ্যান্টাসি"
+      ],
+      "imdb": {
+        "id": "tt7441658",
+        "rating": 8.3
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/6/69/Black_Clover%2C_volume_1.jpg"
+    },
+    {
+      "id": "bilal",
+      "category": "anime",
+      "title": "Bilal: A New Breed of Hero",
+      "type": "Animated film",
+      "typeBn": "অ্যানিমেটেড চলচ্চিত্র",
+      "year": "2015",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Khurram H. Alavi",
+          "Ayman Jamal"
+        ]
+      },
+      "desc": "An animated film inspired by Bilal ibn Rabah, who rose from slavery to become a voice of freedom and faith.",
+      "descBn": "বিলাল ইবনে রাবাহ (রা.)-এর জীবন থেকে অনুপ্রাণিত অ্যানিমেটেড ছবি — দাসত্বের শেকল ভেঙে যিনি হয়ে উঠেছিলেন স্বাধীনতা আর ঈমানের কণ্ঠস্বর।",
+      "tags": [
+        "Animation",
+        "History",
+        "Inspiring"
+      ],
+      "tagsBn": [
+        "অ্যানিমেশন",
+        "ইতিহাস",
+        "অনুপ্রেরণা"
+      ],
+      "imdb": {
+        "id": "tt3576728",
+        "rating": 7.5
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/0/0b/Bilal_Poster_01_RGB.jpg"
+    },
+    {
+      "id": "the-breadwinner",
+      "category": "anime",
+      "title": "The Breadwinner",
+      "type": "Animated film",
+      "typeBn": "অ্যানিমেটেড চলচ্চিত্র",
+      "year": "2017",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Nora Twomey"
+        ]
+      },
+      "desc": "In Taliban-ruled Kabul, eleven-year-old Parvana disguises herself as a boy to support her family. From Cartoon Saloon.",
+      "descBn": "তালেবান-শাসিত কাবুলে পরিবারের মুখে খাবার তুলে দিতে ছেলের ছদ্মবেশ নেয় এগারো বছরের পারভানা। Cartoon Saloon-এর ছবি।",
+      "tags": [
+        "Animation",
+        "Drama"
+      ],
+      "tagsBn": [
+        "অ্যানিমেশন",
+        "ড্রামা"
+      ],
+      "imdb": {
+        "id": "tt3901826",
+        "rating": 7.7
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/7/78/The_Breadwinner_%28film%29_poster.jpg"
+    },
+    {
+      "id": "kung-fu-panda",
+      "category": "anime",
+      "title": "Kung Fu Panda",
+      "type": "Animated film",
+      "typeBn": "অ্যানিমেটেড চলচ্চিত্র",
+      "year": "2008",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Mark Osborne",
+          "John Stevenson"
+        ]
+      },
+      "desc": "Po, a noodle-loving panda, is unexpectedly chosen as the Dragon Warrior.",
+      "descBn": "নুডলস-পাগল পান্ডা পো হঠাৎই বেছে নেওয়া হয় ড্রাগন ওয়ারিয়র হিসেবে।",
+      "tags": [
+        "Animation",
+        "Comedy",
+        "Martial arts"
+      ],
+      "tagsBn": [
+        "অ্যানিমেশন",
+        "কমেডি",
+        "মার্শাল আর্ট"
+      ],
+      "imdb": {
+        "id": "tt0441773",
+        "rating": 7.6
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/7/76/Kungfupanda.jpg"
+    },
+    {
+      "id": "how-to-train-your-dragon",
+      "category": "anime",
+      "title": "How to Train Your Dragon",
+      "type": "Animated film",
+      "typeBn": "অ্যানিমেটেড চলচ্চিত্র",
+      "year": "2010",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Chris Sanders",
+          "Dean DeBlois"
+        ]
+      },
+      "desc": "A Viking teenager befriends the dragon he was supposed to kill — and changes his village forever.",
+      "descBn": "যে ড্রাগনকে মারার কথা ছিল, তার সঙ্গেই বন্ধুত্ব করে বসে এক কিশোর ভাইকিং — আর চিরদিনের মতো বদলে দেয় নিজের গ্রাম।",
+      "tags": [
+        "Animation",
+        "Fantasy",
+        "Adventure"
+      ],
+      "tagsBn": [
+        "অ্যানিমেশন",
+        "ফ্যান্টাসি",
+        "অ্যাডভেঞ্চার"
+      ],
+      "imdb": {
+        "id": "tt0892769",
+        "rating": 8.1
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/9/99/How_to_Train_Your_Dragon_Poster.jpg"
+    },
+    {
+      "id": "chander-pahar",
+      "category": "books",
+      "title": "Chander Pahar",
+      "titleBn": "চাঁদের পাহাড়",
+      "type": "Novel",
+      "typeBn": "উপন্যাস",
+      "year": "1937",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Bibhutibhushan Bandyopadhyay"
+        ],
+        "namesBn": [
+          "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        ]
+      },
+      "desc": "Shankar leaves his Bengal village for Africa and a perilous hunt for a legendary diamond mine in the Mountains of the Moon.",
+      "descBn": "বাংলার গ্রাম ছেড়ে আফ্রিকায় পাড়ি দেয় শঙ্কর — চাঁদের পাহাড়ে কিংবদন্তি এক হীরের খনির খোঁজে বিপদসংকুল অভিযানে।",
+      "tags": [
+        "Adventure",
+        "Bengali classic"
+      ],
+      "tagsBn": [
+        "অ্যাডভেঞ্চার",
+        "বাংলা ক্লাসিক"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/f/f0/Cover_page_of_%22Chander_Pahar%22%2C_a_novel_by_Bibhutibhusan_Banerjee.jpg"
+    },
+    {
+      "id": "adarsha-hindu-hotel",
+      "category": "books",
+      "title": "Adarsha Hindu Hotel",
+      "titleBn": "আদর্শ হিন্দু হোটেল",
+      "type": "Novel",
+      "typeBn": "উপন্যাস",
+      "year": "1940",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Bibhutibhushan Bandyopadhyay"
+        ],
+        "namesBn": [
+          "বিভূতিভূষণ বন্দ্যোপাধ্যায়"
+        ]
+      },
+      "desc": "Hazari, a gifted hotel cook, dreams of running an eating house of his own — a warm tale of honesty and perseverance.",
+      "descBn": "হোটেলের গুণী রাঁধুনি হাজারি ঠাকুরের স্বপ্ন — নিজের একটা ভাতের হোটেল। সততা আর অধ্যবসায়ের এক উষ্ণ গল্প।",
+      "tags": [
+        "Drama",
+        "Bengali classic"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "বাংলা ক্লাসিক"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/3/37/Adarsha_Hindu_Hotel_title_page.png"
+    },
+    {
+      "id": "sherlock-holmes",
+      "category": "books",
+      "title": "Sherlock Holmes",
+      "type": "Detective stories",
+      "typeBn": "গোয়েন্দা গল্প",
+      "year": "1887–1927",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Arthur Conan Doyle"
+        ]
+      },
+      "desc": "Four novels and 56 short stories starring the world's most famous consulting detective and Dr. Watson.",
+      "descBn": "বিশ্বের সবচেয়ে বিখ্যাত কনসাল্টিং ডিটেকটিভ আর ডক্টর ওয়াটসনকে নিয়ে চারটি উপন্যাস আর ৫৬টি ছোটগল্প।",
+      "tags": [
+        "Mystery",
+        "Detective",
+        "Classic"
+      ],
+      "tagsBn": [
+        "রহস্য",
+        "গোয়েন্দা",
+        "ক্লাসিক"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Sherlock_Holmes_Portrait_Paget.jpg"
+    },
+    {
+      "id": "feluda",
+      "category": "books",
+      "title": "Feluda",
+      "titleBn": "ফেলুদা",
+      "type": "Detective series",
+      "typeBn": "গোয়েন্দা সিরিজ",
+      "year": "1965–1997",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Satyajit Ray"
+        ],
+        "namesBn": [
+          "সত্যজিৎ রায়"
+        ]
+      },
+      "desc": "Pradosh C. Mitter — Feluda — cracks mysteries with his cousin Topshe and the writer Lalmohan Ganguly, better known as Jatayu.",
+      "descBn": "প্রদোষ চন্দ্র মিত্র — ফেলুদা — খুড়তুতো ভাই তোপসে আর লেখক লালমোহন গাঙ্গুলী ওরফে জটায়ুকে সঙ্গে নিয়ে রহস্যের জট খোলেন।",
+      "tags": [
+        "Detective",
+        "Bengali classic"
+      ],
+      "tagsBn": [
+        "গোয়েন্দা",
+        "বাংলা ক্লাসিক"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/2/21/Feluda_and_Topshe.jpg"
+    },
+    {
+      "id": "datta",
+      "category": "books",
+      "title": "Datta",
+      "titleBn": "দত্তা",
+      "type": "Novel",
+      "typeBn": "উপন্যাস",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Sarat Chandra Chattopadhyay"
+        ],
+        "namesBn": [
+          "শরৎচন্দ্র চট্টোপাধ্যায়"
+        ]
+      },
+      "desc": "Bijaya, bound by her late father's old promises, slowly discovers where her heart truly lies — a tender Sarat Chandra romance.",
+      "descBn": "প্রয়াত বাবার পুরোনো প্রতিশ্রুতিতে বাঁধা বিজয়া ধীরে ধীরে বুঝতে পারে, তার মন আসলে কোথায় — শরৎচন্দ্রের এক কোমল প্রেমের উপন্যাস।",
+      "tags": [
+        "Romance",
+        "Bengali classic"
+      ],
+      "tagsBn": [
+        "রোমান্স",
+        "বাংলা ক্লাসিক"
+      ]
+    },
+    {
+      "id": "darpachurna",
+      "category": "books",
+      "title": "Darpachurna",
+      "titleBn": "দর্পচূর্ণ",
+      "type": "Novel",
+      "typeBn": "উপন্যাস",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Sarat Chandra Chattopadhyay"
+        ],
+        "namesBn": [
+          "শরৎচন্দ্র চট্টোপাধ্যায়"
+        ]
+      },
+      "desc": "A story of pride and marriage, in which a proud wife's ego is gradually humbled.",
+      "descBn": "অহংকার আর দাম্পত্যের গল্প — যেখানে এক গর্বিত স্ত্রীর অহং ধীরে ধীরে চূর্ণ হয়।",
+      "tags": [
+        "Drama",
+        "Bengali classic"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "বাংলা ক্লাসিক"
+      ]
+    },
+    {
+      "id": "lalu",
+      "category": "books",
+      "title": "Lalu",
+      "titleBn": "লালু",
+      "type": "Short stories",
+      "typeBn": "ছোটগল্প সংকলন",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Sarat Chandra Chattopadhyay"
+        ],
+        "namesBn": [
+          "শরৎচন্দ্র চট্টোপাধ্যায়"
+        ]
+      },
+      "desc": "Playful stories of Lalu, a mischievous boy whose pranks keep everyone around him on their toes.",
+      "descBn": "দুষ্টু ছেলে লালুর মজার সব গল্প — যার কাণ্ডকারখানায় আশপাশের সবাই সারাক্ষণ তটস্থ।",
+      "tags": [
+        "Humour",
+        "Bengali classic"
+      ],
+      "tagsBn": [
+        "রম্য",
+        "বাংলা ক্লাসিক"
+      ]
+    },
+    {
+      "id": "mahesh",
+      "category": "books",
+      "title": "Mahesh",
+      "titleBn": "মহেশ",
+      "type": "Short story",
+      "typeBn": "ছোটগল্প",
+      "credit": {
+        "label": "Written by",
+        "labelBn": "লেখক:",
+        "names": [
+          "Sarat Chandra Chattopadhyay"
+        ],
+        "namesBn": [
+          "শরৎচন্দ্র চট্টোপাধ্যায়"
+        ]
+      },
+      "desc": "Gafur, a poor farmer, and his beloved bullock Mahesh struggle through drought, debt and cruelty — one of Bengali literature's most moving stories.",
+      "descBn": "দরিদ্র কৃষক গফুর আর তার প্রিয় ষাঁড় মহেশের খরা, ঋণ আর নিষ্ঠুরতার সঙ্গে লড়াই — বাংলা সাহিত্যের অন্যতম মর্মস্পর্শী গল্প।",
+      "tags": [
+        "Drama",
+        "Bengali classic"
+      ],
+      "tagsBn": [
+        "ড্রামা",
+        "বাংলা ক্লাসিক"
+      ]
+    }
+  ],
+  "gamesPlayed": [
+    {
+      "id": "assassins-creed",
+      "title": "Assassin's Creed series",
+      "subtitle": "II to Origins",
+      "subtitleBn": "II থেকে Origins",
+      "year": "2009–2017",
+      "credit": {
+        "label": "Developed by",
+        "labelBn": "ডেভেলপার:",
+        "names": [
+          "Ubisoft"
+        ]
+      },
+      "desc": "From Ezio's Renaissance Italy to Bayek's Ptolemaic Egypt — seven games of parkour, stealth and history.",
+      "descBn": "এজিওর রেনেসাঁ যুগের ইতালি থেকে বায়েকের টলেমীয় মিশর — পার্কুর, স্টেলথ আর ইতিহাসে ভরা সাতটি গেম।",
+      "tags": [
+        "Action-adventure",
+        "Open world",
+        "Stealth"
+      ],
+      "tagsBn": [
+        "অ্যাকশন-অ্যাডভেঞ্চার",
+        "ওপেন ওয়ার্ল্ড",
+        "স্টেলথ"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/7/77/Assassins_Creed_2_Box_Art.JPG",
+      "series": [
+        {
+          "title": "II",
+          "year": "2009",
+          "imdb": {
+            "id": "tt1201133",
+            "rating": 9
+          }
+        },
+        {
+          "title": "Brotherhood",
+          "year": "2010",
+          "imdb": {
+            "id": "tt1699759",
+            "rating": 8.7
+          }
+        },
+        {
+          "title": "Revelations",
+          "year": "2011",
+          "imdb": {
+            "id": "tt1928116",
+            "rating": 8.2
+          }
+        },
+        {
+          "title": "III",
+          "year": "2012",
+          "imdb": {
+            "id": "tt2175563",
+            "rating": 7.9
+          }
+        },
+        {
+          "title": "IV: Black Flag",
+          "year": "2013",
+          "imdb": {
+            "id": "tt2739708",
+            "rating": 8.7
+          }
+        },
+        {
+          "title": "Rogue",
+          "year": "2014",
+          "imdb": {
+            "id": "tt4117250",
+            "rating": 7.6
+          }
+        },
+        {
+          "title": "Origins",
+          "year": "2017",
+          "imdb": {
+            "id": "tt7025920",
+            "rating": 8.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "god-of-war",
+      "title": "God of War series",
+      "subtitle": "God of War to God of War (2018)",
+      "subtitleBn": "God of War থেকে God of War (2018)",
+      "year": "2005–2018",
+      "credit": {
+        "label": "Developed by",
+        "labelBn": "ডেভেলপার:",
+        "names": [
+          "Santa Monica Studio"
+        ]
+      },
+      "desc": "Kratos's saga, from the Greek myths of Olympus to the Norse realms alongside his son Atreus.",
+      "descBn": "অলিম্পাসের গ্রিক পুরাণ থেকে ছেলে অ্যাট্রিয়াসকে সঙ্গে নিয়ে নর্স জগৎ পর্যন্ত — ক্রেটোসের মহাকাব্যিক গাথা।",
+      "tags": [
+        "Action-adventure",
+        "Mythology"
+      ],
+      "tagsBn": [
+        "অ্যাকশন-অ্যাডভেঞ্চার",
+        "পুরাণ"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg",
+      "series": [
+        {
+          "title": "God of War",
+          "year": "2005",
+          "imdb": {
+            "id": "tt0416779",
+            "rating": 9
+          }
+        },
+        {
+          "title": "God of War II",
+          "year": "2007",
+          "imdb": {
+            "id": "tt0846694",
+            "rating": 9.1
+          }
+        },
+        {
+          "title": "God of War III",
+          "year": "2010",
+          "imdb": {
+            "id": "tt1199781",
+            "rating": 9.1
+          }
+        },
+        {
+          "title": "God of War (2018)",
+          "year": "2018",
+          "imdb": {
+            "id": "tt5838588",
+            "rating": 9.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "gta-5",
+      "title": "Grand Theft Auto V",
+      "year": "2013",
+      "credit": {
+        "label": "Developed by",
+        "labelBn": "ডেভেলপার:",
+        "names": [
+          "Rockstar North"
+        ]
+      },
+      "desc": "Michael, Franklin and Trevor pull off heists across Los Santos in Rockstar's open-world crime epic.",
+      "descBn": "রকস্টারের ওপেন-ওয়ার্ল্ড ক্রাইম এপিকে লস সান্তোসজুড়ে একের পর এক হাইস্ট করে মাইকেল, ফ্র্যাংকলিন আর ট্রেভর।",
+      "tags": [
+        "Open world",
+        "Action",
+        "Crime"
+      ],
+      "tagsBn": [
+        "ওপেন ওয়ার্ল্ড",
+        "অ্যাকশন",
+        "ক্রাইম"
+      ],
+      "imdb": {
+        "id": "tt2103188",
+        "rating": 9.4
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a5/Grand_Theft_Auto_V.png/250px-Grand_Theft_Auto_V.png"
+    },
+    {
+      "id": "codm",
+      "title": "Call of Duty: Mobile",
+      "year": "2019",
+      "credit": {
+        "label": "Developed by",
+        "labelBn": "ডেভেলপার:",
+        "names": [
+          "TiMi Studio Group"
+        ]
+      },
+      "desc": "Classic Call of Duty maps, multiplayer modes and battle royale — built for phones.",
+      "descBn": "কল অফ ডিউটির ক্লাসিক ম্যাপ, মাল্টিপ্লেয়ার মোড আর ব্যাটল রয়্যাল — ফোনের জন্য বানানো।",
+      "tags": [
+        "Shooter",
+        "Multiplayer",
+        "Mobile"
+      ],
+      "tagsBn": [
+        "শুটার",
+        "মাল্টিপ্লেয়ার",
+        "মোবাইল"
+      ],
+      "imdb": {
+        "id": "tt11049554",
+        "rating": 7.3
+      },
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Call_of_Duty_Mobile_2023_logo.svg/330px-Call_of_Duty_Mobile_2023_logo.svg.png",
+      "imageFit": "contain",
+      "imageBg": "#ffffff"
+    },
+    {
+      "id": "far-cry",
+      "title": "Far Cry 2 & 3",
+      "year": "2008–2012",
+      "credit": {
+        "label": "Developed by",
+        "labelBn": "ডেভেলপার:",
+        "names": [
+          "Ubisoft Montreal"
+        ]
+      },
+      "desc": "A mercenary in a war-torn African state, then Jason Brody's fight to escape Vaas on the Rook Islands.",
+      "descBn": "যুদ্ধবিধ্বস্ত এক আফ্রিকান দেশে এক ভাড়াটে সৈনিক, তারপর রুক আইল্যান্ডসে ভাসের হাত থেকে পালাতে জেসন ব্রডির লড়াই।",
+      "tags": [
+        "Open world",
+        "Shooter"
+      ],
+      "tagsBn": [
+        "ওপেন ওয়ার্ল্ড",
+        "শুটার"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/c/c6/Far_Cry_3_PAL_box_art.jpg",
+      "series": [
+        {
+          "title": "Far Cry 2",
+          "year": "2008",
+          "imdb": {
+            "id": "tt1314741",
+            "rating": 6.9
+          }
+        },
+        {
+          "title": "Far Cry 3",
+          "year": "2012",
+          "imdb": {
+            "id": "tt2321297",
+            "rating": 8.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "where-winds-meet",
+      "title": "Where Winds Meet",
+      "year": "2024",
+      "credit": {
+        "label": "Developed by",
+        "labelBn": "ডেভেলপার:",
+        "names": [
+          "Everstone Studio"
+        ]
+      },
+      "desc": "An open-world wuxia action RPG set in 10th-century China, at the turbulent end of the Five Dynasties and Ten Kingdoms era.",
+      "descBn": "দশম শতকের চীনে, পাঁচ রাজবংশ ও দশ রাজ্যের অস্থির শেষ সময়ে সাজানো এক ওপেন-ওয়ার্ল্ড উশিয়া অ্যাকশন আরপিজি।",
+      "tags": [
+        "Open world",
+        "Wuxia",
+        "RPG"
+      ],
+      "tagsBn": [
+        "ওপেন ওয়ার্ল্ড",
+        "উশিয়া",
+        "আরপিজি"
+      ],
+      "imdb": {
+        "id": "tt22781080",
+        "rating": 6.4
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/4/43/Where_Winds_Meet_cover_art.jpg"
+    }
+  ]
+}

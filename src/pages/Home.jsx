@@ -1,30 +1,24 @@
 import SEO from "../components/ui/SEO";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
-import TechHighlights from "../components/sections/TechHighlights";
-import ProjectsPreview from "../components/sections/ProjectsPreview";
-import TravelPreview from "../components/sections/TravelPreview";
-import ActivitiesPreview from "../components/sections/ActivitiesPreview";
-import ExperienceHighlights from "../components/sections/ExperienceHighlights";
-import Stats from "../components/sections/Stats";
+import ExploreSite from "../components/sections/ExploreSite";
 import Testimonials from "../components/sections/Testimonials";
 import ContactPreview from "../components/sections/ContactPreview";
+import { useT } from "../i18n";
 
 export default function Home() {
+  const t = useT();
   return (
     <>
       <SEO
-        title="Mehedi — Portfolio"
-        description="Mehedi's official portfolio — Full Stack Software Developer building products with React, .NET, and AI."
+        description={t(
+          "S. M. Mehedi — Full Stack Software Developer in Dhaka, Bangladesh, building products with React, Node.js, .NET Core and AI. Projects, skills, experience and contact.",
+          "এস. এম. মেহেদী — ঢাকা, বাংলাদেশের Full Stack Software Developer। React, Node.js, .NET Core ও AI দিয়ে প্রোডাক্ট বানাই। দেখুন আমার Projects, Skills, অভিজ্ঞতা ও যোগাযোগের তথ্য।"
+        )}
       />
       <Hero />
       <About />
-      <TechHighlights />
-      <ProjectsPreview />
-      <TravelPreview />
-      <ActivitiesPreview />
-      <ExperienceHighlights />
-      <Stats />
+      <ExploreSite />
       <Testimonials />
       <ContactPreview />
     </>

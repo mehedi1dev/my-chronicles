@@ -4,8 +4,10 @@ import { ArrowRight, ArrowLeft, RotateCcw, Compass, LayoutList } from "lucide-re
 import GlassCard from "../ui/GlassCard";
 import Modal from "../ui/Modal";
 import { prophetsJourney } from "../../data/faith";
+import { useT } from "../../i18n";
 
 export default function ProphetsJourney() {
+  const t = useT();
   const [index, setIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -73,9 +75,9 @@ export default function ProphetsJourney() {
           />
         </div>
         <div className="mt-2 flex justify-between text-[10px] font-mono opacity-45">
-          <span>Adam</span>
-          <span>Step {index + 1} of {total}</span>
-          <span>Muhammad ﷺ</span>
+          <span>{t("Adam", "আদম (আ.)")}</span>
+          <span>{t(`Step ${index + 1} of ${total}`, `ধাপ ${t.num(index + 1)} / ${t.num(total)}`)}</span>
+          <span>{t("Muhammad ﷺ", "মুহাম্মদ ﷺ")}</span>
         </div>
       </div>
 
@@ -95,11 +97,11 @@ export default function ProphetsJourney() {
               className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full"
               style={{ background: "color-mix(in srgb, var(--color-teal) 18%, transparent)" }}
             >
-              <Compass size={22} style={{ color: "var(--color-teal)" }} />
+              <Compass size={22} style={{ color: "var(--tx-teal)" }} />
             </motion.div>
-            <p className="font-display text-xl font-semibold">{p.name}</p>
+            <p className="font-display text-xl font-semibold">{t.tr(p, "name")}</p>
             <p className="mt-1 font-display text-lg opacity-70">{p.arabic}</p>
-            <p className="mt-4 text-sm leading-relaxed opacity-80">{p.topic}</p>
+            <p className="mt-4 text-sm leading-relaxed opacity-80">{t.tr(p, "topic")}</p>
           </GlassCard>
         </motion.div>
       </AnimatePresence>
@@ -109,14 +111,14 @@ export default function ProphetsJourney() {
           onClick={restart}
           className="flex items-center gap-1.5 rounded-full border border-current/15 px-4 py-2 text-xs hover:bg-current/5"
         >
-          <RotateCcw size={13} /> Start from Adam
+          <RotateCcw size={13} /> {t("Start from Adam", "আদম (আ.) থেকে শুরু")}
         </button>
         <button
           onClick={back}
           disabled={index === 0}
           className="flex items-center gap-1.5 rounded-full border border-current/15 px-4 py-2 text-xs hover:bg-current/5 disabled:opacity-40"
         >
-          <ArrowLeft size={13} /> Back
+          <ArrowLeft size={13} /> {t("Back", "পেছনে")}
         </button>
         <button
           onClick={next}
@@ -124,18 +126,18 @@ export default function ProphetsJourney() {
           className="flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-medium disabled:opacity-40"
           style={{ background: "var(--color-amber)", color: "var(--color-ink)" }}
         >
-          {isLast ? "Journey complete" : "Guide me forward"} {!isLast && <ArrowRight size={13} />}
+          {isLast ? t("Journey complete", "যাত্রা সম্পূর্ণ") : t("Guide me forward", "সামনে এগিয়ে নিন")} {!isLast && <ArrowRight size={13} />}
         </button>
         <button
           onClick={() => setShowAll(true)}
           className="flex items-center gap-1.5 rounded-full border border-current/15 px-4 py-2 text-xs hover:bg-current/5"
         >
-          <LayoutList size={13} /> See all prophets
+          <LayoutList size={13} /> {t("See all prophets", "সব নবীকে দেখুন")}
         </button>
       </div>
 
       <Modal open={showAll} onClose={() => setShowAll(false)}>
-        <p className="mb-4 text-center font-display text-lg font-semibold">Every Prophet Named in the Qur'an</p>
+        <p className="mb-4 text-center font-display text-lg font-semibold">{t("Every Prophet Named in the Qur'an", "কুরআনে উল্লিখিত সকল নবী")}</p>
         <div className="max-h-[65vh] space-y-3 overflow-y-auto pr-1">
           {prophetsJourney.map((prophet, i) => (
             <button
@@ -144,10 +146,10 @@ export default function ProphetsJourney() {
               className="block w-full rounded-xl border border-current/10 bg-current/5 p-4 text-left hover:bg-current/10"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <p className="font-display font-semibold">{i + 1}. {prophet.name}</p>
+                <p className="font-display font-semibold">{t.num(i + 1)}. {t.tr(prophet, "name")}</p>
                 <p className="font-display text-sm opacity-60">{prophet.arabic}</p>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed opacity-70">{prophet.summary}</p>
+              <p className="mt-1.5 text-xs leading-relaxed opacity-70">{t.tr(prophet, "summary")}</p>
             </button>
           ))}
         </div>

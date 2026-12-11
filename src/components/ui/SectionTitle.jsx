@@ -9,7 +9,7 @@ export default function SectionTitle({ eyebrow, title, subtitle, align = "left" 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="font-mono text-xs tracking-[0.25em] uppercase text-amber mb-3"
-          style={{ color: "var(--color-amber)" }}
+          style={{ color: "var(--tx-amber)" }}
         >
           {eyebrow}
         </motion.p>

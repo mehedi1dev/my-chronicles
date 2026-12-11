@@ -7,7 +7,7 @@ export default function ContactCard({ icon: Icon, title, value, href }) {
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
         style={{ background: "color-mix(in srgb, var(--color-amber) 18%, transparent)" }}
       >
-        <Icon size={18} style={{ color: "var(--color-amber)" }} />
+        <Icon size={18} style={{ color: "var(--tx-amber)" }} />
       </div>
       <div className="min-w-0">
         <p className="text-xs opacity-60">{title}</p>

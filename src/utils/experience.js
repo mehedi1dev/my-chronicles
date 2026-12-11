@@ -1,5 +1,8 @@
+import { toBnDigits } from "../i18n";
+
 // Auto-calculates "X years, Y months" of experience from a fixed start date.
-export function experienceSince(startDate) {
+// Pass lang = "bn" for "X বছর, Y মাস".
+export function experienceSince(startDate, lang = "en") {
   const start = new Date(startDate);
   const now = new Date();
 
@@ -9,6 +12,12 @@ export function experienceSince(startDate) {
   if (months < 0) {
     years -= 1;
     months += 12;
+  }
+
+  if (lang === "bn") {
+    const y = years > 0 ? `${toBnDigits(years)} বছর` : "";
+    const m = months > 0 ? `${toBnDigits(months)} মাস` : "";
+    return [y, m].filter(Boolean).join(", ") || "সবে শুরু";
   }
 
   const yearLabel = years > 0 ? `${years} year${years !== 1 ? "s" : ""}` : "";

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "../../i18n";
 import { RotateCcw, Play } from "lucide-react";
 
 const CELL = 20;
@@ -32,6 +33,7 @@ const DIRS = {
 };
 
 export default function PacChase() {
+  const t = useT();
   const canvasRef = useRef(null);
   const mazeRef = useRef(buildMaze());
   const playerRef = useRef({ x: 1, y: 1 });
@@ -154,9 +156,9 @@ export default function PacChase() {
   return (
     <div className="flex flex-col items-center">
       <div className="mb-3 flex items-center gap-4 text-sm">
-        <span className="font-mono">Score: {score}</span>
-        {status === "won" && <span className="opacity-70">All dots eaten — you win! 🎉</span>}
-        {status === "lost" && <span className="opacity-70">Caught! Try again.</span>}
+        <span className="font-mono">{t("Score", "স্কোর")}: {t.num(score)}</span>
+        {status === "won" && <span className="opacity-70">{t("All dots eaten — you win! 🎉", "সব ডট খাওয়া শেষ — আপনি জিতেছেন! 🎉")}</span>}
+        {status === "lost" && <span className="opacity-70">{t("Caught! Try again.", "ধরা পড়ে গেছেন! আবার চেষ্টা করুন।")}</span>}
       </div>
       <div className="relative">
         <canvas
@@ -170,16 +172,16 @@ export default function PacChase() {
             onClick={reset}
             className="absolute inset-0 flex items-center justify-center gap-2 rounded-xl bg-black/40 text-sm font-medium text-white"
           >
-            <Play size={16} /> {status === "idle" ? "Start" : "Play again"}
+            <Play size={16} /> {status === "idle" ? t("Start", "শুরু করুন") : t("Play again", "আবার খেলুন")}
           </button>
         )}
       </div>
-      <p className="mt-3 text-xs opacity-50">Use W A S D (or arrow keys) — eat every dot, avoid the ghost</p>
+      <p className="mt-3 text-xs opacity-50">{t("Use W A S D (or arrow keys) — eat every dot, avoid the ghost", "W A S D (বা arrow key) দিয়ে চলুন — সব ডট খান, ভূত এড়িয়ে চলুন")}</p>
       <button
         onClick={reset}
         className="mt-4 flex items-center gap-2 rounded-full border border-current/15 px-4 py-2 text-sm hover:bg-current/5"
       >
-        <RotateCcw size={14} /> Restart
+        <RotateCcw size={14} /> {t("Restart", "আবার শুরু")}
       </button>
     </div>
   );

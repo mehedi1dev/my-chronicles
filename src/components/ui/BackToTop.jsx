@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useT } from "../../i18n";
 
 export default function BackToTop() {
+  const t = useT();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -19,7 +21,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label="Back to top"
+          aria-label={t("Back to top", "উপরে ফিরে যান")}
           className="glass fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-lg"
         >
           <ArrowUp size={18} />

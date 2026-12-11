@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Compass, Footprints, Plane, Sunrise, Mountain, Quote } from "lucide-react";
 import GlassCard from "./GlassCard";
 import { travelMotivations } from "../../data/travels";
+import { useT } from "../../i18n";
 
 const ANIMATIONS = {
   compass: (
@@ -41,14 +42,17 @@ const STATIC_ICONS = {
 };
 
 export default function TravelMotivation({ compact = false }) {
+  const t = useT();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const t = setInterval(() => setIndex((i) => (i + 1) % travelMotivations.length), 5000);
-    return () => clearInterval(t);
+    const timer = setInterval(() => setIndex((i) => (i + 1) % travelMotivations.length), 5000);
+    return () => clearInterval(timer);
   }, []);
 
   const m = travelMotivations[index];
+  const quote = t(`"${m.quote}"`, m.quoteBn && `“${m.quoteBn}”`);
+  const author = t.tr(m, "author");
 
   if (compact) {
     return (
@@ -56,13 +60,13 @@ export default function TravelMotivation({ compact = false }) {
         <GlassCard className="flex items-center gap-4 border-current/10 px-5 py-3">
           <div
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-            style={{ background: "color-mix(in srgb, var(--color-teal) 18%, transparent)", color: "var(--color-teal)" }}
+            style={{ background: "color-mix(in srgb, var(--color-teal) 18%, transparent)", color: "var(--tx-teal)" }}
           >
             {STATIC_ICONS[m.anim]}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm italic opacity-80 sm:text-base">"{m.quote}"</p>
-            <p className="font-mono text-[10px] uppercase tracking-wide opacity-45">— {m.author}</p>
+            <p className="truncate text-sm italic opacity-80 sm:text-base">{quote}</p>
+            <p className="font-mono text-[10px] uppercase tracking-wide opacity-45">— {author}</p>
           </div>
           <div className="hidden shrink-0 gap-1.5 sm:flex">
             {travelMotivations.map((_, i) => (
@@ -91,13 +95,13 @@ export default function TravelMotivation({ compact = false }) {
           <GlassCard className="p-8 border-current/10">
             <div
               className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full"
-              style={{ background: "color-mix(in srgb, var(--color-teal) 18%, transparent)", color: "var(--color-teal)" }}
+              style={{ background: "color-mix(in srgb, var(--color-teal) 18%, transparent)", color: "var(--tx-teal)" }}
             >
               {ANIMATIONS[m.anim]}
             </div>
             <Quote size={16} className="mx-auto mb-2 opacity-30" />
-            <p className="font-display text-lg leading-relaxed sm:text-xl">"{m.quote}"</p>
-            <p className="mt-3 font-mono text-xs uppercase tracking-wide opacity-50">— {m.author}</p>
+            <p className="font-display text-lg leading-relaxed sm:text-xl">{quote}</p>
+            <p className="mt-3 font-mono text-xs uppercase tracking-wide opacity-50">— {author}</p>
           </GlassCard>
         </motion.div>
       </AnimatePresence>

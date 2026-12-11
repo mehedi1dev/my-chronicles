@@ -1,0 +1,669 @@
+{
+  "_readme": "Bangladesh government holidays, taken from the Ministry of Public Administration (mopa.gov.bd) yearly notification. Add a new \"YYYY\" block when the government publishes the next list (usually Oct–Nov). type: general | executive. moon: depends on moon sighting. region: only for some districts. change: a later amendment to the original list. workdays: weekend days the government made working days.",
+  "weekend": [
+    5,
+    6
+  ],
+  "years": {
+    "2025": {
+      "notice": "Ministry of Public Administration notification, 21 Oct 2024",
+      "noticeUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mopa/2024/12/d26ba76529fb4c449c71df7dd208f4c2.PDF",
+      "holidays": [
+        {
+          "date": "2025-02-15",
+          "name": "Shab-e-Barat",
+          "nameBn": "শব-ই-বরাত",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-02-21",
+          "name": "Shaheed Day & International Mother Language Day",
+          "nameBn": "শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2025-03-26",
+          "name": "Independence & National Day",
+          "nameBn": "স্বাধীনতা ও জাতীয় দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2025-03-28",
+          "name": "Jumatul Bida",
+          "nameBn": "জুমাতুল বিদা",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2025-03-28",
+          "name": "Shab-e-Qadr",
+          "nameBn": "শব-ই-কদর",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-03-29",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-03-30",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-03-31",
+          "name": "Eid-ul-Fitr",
+          "nameBn": "ঈদ-উল-ফিতর",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2025-04-01",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-04-02",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-04-03",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "change": "Added by executive order (MoPA notification, 23 Mar 2025)",
+          "changeBn": "নির্বাহী আদেশে যুক্ত (জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ২৩ মার্চ ২০২৫)"
+        },
+        {
+          "date": "2025-04-14",
+          "name": "Pohela Boishakh (Bangla New Year)",
+          "nameBn": "নববর্ষ",
+          "type": "executive"
+        },
+        {
+          "date": "2025-05-01",
+          "name": "May Day",
+          "nameBn": "মে দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2025-05-11",
+          "name": "Buddha Purnima",
+          "nameBn": "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2025-06-05",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-06-06",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-06-07",
+          "name": "Eid-ul-Azha",
+          "nameBn": "ঈদ-উল-আজহা",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2025-06-08",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-06-09",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-06-10",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-06-11",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "change": "Added by executive order (MoPA notification, 7 May 2025)",
+          "changeBn": "নির্বাহী আদেশে যুক্ত (জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ৭ মে ২০২৫)"
+        },
+        {
+          "date": "2025-06-12",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "change": "Added by executive order (MoPA notification, 7 May 2025)",
+          "changeBn": "নির্বাহী আদেশে যুক্ত (জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ৭ মে ২০২৫)"
+        },
+        {
+          "date": "2025-07-06",
+          "name": "Ashura",
+          "nameBn": "আশুরা",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2025-08-05",
+          "name": "July Mass Uprising Day",
+          "nameBn": "জুলাই গণঅভ্যুত্থান দিবস",
+          "type": "general",
+          "change": "Declared a public holiday in July 2025 (Cabinet Division gazette)",
+          "changeBn": "জুলাই ২০২৫-এ সরকারি ছুটি ঘোষিত (মন্ত্রিপরিষদ বিভাগের গেজেট)"
+        },
+        {
+          "date": "2025-08-16",
+          "name": "Janmashtami",
+          "nameBn": "জন্মাষ্টমী",
+          "type": "general"
+        },
+        {
+          "date": "2025-09-06",
+          "name": "Eid-e-Miladunnabi (PBUH)",
+          "nameBn": "ঈদ-ই-মিলাদুন্নবী (সা.)",
+          "type": "general",
+          "moon": true,
+          "change": "Moved from 5 Sep to 6 Sep (MoPA notification, 28 Aug 2025)",
+          "changeBn": "৫ সেপ্টেম্বর থেকে ৬ সেপ্টেম্বরে সরানো হয়েছে (জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ২৮ আগস্ট ২০২৫)"
+        },
+        {
+          "date": "2025-10-01",
+          "name": "Durga Puja (Nabami)",
+          "nameBn": "দুর্গাপূজা (নবমী)",
+          "type": "executive"
+        },
+        {
+          "date": "2025-10-02",
+          "name": "Durga Puja (Bijoya Dashami)",
+          "nameBn": "দুর্গাপূজা (বিজয়া দশমী)",
+          "type": "general"
+        },
+        {
+          "date": "2025-12-16",
+          "name": "Victory Day",
+          "nameBn": "বিজয় দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2025-12-25",
+          "name": "Christmas Day",
+          "nameBn": "যিশু খ্রিষ্টের জন্মদিন (বড়দিন)",
+          "type": "general"
+        }
+      ],
+      "workdays": [
+        {
+          "date": "2025-05-17",
+          "note": "Saturday working day — offices open to make up for the extended Eid-ul-Azha break",
+          "noteBn": "সাপ্তাহিক ছুটির দিনেও অফিস খোলা — বাড়তি ঈদের ছুটির বদলে"
+        },
+        {
+          "date": "2025-05-24",
+          "note": "Saturday working day — offices open to make up for the extended Eid-ul-Azha break",
+          "noteBn": "সাপ্তাহিক ছুটির দিনেও অফিস খোলা — বাড়তি ঈদের ছুটির বদলে"
+        }
+      ],
+      "noticeBn": "জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ২১ অক্টোবর ২০২৪"
+    },
+    "2026": {
+      "notice": "Ministry of Public Administration notification, 9 Nov 2025",
+      "noticeUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mopa/2024/12/209c6283d9234a0fa8f1f30b90068b57.pdf",
+      "holidays": [
+        {
+          "date": "2026-02-04",
+          "name": "Shab-e-Barat",
+          "nameBn": "শব-ই-বরাত",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-02-11",
+          "name": "National Election & Referendum holiday",
+          "nameBn": "জাতীয় সংসদ নির্বাচন ও গণভোট উপলক্ষে ছুটি",
+          "type": "executive",
+          "change": "Declared by executive order (MoPA notification, Jan 2026)",
+          "changeBn": "নির্বাহী আদেশে ঘোষিত (জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, জানুয়ারি ২০২৬)"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "National Election & Referendum (voting day)",
+          "nameBn": "জাতীয় সংসদ নির্বাচন ও গণভোট",
+          "type": "executive",
+          "change": "Declared by executive order (MoPA notification, Jan 2026)",
+          "changeBn": "নির্বাহী আদেশে ঘোষিত (জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, জানুয়ারি ২০২৬)"
+        },
+        {
+          "date": "2026-02-21",
+          "name": "Shaheed Day & International Mother Language Day",
+          "nameBn": "শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Shab-e-Qadr",
+          "nameBn": "শব-ই-কদর",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-03-18",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "change": "Added by executive order (MoPA circular, 8 Mar 2026)",
+          "changeBn": "নির্বাহী আদেশে যুক্ত (জনপ্রশাসন মন্ত্রণালয়ের পরিপত্র, ৮ মার্চ ২০২৬)"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jumatul Bida",
+          "nameBn": "জুমাতুল বিদা",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Eid-ul-Fitr",
+          "nameBn": "ঈদ-উল-ফিতর",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2026-03-22",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-03-23",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Independence & National Day",
+          "nameBn": "স্বাধীনতা ও জাতীয় দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2026-04-13",
+          "name": "Chaitra Sankranti",
+          "nameBn": "চৈত্র সংক্রান্তি",
+          "type": "general",
+          "region": "Rangamati, Khagrachari & Bandarban hill districts only",
+          "regionBn": "শুধু রাঙামাটি, খাগড়াছড়ি ও বান্দরবান পার্বত্য জেলা"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Pohela Boishakh (Bangla New Year)",
+          "nameBn": "নববর্ষ",
+          "type": "executive"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "nameBn": "মে দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "nameBn": "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2026-05-25",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "change": "Added by executive order (MoPA notification, 14 May 2026)",
+          "changeBn": "নির্বাহী আদেশে যুক্ত (জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ১৪ মে ২০২৬)"
+        },
+        {
+          "date": "2026-05-26",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Eid-ul-Azha",
+          "nameBn": "ঈদ-উল-আজহা",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2026-05-29",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-05-30",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-05-31",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Ashura",
+          "nameBn": "আশুরা",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2026-08-05",
+          "name": "July Mass Uprising Day",
+          "nameBn": "জুলাই গণঅভ্যুত্থান দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Eid-e-Miladunnabi (PBUH)",
+          "nameBn": "ঈদ-ই-মিলাদুন্নবী (সা.)",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "nameBn": "জন্মাষ্টমী",
+          "type": "general"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Durga Puja (Nabami)",
+          "nameBn": "দুর্গাপূজা (নবমী)",
+          "type": "executive"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Durga Puja (Bijoya Dashami)",
+          "nameBn": "দুর্গাপূজা (বিজয়া দশমী)",
+          "type": "general"
+        },
+        {
+          "date": "2026-12-16",
+          "name": "Victory Day",
+          "nameBn": "বিজয় দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "nameBn": "যিশু খ্রিষ্টের জন্মদিন (বড়দিন)",
+          "type": "general"
+        }
+      ],
+      "workdays": [
+        {
+          "date": "2026-05-23",
+          "note": "Saturday working day — offices open before the extended Eid-ul-Azha break (MoPA notification, 14 May 2026)",
+          "noteBn": "সাপ্তাহিক ছুটির দিনেও অফিস খোলা — বাড়তি ঈদের ছুটির বদলে"
+        }
+      ],
+      "noticeBn": "জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ৯ নভেম্বর ২০২৫"
+    },
+    "2027": {
+      "notice": "Ministry of Public Administration notification, 5 Nov 2026",
+      "noticeUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mopa/2026/10/03fc1c89-fd52-46a7-abca-d5d373663001.pdf",
+      "holidays": [
+        {
+          "date": "2027-01-24",
+          "name": "Shab-e-Barat",
+          "nameBn": "শব-ই-বরাত",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-02-21",
+          "name": "Shaheed Day & International Mother Language Day",
+          "nameBn": "শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2027-03-05",
+          "name": "Jumatul Bida",
+          "nameBn": "জুমাতুল বিদা",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2027-03-07",
+          "name": "Shab-e-Qadr",
+          "nameBn": "শব-ই-কদর",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-03-08",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-03-09",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-03-10",
+          "name": "Eid-ul-Fitr",
+          "nameBn": "ঈদ-উল-ফিতর",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2027-03-11",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-03-12",
+          "name": "Eid-ul-Fitr holiday",
+          "nameBn": "ঈদ-উল-ফিতরের ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Independence & National Day",
+          "nameBn": "স্বাধীনতা ও জাতীয় দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2027-04-13",
+          "name": "Chaitra Sankranti",
+          "nameBn": "চৈত্র সংক্রান্তি",
+          "type": "general",
+          "region": "Rangamati, Khagrachari & Bandarban hill districts only",
+          "regionBn": "শুধু রাঙামাটি, খাগড়াছড়ি ও বান্দরবান পার্বত্য জেলা"
+        },
+        {
+          "date": "2027-04-14",
+          "name": "Pohela Boishakh (Bangla New Year)",
+          "nameBn": "নববর্ষ",
+          "type": "executive"
+        },
+        {
+          "date": "2027-05-01",
+          "name": "May Day",
+          "nameBn": "মে দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2027-05-15",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-05-16",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Eid-ul-Azha",
+          "nameBn": "ঈদ-উল-আজহা",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2027-05-18",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-05-19",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-05-20",
+          "name": "Eid-ul-Azha holiday",
+          "nameBn": "ঈদ-উল-আজহার ছুটি",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-05-20",
+          "name": "Buddha Purnima",
+          "nameBn": "বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2027-06-16",
+          "name": "Ashura",
+          "nameBn": "আশুরা",
+          "type": "executive",
+          "moon": true
+        },
+        {
+          "date": "2027-08-05",
+          "name": "July Mass Uprising Day",
+          "nameBn": "জুলাই গণঅভ্যুত্থান দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2027-08-15",
+          "name": "Eid-e-Miladunnabi (PBUH)",
+          "nameBn": "ঈদ-ই-মিলাদুন্নবী (সা.)",
+          "type": "general",
+          "moon": true
+        },
+        {
+          "date": "2027-08-25",
+          "name": "Janmashtami",
+          "nameBn": "জন্মাষ্টমী",
+          "type": "general"
+        },
+        {
+          "date": "2027-10-09",
+          "name": "Durga Puja (Nabami)",
+          "nameBn": "দুর্গাপূজা (নবমী)",
+          "type": "executive"
+        },
+        {
+          "date": "2027-10-10",
+          "name": "Durga Puja (Bijoya Dashami)",
+          "nameBn": "দুর্গাপূজা (বিজয়া দশমী)",
+          "type": "general"
+        },
+        {
+          "date": "2027-11-07",
+          "name": "National Revolution & Solidarity Day",
+          "nameBn": "জাতীয় বিপ্লব ও সংহতি দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2027-12-16",
+          "name": "Victory Day",
+          "nameBn": "বিজয় দিবস",
+          "type": "general"
+        },
+        {
+          "date": "2027-12-25",
+          "name": "Christmas Day",
+          "nameBn": "যিশু খ্রিষ্টের জন্মদিন (বড়দিন)",
+          "type": "general"
+        }
+      ],
+      "workdays": [],
+      "noticeBn": "জনপ্রশাসন মন্ত্রণালয়ের প্রজ্ঞাপন, ৫ নভেম্বর ২০২৬"
+    }
+  }
+}

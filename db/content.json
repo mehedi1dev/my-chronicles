@@ -23,7 +23,7 @@
         "Node.js"
       ],
       "date": "April 2026",
-      "excerpt": "A practical comparison from someone who ships production APIs in both, weekly.",
+      "excerpt": "A practical comparison from someone who delivers production APIs in both, weekly.",
       "popular": true,
       "featured": false
     },
@@ -62,7 +62,7 @@
         "Productivity"
       ],
       "date": "October 2025",
-      "excerpt": "A loose system for staying shippable from airports, hostels, and mountain guesthouses.",
+      "excerpt": "A loose system for staying productive from airports, hostels, and mountain guesthouses.",
       "popular": true,
       "featured": false
     }
@@ -71,16 +71,34 @@
     {
       "id": "msc-mis",
       "degree": "Master of Science in Management Information Systems",
+      "degreeBn": "ম্যানেজমেন্ট ইনফরমেশন সিস্টেমস-এ মাস্টার অব সায়েন্স (M.Sc.)",
       "institution": "Daffodil International University",
       "period": "2024",
-      "desc": "Added a management layer on top of engineering — how information systems, data and technology drive business decisions."
+      "periodBn": "২০২৪",
+      "desc": "Added a management layer on top of engineering — how information systems, data and technology drive business decisions.",
+      "descBn": "ইঞ্জিনিয়ারিংয়ের ওপর যোগ হলো ম্যানেজমেন্টের একটা স্তর — information system, ডেটা আর প্রযুক্তি কীভাবে ব্যবসার সিদ্ধান্তকে এগিয়ে নেয়, সেটাই শিখেছি।",
+      "grade": {
+        "cgpa": 3.63,
+        "outOf": 4
+      },
+      "short": "M.Sc. in MIS",
+      "shortBn": "MIS-এ M.Sc."
     },
     {
       "id": "bsc-cse",
       "degree": "Bachelor of Science in Computer Science & Engineering",
+      "degreeBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং-এ ব্যাচেলর অব সায়েন্স (B.Sc.)",
       "institution": "Bangladesh University of Business & Technology",
       "period": "2018 — 2022",
-      "desc": "My foundation in computer science — programming, data structures, algorithms, databases and software engineering."
+      "periodBn": "২০১৮ — ২০২২",
+      "desc": "My foundation in computer science — programming, data structures, algorithms, databases and software engineering.",
+      "descBn": "কম্পিউটার সায়েন্সে আমার ভিত — প্রোগ্রামিং, data structure, algorithm, ডেটাবেস আর software engineering।",
+      "grade": {
+        "cgpa": 3.95,
+        "outOf": 4
+      },
+      "short": "B.Sc. in CSE",
+      "shortBn": "CSE-তে B.Sc."
     }
   ],
   "books": [
@@ -111,21 +129,25 @@
       "name": "Next.js 15 & React - The Complete Guide",
       "provider": "Udemy",
       "year": null,
-      "status": "In progress"
+      "status": "In progress",
+      "statusBn": "চলমান"
     },
     {
       "id": "python-developer",
       "name": "The Complete Python Developer",
       "provider": "Udemy",
       "year": "2024",
-      "status": "Completed"
+      "status": "Completed",
+      "statusBn": "সম্পন্ন"
     },
     {
       "id": "web-hosting",
       "name": "Web Hosting - Create And Host Your Website Online!",
       "provider": "Udemy - Free Course",
+      "providerBn": "Udemy - ফ্রি কোর্স",
       "year": "2024",
-      "status": "Completed"
+      "status": "Completed",
+      "statusBn": "সম্পন্ন"
     }
   ],
   "games": {
@@ -150,18 +172,6 @@
       "Platinum'd 3 titles",
       "Speedran a Souls-like sub-2h",
       "Hosted 12 game nights"
-    ]
-  },
-  "photography": {
-    "focus": [
-      "Nature",
-      "Street",
-      "Travel"
-    ],
-    "gear": [
-      "Mirrorless camera",
-      "35mm prime lens",
-      "Lightweight travel tripod"
     ]
   },
   "communityEvents": [
@@ -207,5 +217,63 @@
       "subject": "Linear algebra, properly",
       "note": "Passed the exam, didn't really understand it until machine learning made me go back."
     }
-  ]
+  ],
+  "degreeBlend": {
+    "title": "Two degrees, one way of thinking",
+    "titleBn": "দুটো ডিগ্রি, একটাই ভাবনার ধরন",
+    "subtitle": "Computer science taught me how to build. Information systems taught me why it matters. Together they shaped how I work.",
+    "subtitleBn": "কম্পিউটার সায়েন্স শিখিয়েছে কীভাবে বানাতে হয়। ইনফরমেশন সিস্টেমস শিখিয়েছে কেন সেটা জরুরি। দুটো মিলেই গড়ে উঠেছে আমার কাজের ধরন।",
+    "left": {
+      "code": "CSE",
+      "label": "B.Sc. in Computer Science & Engineering",
+      "labelBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং-এ B.Sc.",
+      "question": "How to build it",
+      "questionBn": "কীভাবে বানাবো",
+      "points": [
+        "Algorithms & data structures",
+        "Databases & system design",
+        "Software engineering",
+        "Programming in many languages"
+      ],
+      "pointsBn": [
+        "Algorithm ও data structure",
+        "ডেটাবেস ও system design",
+        "Software engineering",
+        "নানা ভাষায় প্রোগ্রামিং"
+      ]
+    },
+    "right": {
+      "code": "MIS",
+      "label": "M.Sc. in Management Information Systems",
+      "labelBn": "ম্যানেজমেন্ট ইনফরমেশন সিস্টেমস-এ M.Sc.",
+      "question": "Why it matters",
+      "questionBn": "কেন জরুরি",
+      "points": [
+        "Information systems strategy",
+        "Data for decision-making",
+        "Business processes",
+        "Managing tech projects"
+      ],
+      "pointsBn": [
+        "Information systems strategy",
+        "সিদ্ধান্ত নেওয়ার জন্য ডেটা",
+        "ব্যবসায়িক প্রক্রিয়া",
+        "টেক প্রজেক্ট ম্যানেজমেন্ট"
+      ]
+    },
+    "result": {
+      "title": "Problem-First, Stack-Agnostic Engineer",
+      "titleBn": "Problem-First, Stack-Agnostic ইঞ্জিনিয়ার",
+      "points": [
+        "Start from the business problem",
+        "Pick the right tool, not the familiar one",
+        "Deliver software people use every day"
+      ],
+      "pointsBn": [
+        "শুরু করি ব্যবসার আসল সমস্যা থেকে",
+        "পরিচিত টুল নয়, সঠিক টুলটা বেছে নিই",
+        "এমন সফটওয়্যার বানাই, যা মানুষ প্রতিদিন ব্যবহার করে"
+      ]
+    }
+  }
 }

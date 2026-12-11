@@ -6,6 +6,7 @@ import {
   BrainCircuit, Bot,
   Mail, Phone, MapPin, MessageCircle,
   Moon, Landmark, Sparkles, BookMarked,
+  CalendarDays, Clock, Wrench, Puzzle,
 } from "lucide-react";
 
 const ICON_SETS = {
@@ -16,6 +17,7 @@ const ICON_SETS = {
   ai: [BrainCircuit, Bot, Cpu, Code2],
   contact: [Mail, Phone, MapPin, MessageCircle],
   faith: [Moon, Landmark, BookMarked, Sparkles, BookOpen, Compass],
+  tools: [CalendarDays, Clock, Wrench, Puzzle, Sparkles, Coffee],
 };
 
 // Deterministic pseudo-random layout so doodles don't shift on re-render

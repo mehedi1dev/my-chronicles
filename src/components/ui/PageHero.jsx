@@ -10,7 +10,7 @@ export default function PageHero({ eyebrow, title, subtitle, theme = "coding" })
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           className="font-mono text-xs uppercase tracking-[0.25em] opacity-60"
-          style={{ color: "var(--color-amber)" }}
+          style={{ color: "var(--tx-amber)" }}
         >
           {eyebrow}
         </motion.p>

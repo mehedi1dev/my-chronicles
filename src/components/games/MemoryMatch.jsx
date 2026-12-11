@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useT } from "../../i18n";
 import { motion, AnimatePresence } from "framer-motion";
 import { RotateCcw } from "lucide-react";
 
@@ -12,6 +13,7 @@ function shuffledDeck() {
 }
 
 export default function MemoryMatch() {
+  const t = useT();
   const [deck, setDeck] = useState(shuffledDeck);
   const [flipped, setFlipped] = useState([]);
   const [matched, setMatched] = useState([]);
@@ -48,7 +50,7 @@ export default function MemoryMatch() {
   return (
     <div className="flex flex-col items-center">
       <p className="mb-4 text-sm opacity-70">
-        {won ? `Solved in ${moves} moves! 🎉` : `Moves: ${moves}`}
+        {won ? t(`Solved in ${moves} moves! 🎉`, `${t.num(moves)} চালে সমাধান! 🎉`) : `${t("Moves", "চাল")}: ${t.num(moves)}`}
       </p>
       <div className="grid grid-cols-4 gap-2">
         {deck.map((card, i) => {
@@ -93,7 +95,7 @@ export default function MemoryMatch() {
         onClick={reset}
         className="mt-5 flex items-center gap-2 rounded-full border border-current/15 px-4 py-2 text-sm hover:bg-current/5"
       >
-        <RotateCcw size={14} /> Shuffle
+        <RotateCcw size={14} /> {t("Shuffle", "আবার সাজান")}
       </button>
     </div>
   );

@@ -3,41 +3,49 @@
     {
       "id": "bsc-cse",
       "title": "B.Sc. in Computer Science & Engineering",
+      "titleBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং-এ B.Sc.",
       "org": "Bangladesh University of Business & Technology",
       "start": "2018",
       "end": "2022",
       "type": "education",
       "desc": "Four years of computer science fundamentals — where I learned to think in data structures, algorithms and systems.",
+      "descBn": "চার বছরের কম্পিউটার সায়েন্সের ভিত — এখানেই শিখেছি data structure, algorithm আর system দিয়ে ভাবতে।",
       "skills": ["Programming", "Data Structures", "Algorithms", "Databases"]
     },
     {
       "id": "aml-executive",
       "title": "Executive, Software Development",
+      "titleBn": "এক্সিকিউটিভ, সফটওয়্যার ডেভেলপমেন্ট",
       "org": "AML Media Group",
       "start": "2023",
       "end": "2024",
       "type": "work",
       "desc": "First professional role — building web applications end to end with React, Express and MongoDB, deployed on Azure.",
+      "descBn": "প্রথম পেশাদার চাকরি — React, Express আর MongoDB দিয়ে শুরু থেকে শেষ পর্যন্ত ওয়েব অ্যাপ্লিকেশন বানানো, আর সেগুলো Azure-এ deploy করা।",
       "skills": ["React", "JavaScript", "Express", "MongoDB", "Azure"]
     },
     {
       "id": "msc-mis",
       "title": "M.Sc. in Management Information Systems",
+      "titleBn": "ম্যানেজমেন্ট ইনফরমেশন সিস্টেমস-এ M.Sc.",
       "org": "Daffodil International University",
       "start": "2024",
       "end": "2024",
       "type": "education",
       "desc": "Completed a Master's alongside a full-time job — bridging software engineering with management and information systems.",
+      "descBn": "ফুল-টাইম চাকরির পাশাপাশি মাস্টার্স শেষ করেছি — সফটওয়্যার ইঞ্জিনিয়ারিংকে জুড়ে দিয়েছি ম্যানেজমেন্ট আর ইনফরমেশন সিস্টেমের সঙ্গে।",
       "skills": ["Information Systems", "IT Management"]
     },
     {
       "id": "aml-senior",
       "title": "Senior Executive, Software Development",
+      "titleBn": "সিনিয়র এক্সিকিউটিভ, সফটওয়্যার ডেভেলপমেন্ট",
       "org": "AML Media Group",
       "start": "2025",
       "end": null,
       "type": "work",
       "desc": "Promoted to a senior role — building full-stack applications across React, Node.js/Express and .NET Core with MongoDB and MS SQL Server.",
+      "descBn": "সিনিয়র পদে পদোন্নতি — React, Node.js/Express আর .NET Core দিয়ে, MongoDB ও MS SQL Server সহ full-stack অ্যাপ্লিকেশন বানাচ্ছি।",
       "skills": ["React", "Node.js", "Express", "MongoDB", ".NET Core", "MS SQL Server"]
     }
   ]

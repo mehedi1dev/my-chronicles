@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useT } from "../../i18n";
 import { motion } from "framer-motion";
 import { RotateCcw, Cpu } from "lucide-react";
 
@@ -45,6 +46,7 @@ function bestMove(board) {
 }
 
 export default function TicTacToe() {
+  const t = useT();
   const [board, setBoard] = useState(Array(9).fill(null));
   const [turn, setTurn] = useState("X");
   const [tally, setTally] = useState({ X: 0, O: 0, draw: 0 });
@@ -87,22 +89,22 @@ export default function TicTacToe() {
   return (
     <div className="flex flex-col items-center">
       <div className="mb-2 flex items-center gap-4 text-xs font-mono opacity-60">
-        <span>You (X): {tally.X}</span>
-        <span>CPU (O): {tally.O}</span>
-        <span>Draws: {tally.draw}</span>
+        <span>{t("You", "আপনি")} (X): {t.num(tally.X)}</span>
+        <span>CPU (O): {t.num(tally.O)}</span>
+        <span>{t("Draws", "ড্র")}: {t.num(tally.draw)}</span>
       </div>
       <p className="mb-4 flex items-center gap-1.5 text-sm opacity-70">
         {winner
           ? winner === "draw"
-            ? "It's a draw!"
+            ? t("It's a draw!", "ড্র হয়েছে!")
             : winner === "X"
-              ? "You win! 🎉"
-              : "CPU wins this one."
+              ? t("You win! 🎉", "আপনি জিতেছেন! 🎉")
+              : t("CPU wins this one.", "এবার CPU জিতল।")
           : turn === "X"
-            ? "Your turn (X)"
+            ? t("Your turn (X)", "আপনার চাল (X)")
             : (
               <>
-                <Cpu size={13} className="animate-pulse" /> CPU is thinking…
+                <Cpu size={13} className="animate-pulse" /> {t("CPU is thinking…", "CPU ভাবছে…")}
               </>
             )}
       </p>
@@ -124,7 +126,7 @@ export default function TicTacToe() {
         onClick={reset}
         className="mt-5 flex items-center gap-2 rounded-full border border-current/15 px-4 py-2 text-sm hover:bg-current/5"
       >
-        <RotateCcw size={14} /> Reset
+        <RotateCcw size={14} /> {t("Reset", "রিসেট")}
       </button>
     </div>
   );

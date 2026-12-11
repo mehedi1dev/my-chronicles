@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect } from "react";
+import { useT } from "../../i18n";
 
 export default function Modal({ open, onClose, children, wide = false }) {
+  const t = useT();
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     if (open) window.addEventListener("keydown", onKey);
@@ -31,7 +33,7 @@ export default function Modal({ open, onClose, children, wide = false }) {
           >
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t("Close", "বন্ধ করুন")}
               className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-current/10 hover:bg-current/20"
             >
               <X size={16} />

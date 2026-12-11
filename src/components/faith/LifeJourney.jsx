@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { lifeStages } from "../../data/faith";
+import { useT } from "../../i18n";
 
 const W = 64;
 const H = 76;
@@ -134,6 +135,7 @@ function ReturnFigure() {
 const FIGURES = [BornFigure, ChildFigure, TeenFigure, AdultFigure, ElderFigure, ReturnFigure];
 
 export default function LifeJourney() {
+  const t = useT();
   return (
     <div className="mx-auto max-w-4xl">
       <div className="grid grid-cols-3 gap-x-1 gap-y-10 sm:grid-cols-6">
@@ -152,8 +154,8 @@ export default function LifeJourney() {
                 <line x1="4" y1={GROUND} x2={W - 4} y2={GROUND} stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
                 <Figure />
               </svg>
-              <p className="mt-1 text-xs font-semibold">{stage.label}</p>
-              <p className="mt-1 text-[10px] leading-snug opacity-55">{stage.note}</p>
+              <p className="mt-1 text-xs font-semibold">{t.tr(stage, "label")}</p>
+              <p className="mt-1 text-[10px] leading-snug opacity-55">{t.tr(stage, "note")}</p>
             </motion.div>
           );
         })}
@@ -166,8 +168,11 @@ export default function LifeJourney() {
         transition={{ delay: 1.2 }}
         className="mt-10 text-center text-sm italic opacity-70"
       >
-        "Every soul will taste death, and you will only be given your full compensation on the Day of Resurrection."
-        <span className="mt-1 block font-mono text-xs not-italic opacity-50">— Surah Al-Imran 3:185</span>
+        "{t(
+          "Every soul will taste death, and you will only be given your full compensation on the Day of Resurrection.",
+          "প্রত্যেক প্রাণীকেই মৃত্যুর স্বাদ গ্রহণ করতে হবে। আর কিয়ামতের দিন তোমাদেরকে তোমাদের কর্মফল পূর্ণমাত্রায় দেওয়া হবে।"
+        )}"
+        <span className="mt-1 block font-mono text-xs not-italic opacity-50">— {t("Surah Al-Imran 3:185", "সূরা আলে ইমরান ৩:১৮৫")}</span>
       </motion.p>
     </div>
   );

@@ -3,20 +3,20 @@ import { Link, NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu, X, ChevronDown, Home, GraduationCap, Briefcase, Bus,
-  Gamepad2, Star, Award, Route, Camera,
+  Star, LayoutGrid,
 } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
+import LangToggle from "../ui/LangToggle";
+import { useT } from "../../i18n";
 import CoffeeMug from "../ui/CoffeeMug";
 
 const NAV = [
-  { label: "Home", path: "/", icon: Home, color: "var(--color-teal)" },
-  { label: "Education", path: "/education", icon: GraduationCap, color: "var(--color-amber)" },
-  { label: "Work & Skills", path: "/works", icon: Briefcase, color: "var(--color-violet)" },
-  { label: "Travels", path: "/travels", icon: Bus, color: "var(--color-coral)" },
-  { label: "Entertainment", path: "/entertainment", icon: Gamepad2, color: "var(--color-teal)" },
-  { label: "Faith", path: "/faith", icon: Star, color: "var(--color-amber)" },
-  { label: "My Journey", path: "/journey", icon: Route, color: "var(--color-teal)" },
-  { label: "Photography", path: "/activities/photography", icon: Camera, color: "var(--color-violet)" },
+  { label: "Home", labelBn: "হোম", path: "/", icon: Home, color: "var(--tx-teal)" },
+  { label: "Career", labelBn: "ক্যারিয়ার", path: "/career", icon: Briefcase, color: "var(--tx-violet)" },
+  { label: "Education", labelBn: "শিক্ষা", path: "/education", icon: GraduationCap, color: "var(--tx-amber)" },
+  { label: "Pastimes", labelBn: "অবসর", path: "/pastimes", icon: Bus, color: "var(--tx-coral)" },
+  { label: "Faith", labelBn: "বিশ্বাস", path: "/faith", icon: Star, color: "var(--tx-amber)" },
+  { label: "Extras", labelBn: "এক্সট্রা", path: "/extras", icon: LayoutGrid, color: "var(--tx-violet)" },
 ];
 
 function NavLabel({ label, Icon, isActive, color }) {
@@ -40,6 +40,7 @@ function NavLabel({ label, Icon, isActive, color }) {
 }
 
 export default function Navbar() {
+  const t = useT();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
@@ -73,7 +74,7 @@ export default function Navbar() {
               >
                 <button className="group relative flex items-center gap-1 rounded-full px-3.5 py-2 text-sm opacity-80 hover:opacity-100">
                   <span className="relative">
-                    {item.label}
+                    {t.tr(item, "label")}
                     <item.icon
                       className="pointer-events-none absolute -top-0.5 -right-1.5 opacity-80 transition-all duration-200 ease-out group-hover:-top-1.5 group-hover:-right-3"
                       style={{ width: "0.7em", height: "0.7em", color: item.color }}
@@ -115,7 +116,7 @@ export default function Navbar() {
               >
                 {({ isActive }) => (
                   <span className="relative">
-                    <NavLabel label={item.label} Icon={item.icon} isActive={isActive} color={item.color} />
+                    <NavLabel label={t.tr(item, "label")} Icon={item.icon} isActive={isActive} color={item.color} />
                   </span>
                 )}
               </NavLink>
@@ -132,12 +133,13 @@ export default function Navbar() {
             <span className="opacity-50">+</span>
             <kbd className="font-mono">K</kbd>
           </button>
+          <LangToggle className="hidden sm:flex" />
           <ThemeToggle />
           <NavLink
             to="/contact"
             className="hidden rounded-full bg-[var(--color-ink)] px-4 py-2 text-sm font-medium text-[var(--color-paper)] dark:bg-[var(--color-amber)] dark:text-[var(--color-ink)] md:inline-flex"
           >
-            Contact
+            {t("Contact", "যোগাযোগ")}
           </NavLink>
           <button className="lg:hidden" onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu">
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -154,6 +156,7 @@ export default function Navbar() {
             className="glass overflow-hidden lg:hidden"
           >
             <div className="flex flex-col gap-1 px-5 pb-6">
+              <div className="mb-2 flex justify-end sm:hidden"><LangToggle /></div>
               {NAV.flatMap((item) => (item.children ? item.children : [item])).map((item) => (
                 <NavLink
                   key={item.path}
@@ -175,7 +178,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 rounded-full bg-[var(--color-ink)] px-4 py-2.5 text-center text-sm font-medium text-[var(--color-paper)] dark:bg-[var(--color-amber)] dark:text-[var(--color-ink)]"
               >
-                Contact
+                {t("Contact", "যোগাযোগ")}
               </NavLink>
             </div>
           </motion.div>

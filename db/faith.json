@@ -4,145 +4,216 @@
       "arabic": "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
       "translation": "Indeed, with hardship comes ease.",
       "reference": "Surah Ash-Sharh 94:6",
-      "transliteration": "Inna ma'al-'usri yusra."
+      "transliteration": "Inna ma'al-'usri yusra.",
+      "bnPronunciation": "ইন্না মাআল উসরি ইউসরা।",
+      "bnMeaning": "নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।",
+      "referenceBn": "সূরা আশ-শারহ ৯৪:৬"
     },
     {
       "arabic": "وَبَشِّرِ الصَّابِرِينَ",
       "translation": "And give good tidings to the patient.",
       "reference": "Surah Al-Baqarah 2:155",
-      "transliteration": "Wa bashshiris-sabireen."
+      "transliteration": "Wa bashshiris-sabireen.",
+      "bnPronunciation": "ওয়া বাশশিরিস সাবিরীন।",
+      "bnMeaning": "আর আপনি ধৈর্যশীলদের সুসংবাদ দিন।",
+      "referenceBn": "সূরা আল-বাকারা ২:১৫৫"
     },
     {
       "arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ",
       "translation": "So remember Me; I will remember you.",
       "reference": "Surah Al-Baqarah 2:152",
-      "transliteration": "Fadhkuroonee adhkurkum."
+      "transliteration": "Fadhkuroonee adhkurkum.",
+      "bnPronunciation": "ফাযকুরূনী আযকুরকুম।",
+      "bnMeaning": "অতএব তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।",
+      "referenceBn": "সূরা আল-বাকারা ২:১৫২"
     },
     {
       "arabic": "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ",
       "translation": "And He is with you wherever you are.",
       "reference": "Surah Al-Hadid 57:4",
-      "transliteration": "Wa Huwa ma'akum ayna ma kuntum."
+      "transliteration": "Wa Huwa ma'akum ayna ma kuntum.",
+      "bnPronunciation": "ওয়া হুয়া মাআকুম আইনা মা কুনতুম।",
+      "bnMeaning": "আর তোমরা যেখানেই থাকো না কেন, তিনি তোমাদের সাথেই আছেন।",
+      "referenceBn": "সূরা আল-হাদীদ ৫৭:৪"
     },
     {
       "arabic": "وَاللَّهُ يُحِبُّ الصَّابِرِينَ",
       "translation": "And Allah loves the patient.",
       "reference": "Surah Aal-E-Imran 3:146",
-      "transliteration": "Wallahu yuhibbus-sabireen."
+      "transliteration": "Wallahu yuhibbus-sabireen.",
+      "bnPronunciation": "ওয়াল্লাহু ইউহিব্বুস সাবিরীন।",
+      "bnMeaning": "আর আল্লাহ ধৈর্যশীলদের ভালোবাসেন।",
+      "referenceBn": "সূরা আলে ইমরান ৩:১৪৬"
     },
     {
       "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
       "translation": "Allah does not burden a soul beyond that it can bear.",
       "reference": "Surah Al-Baqarah 2:286",
-      "transliteration": "La yukallifullahu nafsan illa wus'aha."
+      "transliteration": "La yukallifullahu nafsan illa wus'aha.",
+      "bnPronunciation": "লা ইউকাল্লিফুল্লাহু নাফসান ইল্লা উসআহা।",
+      "bnMeaning": "আল্লাহ কারো ওপর তার সাধ্যের অতিরিক্ত দায়িত্ব চাপিয়ে দেন না।",
+      "referenceBn": "সূরা আল-বাকারা ২:২৮৬"
     },
     {
       "arabic": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
       "translation": "Indeed, Allah is with the patient.",
       "reference": "Surah Al-Baqarah 2:153",
-      "transliteration": "Innallaha ma'as-sabireen."
+      "transliteration": "Innallaha ma'as-sabireen.",
+      "bnPronunciation": "ইন্নাল্লাহা মাআস সাবিরীন।",
+      "bnMeaning": "নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন।",
+      "referenceBn": "সূরা আল-বাকারা ২:১৫৩"
     },
     {
       "arabic": "وَقُل رَّبِّ زِدْنِي عِلْمًا",
       "translation": "And say: My Lord, increase me in knowledge.",
       "reference": "Surah Ta-Ha 20:114",
-      "transliteration": "Wa qur-Rabbi zidnee 'ilma."
+      "transliteration": "Wa qur-Rabbi zidnee 'ilma.",
+      "bnPronunciation": "ওয়া কুর রাব্বি যিদনী ইলমা।",
+      "bnMeaning": "আর বলুন, হে আমার রব, আমার জ্ঞান বৃদ্ধি করে দিন।",
+      "referenceBn": "সূরা ত্বা-হা ২০:১১৪"
     },
     {
       "arabic": "إِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ",
       "translation": "Indeed, Allah does not allow the reward of the good-doers to be lost.",
       "reference": "Surah At-Tawbah 9:120",
-      "transliteration": "Innallaha la yudee'u ajral-muhsineen."
+      "transliteration": "Innallaha la yudee'u ajral-muhsineen.",
+      "bnPronunciation": "ইন্নাল্লাহা লা ইউদীউ আজরাল মুহসিনীন।",
+      "bnMeaning": "নিশ্চয়ই আল্লাহ সৎকর্মশীলদের প্রতিদান নষ্ট করেন না।",
+      "referenceBn": "সূরা আত-তাওবা ৯:১২০"
     },
     {
       "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً",
       "translation": "Our Lord, give us good in this world and good in the Hereafter.",
       "reference": "Surah Al-Baqarah 2:201",
-      "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanah."
+      "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanah.",
+      "bnPronunciation": "রাব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাও ওয়া ফিল আখিরাতি হাসানাহ।",
+      "bnMeaning": "হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন।",
+      "referenceBn": "সূরা আল-বাকারা ২:২০১"
     },
     {
       "arabic": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
       "translation": "Indeed, We have granted you abundant good.",
       "reference": "Surah Al-Kawthar 108:1",
-      "transliteration": "Inna a'taynakal-kawthar."
+      "transliteration": "Inna a'taynakal-kawthar.",
+      "bnPronunciation": "ইন্না আ‘তাইনা কাল কাওসার।",
+      "bnMeaning": "নিশ্চয়ই আমি আপনাকে কাওসার (অফুরন্ত কল্যাণ) দান করেছি।",
+      "referenceBn": "সূরা আল-কাওসার ১০৮:১"
     },
     {
       "arabic": "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا",
       "translation": "And whoever fears Allah, He will make for him a way out.",
       "reference": "Surah At-Talaq 65:2",
-      "transliteration": "Wa man yattaqillaha yaj'al lahu makhraja."
+      "transliteration": "Wa man yattaqillaha yaj'al lahu makhraja.",
+      "bnPronunciation": "ওয়া মাই ইয়াত্তাকিল্লাহা ইয়াজআল লাহু মাখরাজা।",
+      "bnMeaning": "আর যে আল্লাহকে ভয় করে, আল্লাহ তার জন্য (সংকট থেকে) বের হওয়ার পথ করে দেন।",
+      "referenceBn": "সূরা আত-তালাক ৬৫:২"
     },
     {
       "arabic": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
       "translation": "And whoever relies upon Allah — then He is sufficient for him.",
       "reference": "Surah At-Talaq 65:3",
-      "transliteration": "Wa man yatawakkal 'alallahi fahuwa hasbuh."
+      "transliteration": "Wa man yatawakkal 'alallahi fahuwa hasbuh.",
+      "bnPronunciation": "ওয়া মাই ইয়াতাওয়াক্কাল আলাল্লাহি ফাহুয়া হাসবুহ।",
+      "bnMeaning": "আর যে আল্লাহর ওপর ভরসা করে, তার জন্য তিনিই যথেষ্ট।",
+      "referenceBn": "সূরা আত-তালাক ৬৫:৩"
     },
     {
       "arabic": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
       "translation": "Indeed, Allah will not change the condition of a people until they change what is in themselves.",
       "reference": "Surah Ar-Ra'd 13:11",
-      "transliteration": "Innallaha la yughayyiru ma biqawmin hatta yughayyiru ma bi-anfusihim."
+      "transliteration": "Innallaha la yughayyiru ma biqawmin hatta yughayyiru ma bi-anfusihim.",
+      "bnPronunciation": "ইন্নাল্লাহা লা ইউগাইয়িরু মা বিকাওমিন হাত্তা ইউগাইয়িরু মা বিআনফুসিহিম।",
+      "bnMeaning": "নিশ্চয়ই আল্লাহ কোনো জাতির অবস্থা পরিবর্তন করেন না, যতক্ষণ না তারা নিজেরা নিজেদের অবস্থা পরিবর্তন করে।",
+      "referenceBn": "সূরা আর-রা‘দ ১৩:১১"
     },
     {
       "arabic": "وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ",
       "translation": "And be patient, and your patience is not but through Allah.",
       "reference": "Surah An-Nahl 16:127",
-      "transliteration": "Wasbir wa ma sabruka illa billah."
+      "transliteration": "Wasbir wa ma sabruka illa billah.",
+      "bnPronunciation": "ওয়াসবির ওয়া মা সাবরুকা ইল্লা বিল্লাহ।",
+      "bnMeaning": "আর আপনি ধৈর্য ধারণ করুন; আপনার ধৈর্য তো কেবল আল্লাহরই সাহায্যে।",
+      "referenceBn": "সূরা আন-নাহল ১৬:১২৭"
     },
     {
       "arabic": "وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ",
       "translation": "And that there is nothing for man except that for which he strives.",
       "reference": "Surah An-Najm 53:39",
-      "transliteration": "Wa an laysa lil-insani illa ma sa'a."
+      "transliteration": "Wa an laysa lil-insani illa ma sa'a.",
+      "bnPronunciation": "ওয়া আল লাইসা লিল ইনসানি ইল্লা মা সাআ।",
+      "bnMeaning": "আর মানুষ কেবল তা-ই পায়, যার জন্য সে চেষ্টা করে।",
+      "referenceBn": "সূরা আন-নাজম ৫৩:৩৯"
     },
     {
       "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
       "translation": "So indeed, with hardship comes ease.",
       "reference": "Surah Ash-Sharh 94:5",
-      "transliteration": "Fa-inna ma'al-'usri yusra."
+      "transliteration": "Fa-inna ma'al-'usri yusra.",
+      "bnPronunciation": "ফাইন্না মাআল উসরি ইউসরা।",
+      "bnMeaning": "অতএব, নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।",
+      "referenceBn": "সূরা আশ-শারহ ৯৪:৫"
     },
     {
       "arabic": "وَهُوَ الْغَفُورُ الْوَدُودُ",
       "translation": "And He is the Forgiving, the Loving.",
       "reference": "Surah Al-Buruj 85:14",
-      "transliteration": "Wa Huwal-Ghafoorul-Wadood."
+      "transliteration": "Wa Huwal-Ghafoorul-Wadood.",
+      "bnPronunciation": "ওয়া হুয়াল গাফূরুল ওয়াদূদ।",
+      "bnMeaning": "আর তিনি ক্ষমাশীল, প্রেমময়।",
+      "referenceBn": "সূরা আল-বুরূজ ৮৫:১৪"
     },
     {
       "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ",
       "translation": "Say: He is Allah, the One.",
       "reference": "Surah Al-Ikhlas 112:1",
-      "transliteration": "Qul Huwallahu Ahad."
+      "transliteration": "Qul Huwallahu Ahad.",
+      "bnPronunciation": "কুল হুয়াল্লাহু আহাদ।",
+      "bnMeaning": "বলুন, তিনিই আল্লাহ, এক ও অদ্বিতীয়।",
+      "referenceBn": "সূরা আল-ইখলাস ১১২:১"
     }
   ],
   "hadithQuotes": [
     {
       "text": "The best among you are those who have the best manners and character.",
-      "reference": "Sahih al-Bukhari 6035"
+      "reference": "Sahih al-Bukhari 6035",
+      "textBn": "তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যার চরিত্র ও আচরণ সবচেয়ে সুন্দর।",
+      "referenceBn": "সহীহ বুখারী ৬০৩৫"
     },
     {
       "text": "None of you truly believes until he wishes for his brother what he wishes for himself.",
-      "reference": "Sahih al-Bukhari 13"
+      "reference": "Sahih al-Bukhari 13",
+      "textBn": "তোমাদের কেউ প্রকৃত মুমিন হতে পারবে না, যতক্ষণ না সে তার ভাইয়ের জন্য তা-ই পছন্দ করে, যা সে নিজের জন্য পছন্দ করে।",
+      "referenceBn": "সহীহ বুখারী ১৩"
     },
     {
       "text": "The strong person is not the one who overcomes others by strength, but the one who controls himself while in anger.",
-      "reference": "Sahih al-Bukhari 6114"
+      "reference": "Sahih al-Bukhari 6114",
+      "textBn": "প্রকৃত বীর সে নয়, যে শক্তি দিয়ে অন্যকে হারিয়ে দেয়; বরং প্রকৃত বীর সে, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করতে পারে।",
+      "referenceBn": "সহীহ বুখারী ৬১১৪"
     },
     {
       "text": "Whoever believes in Allah and the Last Day should speak good or remain silent.",
-      "reference": "Sahih al-Bukhari 6018"
+      "reference": "Sahih al-Bukhari 6018",
+      "textBn": "যে ব্যক্তি আল্লাহ ও আখিরাত দিবসের প্রতি ঈমান রাখে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।",
+      "referenceBn": "সহীহ বুখারী ৬০১৮"
     },
     {
       "text": "Make things easy and do not make them difficult, cheer people up and do not make them run away.",
-      "reference": "Sahih al-Bukhari 69"
+      "reference": "Sahih al-Bukhari 69",
+      "textBn": "তোমরা সহজ করো, কঠিন কোরো না; সুসংবাদ দাও, মানুষকে দূরে ঠেলে দিয়ো না।",
+      "referenceBn": "সহীহ বুখারী ৬৯"
     },
     {
       "text": "The most beloved of deeds to Allah are those that are consistent, even if small.",
-      "reference": "Sahih al-Bukhari 6465"
+      "reference": "Sahih al-Bukhari 6465",
+      "textBn": "আল্লাহর কাছে সবচেয়ে প্রিয় আমল সেটিই, যা নিয়মিত করা হয় — যদিও তা পরিমাণে অল্প হয়।",
+      "referenceBn": "সহীহ বুখারী ৬৪৬৫"
     },
     {
       "text": "A good word is charity.",
-      "reference": "Sahih al-Bukhari 2989"
+      "reference": "Sahih al-Bukhari 2989",
+      "textBn": "উত্তম কথা বলাও সদকা।",
+      "referenceBn": "সহীহ বুখারী ২৯৮৯"
     }
   ],
   "fallbackPrayerTimes": {
@@ -157,550 +228,780 @@
     {
       "arabic": "الرَّحْمَٰن",
       "transliteration": "Ar-Rahman",
-      "meaning": "The Most Compassionate"
+      "meaning": "The Most Compassionate",
+      "bnPronunciation": "আর-রাহমান",
+      "bnMeaning": "পরম দয়াময়"
     },
     {
       "arabic": "الرَّحِيم",
       "transliteration": "Ar-Raheem",
-      "meaning": "The Most Merciful"
+      "meaning": "The Most Merciful",
+      "bnPronunciation": "আর-রাহীম",
+      "bnMeaning": "অসীম দয়ালু"
     },
     {
       "arabic": "الْمَلِك",
       "transliteration": "Al-Malik",
-      "meaning": "The King, The Sovereign"
+      "meaning": "The King, The Sovereign",
+      "bnPronunciation": "আল-মালিক",
+      "bnMeaning": "সর্বময় অধিপতি, বাদশাহ"
     },
     {
       "arabic": "الْقُدُّوس",
       "transliteration": "Al-Quddus",
-      "meaning": "The Most Holy"
+      "meaning": "The Most Holy",
+      "bnPronunciation": "আল-কুদ্দূস",
+      "bnMeaning": "পরম পবিত্র"
     },
     {
       "arabic": "السَّلَام",
       "transliteration": "As-Salam",
-      "meaning": "The Source of Peace"
+      "meaning": "The Source of Peace",
+      "bnPronunciation": "আস-সালাম",
+      "bnMeaning": "শান্তির উৎস"
     },
     {
       "arabic": "الْمُؤْمِن",
       "transliteration": "Al-Mu'min",
-      "meaning": "The Granter of Security"
+      "meaning": "The Granter of Security",
+      "bnPronunciation": "আল-মু'মিন",
+      "bnMeaning": "নিরাপত্তা দানকারী"
     },
     {
       "arabic": "الْمُهَيْمِن",
       "transliteration": "Al-Muhaymin",
-      "meaning": "The Guardian"
+      "meaning": "The Guardian",
+      "bnPronunciation": "আল-মুহাইমিন",
+      "bnMeaning": "রক্ষণাবেক্ষণকারী"
     },
     {
       "arabic": "الْعَزِيز",
       "transliteration": "Al-Azeez",
-      "meaning": "The Almighty"
+      "meaning": "The Almighty",
+      "bnPronunciation": "আল-আযীয",
+      "bnMeaning": "মহাপরাক্রমশালী"
     },
     {
       "arabic": "الْجَبَّار",
       "transliteration": "Al-Jabbar",
-      "meaning": "The Compeller"
+      "meaning": "The Compeller",
+      "bnPronunciation": "আল-জাব্বার",
+      "bnMeaning": "মহাপ্রতাপশালী"
     },
     {
       "arabic": "الْمُتَكَبِّر",
       "transliteration": "Al-Mutakabbir",
-      "meaning": "The Supreme"
+      "meaning": "The Supreme",
+      "bnPronunciation": "আল-মুতাকাব্বির",
+      "bnMeaning": "সকল মহত্ত্বের অধিকারী"
     },
     {
       "arabic": "الْخَالِق",
       "transliteration": "Al-Khaliq",
-      "meaning": "The Creator"
+      "meaning": "The Creator",
+      "bnPronunciation": "আল-খালিক",
+      "bnMeaning": "সৃষ্টিকর্তা"
     },
     {
       "arabic": "الْبَارِئ",
       "transliteration": "Al-Bari'",
-      "meaning": "The Evolver"
+      "meaning": "The Evolver",
+      "bnPronunciation": "আল-বারি",
+      "bnMeaning": "উদ্ভাবনকর্তা"
     },
     {
       "arabic": "الْمُصَوِّر",
       "transliteration": "Al-Musawwir",
-      "meaning": "The Fashioner"
+      "meaning": "The Fashioner",
+      "bnPronunciation": "আল-মুসাওয়্যির",
+      "bnMeaning": "আকৃতিদানকারী"
     },
     {
       "arabic": "الْغَفَّار",
       "transliteration": "Al-Ghaffar",
-      "meaning": "The Ever-Forgiving"
+      "meaning": "The Ever-Forgiving",
+      "bnPronunciation": "আল-গাফফার",
+      "bnMeaning": "মহাক্ষমাশীল"
     },
     {
       "arabic": "الْقَهَّار",
       "transliteration": "Al-Qahhar",
-      "meaning": "The All-Prevailing"
+      "meaning": "The All-Prevailing",
+      "bnPronunciation": "আল-কাহহার",
+      "bnMeaning": "মহাপরাক্রান্ত, সর্বজয়ী"
     },
     {
       "arabic": "الْوَهَّاب",
       "transliteration": "Al-Wahhab",
-      "meaning": "The Bestower"
+      "meaning": "The Bestower",
+      "bnPronunciation": "আল-ওয়াহহাব",
+      "bnMeaning": "মহাদাতা"
     },
     {
       "arabic": "الرَّزَّاق",
       "transliteration": "Ar-Razzaq",
-      "meaning": "The Provider"
+      "meaning": "The Provider",
+      "bnPronunciation": "আর-রাযযাক",
+      "bnMeaning": "রিজিকদাতা"
     },
     {
       "arabic": "الْفَتَّاح",
       "transliteration": "Al-Fattah",
-      "meaning": "The Opener, The Judge"
+      "meaning": "The Opener, The Judge",
+      "bnPronunciation": "আল-ফাত্তাহ",
+      "bnMeaning": "উন্মোচনকারী, মীমাংসাকারী"
     },
     {
       "arabic": "الْعَلِيم",
       "transliteration": "Al-Aleem",
-      "meaning": "The All-Knowing"
+      "meaning": "The All-Knowing",
+      "bnPronunciation": "আল-আলীম",
+      "bnMeaning": "সর্বজ্ঞ"
     },
     {
       "arabic": "الْقَابِض",
       "transliteration": "Al-Qabid",
-      "meaning": "The Withholder"
+      "meaning": "The Withholder",
+      "bnPronunciation": "আল-কাবিদ",
+      "bnMeaning": "সংকুচিতকারী"
     },
     {
       "arabic": "الْبَاسِط",
       "transliteration": "Al-Basit",
-      "meaning": "The Extender"
+      "meaning": "The Extender",
+      "bnPronunciation": "আল-বাসিত",
+      "bnMeaning": "প্রশস্তকারী"
     },
     {
       "arabic": "الْخَافِض",
       "transliteration": "Al-Khafid",
-      "meaning": "The Abaser"
+      "meaning": "The Abaser",
+      "bnPronunciation": "আল-খাফিদ",
+      "bnMeaning": "অবনতকারী"
     },
     {
       "arabic": "الرَّافِع",
       "transliteration": "Ar-Rafi'",
-      "meaning": "The Exalter"
+      "meaning": "The Exalter",
+      "bnPronunciation": "আর-রাফি",
+      "bnMeaning": "উন্নতকারী"
     },
     {
       "arabic": "الْمُعِزّ",
       "transliteration": "Al-Mu'izz",
-      "meaning": "The Bestower of Honor"
+      "meaning": "The Bestower of Honor",
+      "bnPronunciation": "আল-মুইয্য",
+      "bnMeaning": "সম্মানদাতা"
     },
     {
       "arabic": "الْمُذِلّ",
       "transliteration": "Al-Mudhill",
-      "meaning": "The Humiliator"
+      "meaning": "The Humiliator",
+      "bnPronunciation": "আল-মুযিল্ল",
+      "bnMeaning": "অপমানদাতা"
     },
     {
       "arabic": "السَّمِيع",
       "transliteration": "As-Samee'",
-      "meaning": "The All-Hearing"
+      "meaning": "The All-Hearing",
+      "bnPronunciation": "আস-সামী",
+      "bnMeaning": "সর্বশ্রোতা"
     },
     {
       "arabic": "الْبَصِير",
       "transliteration": "Al-Baseer",
-      "meaning": "The All-Seeing"
+      "meaning": "The All-Seeing",
+      "bnPronunciation": "আল-বাসীর",
+      "bnMeaning": "সর্বদ্রষ্টা"
     },
     {
       "arabic": "الْحَكَم",
       "transliteration": "Al-Hakam",
-      "meaning": "The Judge"
+      "meaning": "The Judge",
+      "bnPronunciation": "আল-হাকাম",
+      "bnMeaning": "মহাবিচারক"
     },
     {
       "arabic": "الْعَدْل",
       "transliteration": "Al-Adl",
-      "meaning": "The Utterly Just"
+      "meaning": "The Utterly Just",
+      "bnPronunciation": "আল-আদল",
+      "bnMeaning": "পরম ন্যায়পরায়ণ"
     },
     {
       "arabic": "اللَّطِيف",
       "transliteration": "Al-Lateef",
-      "meaning": "The Subtle One"
+      "meaning": "The Subtle One",
+      "bnPronunciation": "আল-লাতীফ",
+      "bnMeaning": "সূক্ষ্মদর্শী, কোমল"
     },
     {
       "arabic": "الْخَبِير",
       "transliteration": "Al-Khabeer",
-      "meaning": "The All-Aware"
+      "meaning": "The All-Aware",
+      "bnPronunciation": "আল-খাবীর",
+      "bnMeaning": "সর্ববিষয়ে অবগত"
     },
     {
       "arabic": "الْحَلِيم",
       "transliteration": "Al-Haleem",
-      "meaning": "The Forbearing"
+      "meaning": "The Forbearing",
+      "bnPronunciation": "আল-হালীম",
+      "bnMeaning": "পরম সহনশীল"
     },
     {
       "arabic": "الْعَظِيم",
       "transliteration": "Al-Azeem",
-      "meaning": "The Magnificent"
+      "meaning": "The Magnificent",
+      "bnPronunciation": "আল-আযীম",
+      "bnMeaning": "মহান"
     },
     {
       "arabic": "الْغَفُور",
       "transliteration": "Al-Ghafoor",
-      "meaning": "The All-Forgiving"
+      "meaning": "The All-Forgiving",
+      "bnPronunciation": "আল-গাফূর",
+      "bnMeaning": "পরম ক্ষমাশীল"
     },
     {
       "arabic": "الشَّكُور",
       "transliteration": "Ash-Shakoor",
-      "meaning": "The Most Appreciative"
+      "meaning": "The Most Appreciative",
+      "bnPronunciation": "আশ-শাকূর",
+      "bnMeaning": "গুণগ্রাহী"
     },
     {
       "arabic": "الْعَلِيّ",
       "transliteration": "Al-Aliyy",
-      "meaning": "The Most High"
+      "meaning": "The Most High",
+      "bnPronunciation": "আল-আলিয়্যু",
+      "bnMeaning": "সুউচ্চ"
     },
     {
       "arabic": "الْكَبِير",
       "transliteration": "Al-Kabeer",
-      "meaning": "The Most Great"
+      "meaning": "The Most Great",
+      "bnPronunciation": "আল-কাবীর",
+      "bnMeaning": "সুমহান"
     },
     {
       "arabic": "الْحَفِيظ",
       "transliteration": "Al-Hafeez",
-      "meaning": "The Preserver"
+      "meaning": "The Preserver",
+      "bnPronunciation": "আল-হাফীয",
+      "bnMeaning": "সংরক্ষণকারী"
     },
     {
       "arabic": "الْمُقِيت",
       "transliteration": "Al-Muqeet",
-      "meaning": "The Sustainer"
+      "meaning": "The Sustainer",
+      "bnPronunciation": "আল-মুকীত",
+      "bnMeaning": "জীবিকা ও শক্তির জোগানদাতা"
     },
     {
       "arabic": "الْحسِيب",
       "transliteration": "Al-Haseeb",
-      "meaning": "The Reckoner"
+      "meaning": "The Reckoner",
+      "bnPronunciation": "আল-হাসীব",
+      "bnMeaning": "হিসাব গ্রহণকারী"
     },
     {
       "arabic": "الْجَلِيل",
       "transliteration": "Al-Jaleel",
-      "meaning": "The Majestic"
+      "meaning": "The Majestic",
+      "bnPronunciation": "আল-জালীল",
+      "bnMeaning": "মহিমান্বিত"
     },
     {
       "arabic": "الْكَرِيم",
       "transliteration": "Al-Kareem",
-      "meaning": "The Most Generous"
+      "meaning": "The Most Generous",
+      "bnPronunciation": "আল-কারীম",
+      "bnMeaning": "মহানুভব, পরম দানশীল"
     },
     {
       "arabic": "الرَّقِيب",
       "transliteration": "Ar-Raqeeb",
-      "meaning": "The Watchful"
+      "meaning": "The Watchful",
+      "bnPronunciation": "আর-রাকীব",
+      "bnMeaning": "সর্বদা পর্যবেক্ষণকারী"
     },
     {
       "arabic": "الْمُجِيب",
       "transliteration": "Al-Mujeeb",
-      "meaning": "The Responsive One"
+      "meaning": "The Responsive One",
+      "bnPronunciation": "আল-মুজীব",
+      "bnMeaning": "ডাকে সাড়াদানকারী"
     },
     {
       "arabic": "الْوَاسِع",
       "transliteration": "Al-Wasi'",
-      "meaning": "The All-Encompassing"
+      "meaning": "The All-Encompassing",
+      "bnPronunciation": "আল-ওয়াসি",
+      "bnMeaning": "সর্বব্যাপী"
     },
     {
       "arabic": "الْحَكِيم",
       "transliteration": "Al-Hakeem",
-      "meaning": "The All-Wise"
+      "meaning": "The All-Wise",
+      "bnPronunciation": "আল-হাকীম",
+      "bnMeaning": "প্রজ্ঞাময়"
     },
     {
       "arabic": "الْوَدُود",
       "transliteration": "Al-Wadud",
-      "meaning": "The Most Loving"
+      "meaning": "The Most Loving",
+      "bnPronunciation": "আল-ওয়াদূদ",
+      "bnMeaning": "প্রেমময়"
     },
     {
       "arabic": "الْمَجِيد",
       "transliteration": "Al-Majeed",
-      "meaning": "The Glorious"
+      "meaning": "The Glorious",
+      "bnPronunciation": "আল-মাজীদ",
+      "bnMeaning": "গৌরবময়"
     },
     {
       "arabic": "الْبَاعِث",
       "transliteration": "Al-Ba'ith",
-      "meaning": "The Resurrector"
+      "meaning": "The Resurrector",
+      "bnPronunciation": "আল-বাইস",
+      "bnMeaning": "পুনরুত্থানকারী"
     },
     {
       "arabic": "الشَّهِيد",
       "transliteration": "Ash-Shaheed",
-      "meaning": "The Witness"
+      "meaning": "The Witness",
+      "bnPronunciation": "আশ-শাহীদ",
+      "bnMeaning": "সাক্ষী, সবকিছুর প্রত্যক্ষদর্শী"
     },
     {
       "arabic": "الْحَقّ",
       "transliteration": "Al-Haqq",
-      "meaning": "The Absolute Truth"
+      "meaning": "The Absolute Truth",
+      "bnPronunciation": "আল-হাক্ক",
+      "bnMeaning": "পরম সত্য"
     },
     {
       "arabic": "الْوَكِيل",
       "transliteration": "Al-Wakeel",
-      "meaning": "The Trustee"
+      "meaning": "The Trustee",
+      "bnPronunciation": "আল-ওয়াকীল",
+      "bnMeaning": "কর্মবিধায়ক, ভরসাস্থল"
     },
     {
       "arabic": "الْقَوِيّ",
       "transliteration": "Al-Qawiyy",
-      "meaning": "The All-Strong"
+      "meaning": "The All-Strong",
+      "bnPronunciation": "আল-কাউইয়্যু",
+      "bnMeaning": "মহাশক্তিমান"
     },
     {
       "arabic": "الْمَتِين",
       "transliteration": "Al-Mateen",
-      "meaning": "The Firm One"
+      "meaning": "The Firm One",
+      "bnPronunciation": "আল-মাতীন",
+      "bnMeaning": "সুদৃঢ়"
     },
     {
       "arabic": "الْوَلِيّ",
       "transliteration": "Al-Waliyy",
-      "meaning": "The Protecting Friend"
+      "meaning": "The Protecting Friend",
+      "bnPronunciation": "আল-ওয়ালিয়্যু",
+      "bnMeaning": "অভিভাবক ও বন্ধু"
     },
     {
       "arabic": "الْحَمِيد",
       "transliteration": "Al-Hameed",
-      "meaning": "The Praiseworthy"
+      "meaning": "The Praiseworthy",
+      "bnPronunciation": "আল-হামীদ",
+      "bnMeaning": "প্রশংসিত"
     },
     {
       "arabic": "الْمُحْصِي",
       "transliteration": "Al-Muhsi",
-      "meaning": "The All-Enumerating"
+      "meaning": "The All-Enumerating",
+      "bnPronunciation": "আল-মুহসী",
+      "bnMeaning": "সবকিছুর হিসাব রক্ষাকারী"
     },
     {
       "arabic": "الْمُبْدِئ",
       "transliteration": "Al-Mubdi'",
-      "meaning": "The Originator"
+      "meaning": "The Originator",
+      "bnPronunciation": "আল-মুবদি",
+      "bnMeaning": "প্রথম সৃষ্টিকারী"
     },
     {
       "arabic": "الْمُعِيد",
       "transliteration": "Al-Mu'eed",
-      "meaning": "The Restorer"
+      "meaning": "The Restorer",
+      "bnPronunciation": "আল-মুঈদ",
+      "bnMeaning": "পুনরায় সৃষ্টিকারী"
     },
     {
       "arabic": "الْمُحْيِي",
       "transliteration": "Al-Muhyi",
-      "meaning": "The Giver of Life"
+      "meaning": "The Giver of Life",
+      "bnPronunciation": "আল-মুহয়ী",
+      "bnMeaning": "জীবনদাতা"
     },
     {
       "arabic": "اَلْمُمِيت",
       "transliteration": "Al-Mumeet",
-      "meaning": "The Bringer of Death"
+      "meaning": "The Bringer of Death",
+      "bnPronunciation": "আল-মুমীত",
+      "bnMeaning": "মৃত্যুদাতা"
     },
     {
       "arabic": "الْحَيّ",
       "transliteration": "Al-Hayy",
-      "meaning": "The Ever-Living"
+      "meaning": "The Ever-Living",
+      "bnPronunciation": "আল-হাইয়্যু",
+      "bnMeaning": "চিরঞ্জীব"
     },
     {
       "arabic": "الْقَيُّوم",
       "transliteration": "Al-Qayyum",
-      "meaning": "The Self-Subsisting"
+      "meaning": "The Self-Subsisting",
+      "bnPronunciation": "আল-কাইয়্যূম",
+      "bnMeaning": "চিরস্থায়ী, সবকিছুর ধারক"
     },
     {
       "arabic": "الْوَاجِد",
       "transliteration": "Al-Wajid",
-      "meaning": "The Perceiver"
+      "meaning": "The Perceiver",
+      "bnPronunciation": "আল-ওয়াজিদ",
+      "bnMeaning": "সবকিছুর প্রাপক, অভাবমুক্ত"
     },
     {
       "arabic": "الْمَاجِد",
       "transliteration": "Al-Majid",
-      "meaning": "The Illustrious"
+      "meaning": "The Illustrious",
+      "bnPronunciation": "আল-মাজিদ",
+      "bnMeaning": "মহিমাময়"
     },
     {
       "arabic": "الْواحِد",
       "transliteration": "Al-Wahid",
-      "meaning": "The One"
+      "meaning": "The One",
+      "bnPronunciation": "আল-ওয়াহিদ",
+      "bnMeaning": "এক"
     },
     {
       "arabic": "اَلاَحَد",
       "transliteration": "Al-Ahad",
-      "meaning": "The Unique"
+      "meaning": "The Unique",
+      "bnPronunciation": "আল-আহাদ",
+      "bnMeaning": "অদ্বিতীয়"
     },
     {
       "arabic": "الصَّمَد",
       "transliteration": "As-Samad",
-      "meaning": "The Eternal Refuge"
+      "meaning": "The Eternal Refuge",
+      "bnPronunciation": "আস-সামাদ",
+      "bnMeaning": "অমুখাপেক্ষী, সবার আশ্রয়স্থল"
     },
     {
       "arabic": "الْقَادِر",
       "transliteration": "Al-Qadir",
-      "meaning": "The All-Able"
+      "meaning": "The All-Able",
+      "bnPronunciation": "আল-কাদির",
+      "bnMeaning": "সর্বশক্তিমান"
     },
     {
       "arabic": "الْمُقْتَدِر",
       "transliteration": "Al-Muqtadir",
-      "meaning": "The All-Determiner"
+      "meaning": "The All-Determiner",
+      "bnPronunciation": "আল-মুকতাদির",
+      "bnMeaning": "পূর্ণ ক্ষমতার অধিকারী"
     },
     {
       "arabic": "الْمُقَدِّم",
       "transliteration": "Al-Muqaddim",
-      "meaning": "The Expediter"
+      "meaning": "The Expediter",
+      "bnPronunciation": "আল-মুকাদ্দিম",
+      "bnMeaning": "অগ্রসরকারী"
     },
     {
       "arabic": "الْمُؤَخِّر",
       "transliteration": "Al-Mu'akhkhir",
-      "meaning": "The Delayer"
+      "meaning": "The Delayer",
+      "bnPronunciation": "আল-মুআখখির",
+      "bnMeaning": "পশ্চাতে স্থাপনকারী"
     },
     {
       "arabic": "الأوَّل",
       "transliteration": "Al-Awwal",
-      "meaning": "The First"
+      "meaning": "The First",
+      "bnPronunciation": "আল-আউয়াল",
+      "bnMeaning": "সর্বপ্রথম, অনাদি"
     },
     {
       "arabic": "الآخِر",
       "transliteration": "Al-Akhir",
-      "meaning": "The Last"
+      "meaning": "The Last",
+      "bnPronunciation": "আল-আখির",
+      "bnMeaning": "সর্বশেষ, অনন্ত"
     },
     {
       "arabic": "الظَّاهِر",
       "transliteration": "Az-Zahir",
-      "meaning": "The Manifest"
+      "meaning": "The Manifest",
+      "bnPronunciation": "আয-যাহির",
+      "bnMeaning": "প্রকাশ্য"
     },
     {
       "arabic": "الْبَاطِن",
       "transliteration": "Al-Batin",
-      "meaning": "The Hidden"
+      "meaning": "The Hidden",
+      "bnPronunciation": "আল-বাতিন",
+      "bnMeaning": "অপ্রকাশ্য, গোপন"
     },
     {
       "arabic": "الْوَالِي",
       "transliteration": "Al-Wali",
-      "meaning": "The Governor"
+      "meaning": "The Governor",
+      "bnPronunciation": "আল-ওয়ালী",
+      "bnMeaning": "সবকিছুর পরিচালক"
     },
     {
       "arabic": "الْمُتَعَالِي",
       "transliteration": "Al-Muta'ali",
-      "meaning": "The Self-Exalted"
+      "meaning": "The Self-Exalted",
+      "bnPronunciation": "আল-মুতাআলী",
+      "bnMeaning": "সর্বোচ্চ মর্যাদাবান"
     },
     {
       "arabic": "الْبَرّ",
       "transliteration": "Al-Barr",
-      "meaning": "The Source of Goodness"
+      "meaning": "The Source of Goodness",
+      "bnPronunciation": "আল-বার্র",
+      "bnMeaning": "কল্যাণময়"
     },
     {
       "arabic": "التَّوَّاب",
       "transliteration": "At-Tawwab",
-      "meaning": "The Acceptor of Repentance"
+      "meaning": "The Acceptor of Repentance",
+      "bnPronunciation": "আত-তাওয়াব",
+      "bnMeaning": "তওবা কবুলকারী"
     },
     {
       "arabic": "الْمُنْتَقِم",
       "transliteration": "Al-Muntaqim",
-      "meaning": "The Avenger"
+      "meaning": "The Avenger",
+      "bnPronunciation": "আল-মুনতাকিম",
+      "bnMeaning": "প্রতিফল দানকারী (অপরাধীদের শাস্তিদাতা)"
     },
     {
       "arabic": "العَفُوّ",
       "transliteration": "Al-Afuww",
-      "meaning": "The Pardoner"
+      "meaning": "The Pardoner",
+      "bnPronunciation": "আল-আফুউ",
+      "bnMeaning": "মার্জনাকারী"
     },
     {
       "arabic": "الرَّؤُوف",
       "transliteration": "Ar-Ra'oof",
-      "meaning": "The Most Kind"
+      "meaning": "The Most Kind",
+      "bnPronunciation": "আর-রাউফ",
+      "bnMeaning": "পরম স্নেহশীল"
     },
     {
       "arabic": "مَالِكُ الْمُلْك",
       "transliteration": "Malik-ul-Mulk",
-      "meaning": "Owner of All Sovereignty"
+      "meaning": "Owner of All Sovereignty",
+      "bnPronunciation": "মালিকুল মুলক",
+      "bnMeaning": "সমগ্র রাজত্বের মালিক"
     },
     {
       "arabic": "ذُو الْجَلَالِ وَ الإكْرَام",
       "transliteration": "Dhul-Jalali-wal-Ikram",
-      "meaning": "Lord of Majesty and Generosity"
+      "meaning": "Lord of Majesty and Generosity",
+      "bnPronunciation": "যুল জালালি ওয়াল ইকরাম",
+      "bnMeaning": "মহিমা ও মহানুভবতার অধিকারী"
     },
     {
       "arabic": "الْمُقْسِط",
       "transliteration": "Al-Muqsit",
-      "meaning": "The Equitable One"
+      "meaning": "The Equitable One",
+      "bnPronunciation": "আল-মুকসিত",
+      "bnMeaning": "ন্যায়বিচারক"
     },
     {
       "arabic": "الْجَامِع",
       "transliteration": "Al-Jami'",
-      "meaning": "The Gatherer"
+      "meaning": "The Gatherer",
+      "bnPronunciation": "আল-জামি",
+      "bnMeaning": "একত্রকারী"
     },
     {
       "arabic": "الْغَنِيّ",
       "transliteration": "Al-Ghani",
-      "meaning": "The Self-Sufficient"
+      "meaning": "The Self-Sufficient",
+      "bnPronunciation": "আল-গানিয়্যু",
+      "bnMeaning": "অভাবমুক্ত"
     },
     {
       "arabic": "الْمُغْنِي",
       "transliteration": "Al-Mughni",
-      "meaning": "The Enricher"
+      "meaning": "The Enricher",
+      "bnPronunciation": "আল-মুগনী",
+      "bnMeaning": "অভাবমোচনকারী"
     },
     {
       "arabic": "الْمَانِع",
       "transliteration": "Al-Mani'",
-      "meaning": "The Preventer of Harm"
+      "meaning": "The Preventer of Harm",
+      "bnPronunciation": "আল-মানি",
+      "bnMeaning": "প্রতিরোধকারী"
     },
     {
       "arabic": "الضَّار",
       "transliteration": "Ad-Darr",
-      "meaning": "The Distresser"
+      "meaning": "The Distresser",
+      "bnPronunciation": "আদ-দার্র",
+      "bnMeaning": "ক্ষতির ক্ষমতার অধিকারী"
     },
     {
       "arabic": "النَّافِع",
       "transliteration": "An-Nafi'",
-      "meaning": "The Propitious"
+      "meaning": "The Propitious",
+      "bnPronunciation": "আন-নাফি",
+      "bnMeaning": "কল্যাণকারী"
     },
     {
       "arabic": "النُّور",
       "transliteration": "An-Nur",
-      "meaning": "The Light"
+      "meaning": "The Light",
+      "bnPronunciation": "আন-নূর",
+      "bnMeaning": "জ্যোতি"
     },
     {
       "arabic": "الْهَادِي",
       "transliteration": "Al-Hadi",
-      "meaning": "The Guide"
+      "meaning": "The Guide",
+      "bnPronunciation": "আল-হাদী",
+      "bnMeaning": "পথপ্রদর্শক"
     },
     {
       "arabic": "الْبَدِيع",
       "transliteration": "Al-Badi'",
-      "meaning": "The Incomparable Originator"
+      "meaning": "The Incomparable Originator",
+      "bnPronunciation": "আল-বাদী",
+      "bnMeaning": "অতুলনীয় স্রষ্টা"
     },
     {
       "arabic": "الْبَاقِي",
       "transliteration": "Al-Baqi",
-      "meaning": "The Everlasting"
+      "meaning": "The Everlasting",
+      "bnPronunciation": "আল-বাকী",
+      "bnMeaning": "চিরস্থায়ী"
     },
     {
       "arabic": "الْوَارِث",
       "transliteration": "Al-Warith",
-      "meaning": "The Inheritor"
+      "meaning": "The Inheritor",
+      "bnPronunciation": "আল-ওয়ারিস",
+      "bnMeaning": "সবকিছুর উত্তরাধিকারী"
     },
     {
       "arabic": "الرَّشِيد",
       "transliteration": "Ar-Rasheed",
-      "meaning": "The Righteous Guide"
+      "meaning": "The Righteous Guide",
+      "bnPronunciation": "আর-রাশীদ",
+      "bnMeaning": "সঠিক পথের দিশারি"
     },
     {
       "arabic": "الصَّبُور",
       "transliteration": "As-Saboor",
-      "meaning": "The Patient"
+      "meaning": "The Patient",
+      "bnPronunciation": "আস-সাবূর",
+      "bnMeaning": "পরম ধৈর্যশীল"
     }
   ],
   "dailyDuas": [
     {
       "arabic": "رَبِّ زِدْنِي عِلْمًا",
       "translation": "My Lord, increase me in knowledge.",
-      "occasion": "For seeking knowledge"
+      "occasion": "For seeking knowledge",
+      "transliteration": "Rabbi zidni 'ilma.",
+      "bnPronunciation": "রাব্বি যিদনি ইলমা।",
+      "bnMeaning": "হে আমার রব, আমার জ্ঞান বৃদ্ধি করে দিন।",
+      "bnOccasion": "জ্ঞান অর্জনের জন্য"
     },
     {
       "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
       "translation": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
-      "occasion": "A comprehensive daily dua"
+      "occasion": "A comprehensive daily dua",
+      "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+      "bnPronunciation": "রাব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাও ওয়া ফিল আখিরাতি হাসানাতাও ওয়া কিনা আযাবান নার।",
+      "bnMeaning": "হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং জাহান্নামের আযাব থেকে আমাদের রক্ষা করুন।",
+      "bnOccasion": "প্রতিদিনের পূর্ণাঙ্গ দোয়া"
     },
     {
       "arabic": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
       "translation": "O Allah, help me remember You, thank You, and worship You in the best way.",
-      "occasion": "After each prayer"
+      "occasion": "After each prayer",
+      "transliteration": "Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik.",
+      "bnPronunciation": "আল্লাহুম্মা আইন্নি আলা যিকরিকা ওয়া শুকরিকা ওয়া হুসনি ইবাদাতিক।",
+      "bnMeaning": "হে আল্লাহ, আপনার যিকির, আপনার শুকরিয়া আদায় এবং সুন্দরভাবে আপনার ইবাদত করতে আমাকে সাহায্য করুন।",
+      "bnOccasion": "প্রতি নামাজের পরে"
     },
     {
       "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
       "translation": "Allah is sufficient for us, and He is the best disposer of affairs.",
-      "occasion": "In times of worry"
+      "occasion": "In times of worry",
+      "transliteration": "Hasbunallahu wa ni'mal wakil.",
+      "bnPronunciation": "হাসবুনাল্লাহু ওয়া নি‘মাল ওয়াকিল।",
+      "bnMeaning": "আল্লাহই আমাদের জন্য যথেষ্ট, আর তিনিই উত্তম কর্মবিধায়ক।",
+      "bnOccasion": "দুশ্চিন্তার সময়"
     },
     {
       "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ",
       "translation": "O Allah, I ask You for well-being.",
-      "occasion": "A short daily dua"
+      "occasion": "A short daily dua",
+      "transliteration": "Allahumma inni as'alukal-'afiyah.",
+      "bnPronunciation": "আল্লাহুম্মা ইন্নি আসআলুকাল আফিয়াহ।",
+      "bnMeaning": "হে আল্লাহ, আমি আপনার কাছে সুস্থতা ও নিরাপত্তা চাই।",
+      "bnOccasion": "ছোট একটি দৈনিক দোয়া"
     }
   ],
   "lifeStages": [
     {
       "label": "Born",
-      "note": "A single breath, and a whole life begins."
+      "note": "A single breath, and a whole life begins.",
+      "labelBn": "জন্ম",
+      "noteBn": "একটি নিঃশ্বাস, আর শুরু হয় পুরো একটি জীবন।"
     },
     {
       "label": "Child",
-      "note": "Curious, learning, unaware of time."
+      "note": "Curious, learning, unaware of time.",
+      "labelBn": "শৈশব",
+      "noteBn": "কৌতূহলী, শিখছে, সময়ের হিসাব নেই।"
     },
     {
       "label": "Teen",
-      "note": "Chasing identity, testing limits."
+      "note": "Chasing identity, testing limits.",
+      "labelBn": "কৈশোর",
+      "noteBn": "নিজেকে খোঁজা, সীমা পরখ করা।"
     },
     {
       "label": "Adult",
-      "note": "Building, striving, responsible for others."
+      "note": "Building, striving, responsible for others.",
+      "labelBn": "যৌবন",
+      "noteBn": "গড়ে তোলা, চেষ্টা করা, অন্যের দায়িত্ব নেওয়া।"
     },
     {
       "label": "Elder",
-      "note": "Slower steps, deeper reflection."
+      "note": "Slower steps, deeper reflection.",
+      "labelBn": "বার্ধক্য",
+      "noteBn": "ধীর পদক্ষেপ, গভীর ভাবনা।"
     },
     {
       "label": "Return",
-      "note": "Every soul shall taste death — Surah Al-Imran 3:185."
+      "note": "Every soul shall taste death — Surah Al-Imran 3:185.",
+      "labelBn": "প্রত্যাবর্তন",
+      "noteBn": "প্রত্যেক প্রাণীকেই মৃত্যুর স্বাদ গ্রহণ করতে হবে — সূরা আলে ইমরান ৩:১৮৫।"
     }
   ],
   "prophetsJourney": [
@@ -708,145 +1009,217 @@
       "name": "Adam",
       "arabic": "آدم",
       "topic": "The first human — creation, trial, and repentance.",
-      "summary": "The first human being created by Allah, and the first prophet. He and Hawwa (Eve) were placed in Paradise, then sent to Earth after a moment of forgetfulness. His story sets the pattern for every human struggle: temptation, error, and the mercy of returning to Allah."
+      "summary": "The first human being created by Allah, and the first prophet. He and Hawwa (Eve) were placed in Paradise, then sent to Earth after a moment of forgetfulness. His story sets the pattern for every human struggle: temptation, error, and the mercy of returning to Allah.",
+      "nameBn": "আদম (আ.)",
+      "topicBn": "প্রথম মানুষ — সৃষ্টি, পরীক্ষা ও তওবা।",
+      "summaryBn": "আল্লাহর সৃষ্ট প্রথম মানুষ এবং প্রথম নবী। তাঁকে ও হাওয়া (আ.)-কে জান্নাতে রাখা হয়েছিল, পরে এক মুহূর্তের ভুলের পর পৃথিবীতে পাঠানো হয়। তাঁর ঘটনাই প্রতিটি মানুষের সংগ্রামের নকশা: প্রলোভন, ভুল, আর আল্লাহর দিকে ফিরে আসার রহমত।"
     },
     {
       "name": "Idris",
       "arabic": "إدريس",
       "topic": "Knowledge, patience, and righteousness.",
-      "summary": "An early prophet praised in the Qur'an for his truthfulness and elevated status. Little detail is given about his life, but he's remembered as a model of patience, knowledge, and devotion long before later, better-known prophets."
+      "summary": "An early prophet praised in the Qur'an for his truthfulness and elevated status. Little detail is given about his life, but he's remembered as a model of patience, knowledge, and devotion long before later, better-known prophets.",
+      "nameBn": "ইদরিস (আ.)",
+      "topicBn": "জ্ঞান, ধৈর্য ও সততা।",
+      "summaryBn": "প্রাথমিক যুগের একজন নবী, কুরআনে যাঁর সত্যবাদিতা ও উচ্চ মর্যাদার প্রশংসা করা হয়েছে। তাঁর জীবনের বিস্তারিত খুব বেশি জানা যায় না, তবে পরবর্তী সুপরিচিত নবীদের অনেক আগেই তিনি ধৈর্য, জ্ঞান ও আল্লাহভক্তির আদর্শ হিসেবে স্মরণীয়।"
     },
     {
       "name": "Nuh (Noah)",
       "arabic": "نوح",
       "topic": "Nearly a thousand years of patient calling; the Great Flood.",
-      "summary": "Called his people to monotheism for close to a thousand years, facing mockery and rejection almost the entire time. When they refused to listen, Allah commanded him to build an ark, and a great flood saved the believers while punishing the rest."
+      "summary": "Called his people to monotheism for close to a thousand years, facing mockery and rejection almost the entire time. When they refused to listen, Allah commanded him to build an ark, and a great flood saved the believers while punishing the rest.",
+      "nameBn": "নূহ (আ.)",
+      "topicBn": "প্রায় এক হাজার বছরের ধৈর্যময় দাওয়াত; মহাপ্লাবন।",
+      "summaryBn": "প্রায় এক হাজার বছর ধরে নিজের জাতিকে তাওহিদের দিকে আহ্বান করেছেন, আর প্রায় পুরো সময়টাই উপহাস ও প্রত্যাখ্যানের মুখোমুখি হয়েছেন। তারা যখন কিছুতেই শুনল না, আল্লাহ তাঁকে নৌকা বানানোর নির্দেশ দিলেন — মহাপ্লাবনে মুমিনরা রক্ষা পেল, বাকিরা শাস্তি পেল।"
     },
     {
       "name": "Hud",
       "arabic": "هود",
       "topic": "Warned his people against arrogance and idolatry.",
-      "summary": "Sent to the people of 'Ad, a powerful civilization known for their impressive architecture and physical strength. He warned them against arrogance and idol worship, but they dismissed him — until a devastating windstorm proved his warning true."
+      "summary": "Sent to the people of 'Ad, a powerful civilization known for their impressive architecture and physical strength. He warned them against arrogance and idol worship, but they dismissed him — until a devastating windstorm proved his warning true.",
+      "nameBn": "হুদ (আ.)",
+      "topicBn": "অহংকার ও মূর্তিপূজার বিরুদ্ধে সতর্ক করেছেন।",
+      "summaryBn": "শক্তিশালী আদ জাতির কাছে প্রেরিত হয়েছিলেন, যারা চমৎকার স্থাপত্য আর শারীরিক শক্তির জন্য বিখ্যাত ছিল। তিনি তাদের অহংকার ও মূর্তিপূজা থেকে সাবধান করেছিলেন, কিন্তু তারা তাঁকে উপেক্ষা করল — শেষে এক ভয়াবহ ঝড়ো বাতাস তাঁর সতর্কবাণীকে সত্য প্রমাণ করল।"
     },
     {
       "name": "Salih",
       "arabic": "صالح",
       "topic": "The miracle of the she-camel; a call to humility.",
-      "summary": "Sent to the people of Thamud, who were given a miraculous she-camel as a sign from Allah. When they killed the camel out of arrogance and defiance, a swift punishment followed, standing as a lesson in humility and respecting divine signs."
+      "summary": "Sent to the people of Thamud, who were given a miraculous she-camel as a sign from Allah. When they killed the camel out of arrogance and defiance, a swift punishment followed, standing as a lesson in humility and respecting divine signs.",
+      "nameBn": "সালেহ (আ.)",
+      "topicBn": "উটনীর মুজিজা; বিনয়ের আহ্বান।",
+      "summaryBn": "সামুদ জাতির কাছে প্রেরিত, যাদেরকে আল্লাহর নিদর্শন হিসেবে এক অলৌকিক উটনী দেওয়া হয়েছিল। অহংকার ও অবাধ্যতায় তারা উটনীটিকে হত্যা করলে দ্রুত শাস্তি নেমে আসে — যা বিনয় এবং আল্লাহর নিদর্শনের প্রতি সম্মানের এক শিক্ষা।"
     },
     {
       "name": "Ibrahim (Abraham)",
       "arabic": "إبراهيم",
       "topic": "Monotheism, sacrifice, and being called 'Khalilullah' — the friend of Allah.",
-      "summary": "Known as 'Khalilullah', the friend of Allah. He broke his people's idols, survived being thrown into a fire, and was tested with the near-sacrifice of his son — becoming the father of monotheism for many nations that followed."
+      "summary": "Known as 'Khalilullah', the friend of Allah. He broke his people's idols, survived being thrown into a fire, and was tested with the near-sacrifice of his son — becoming the father of monotheism for many nations that followed.",
+      "nameBn": "ইবরাহিম (আ.)",
+      "topicBn": "তাওহিদ, ত্যাগ এবং 'খলিলুল্লাহ' — আল্লাহর বন্ধু উপাধি।",
+      "summaryBn": "'খলিলুল্লাহ' বা আল্লাহর বন্ধু নামে পরিচিত। তিনি নিজের জাতির মূর্তি ভেঙেছেন, আগুনে নিক্ষিপ্ত হয়েও রক্ষা পেয়েছেন, এবং প্রিয় পুত্রকে কুরবানি করার পরীক্ষার মুখোমুখি হয়েছেন — পরবর্তী বহু জাতির কাছে তিনি তাওহিদের পিতা।"
     },
     {
       "name": "Lut (Lot)",
       "arabic": "لوط",
       "topic": "A warning against immorality and injustice.",
-      "summary": "A nephew of Ibrahim sent to a town steeped in immorality and injustice. Despite his warnings, the people persisted, and the town was ultimately destroyed while Lut and his believing family were saved."
+      "summary": "A nephew of Ibrahim sent to a town steeped in immorality and injustice. Despite his warnings, the people persisted, and the town was ultimately destroyed while Lut and his believing family were saved.",
+      "nameBn": "লুত (আ.)",
+      "topicBn": "অশ্লীলতা ও অন্যায়ের বিরুদ্ধে সতর্কবাণী।",
+      "summaryBn": "ইবরাহিম (আ.)-এর ভাতিজা, যাঁকে অশ্লীলতা ও অন্যায়ে ডুবে থাকা এক জনপদে পাঠানো হয়েছিল। তাঁর বারবার সতর্ক করার পরও লোকেরা বিরত হয়নি; শেষে জনপদটি ধ্বংস হয়, আর লুত (আ.) ও তাঁর ঈমানদার পরিবার রক্ষা পান।"
     },
     {
       "name": "Ismail (Ishmael)",
       "arabic": "إسماعيل",
       "topic": "Obedience and patience at the edge of sacrifice.",
-      "summary": "The son who calmly accepted being offered as a sacrifice in obedience to Allah's command, only for Allah to replace him with a ram at the last moment. His trust and patience are commemorated every year during Eid al-Adha."
+      "summary": "The son who calmly accepted being offered as a sacrifice in obedience to Allah's command, only for Allah to replace him with a ram at the last moment. His trust and patience are commemorated every year during Eid al-Adha.",
+      "nameBn": "ইসমাইল (আ.)",
+      "topicBn": "কুরবানির মুহূর্তে আনুগত্য ও ধৈর্য।",
+      "summaryBn": "যে পুত্র আল্লাহর আদেশ পালনে শান্তভাবে নিজেকে কুরবানির জন্য পেশ করেছিলেন; শেষ মুহূর্তে আল্লাহ তাঁর বদলে একটি দুম্বা পাঠিয়ে দেন। তাঁর আস্থা ও ধৈর্য প্রতি বছর ঈদুল আজহায় স্মরণ করা হয়।"
     },
     {
       "name": "Ishaq (Isaac)",
       "arabic": "إسحاق",
       "topic": "Continuation of the covenant of prophethood.",
-      "summary": "Ibrahim's second son, through whom prophethood continued into later generations. His life is closely tied to the broader story of his father and the covenant passed down through his own children."
+      "summary": "Ibrahim's second son, through whom prophethood continued into later generations. His life is closely tied to the broader story of his father and the covenant passed down through his own children.",
+      "nameBn": "ইসহাক (আ.)",
+      "topicBn": "নবুয়তের ধারার অব্যাহত পথচলা।",
+      "summaryBn": "ইবরাহিম (আ.)-এর দ্বিতীয় পুত্র, যাঁর মাধ্যমে নবুয়তের ধারা পরবর্তী প্রজন্মে প্রবাহিত হয়েছে। তাঁর জীবন পিতার বৃহত্তর ঘটনা এবং নিজের সন্তানদের মাধ্যমে চলমান অঙ্গীকারের সাথে গভীরভাবে জড়িত।"
     },
     {
       "name": "Yaqub (Jacob)",
       "arabic": "يعقوب",
       "topic": "Patience through decades of loss and hope.",
-      "summary": "Endured decades of grief after losing his beloved son Yusuf, never giving up hope of being reunited with him. His patience through prolonged sorrow is held up as a model of quiet, enduring faith."
+      "summary": "Endured decades of grief after losing his beloved son Yusuf, never giving up hope of being reunited with him. His patience through prolonged sorrow is held up as a model of quiet, enduring faith.",
+      "nameBn": "ইয়াকুব (আ.)",
+      "topicBn": "দীর্ঘ বিচ্ছেদ ও আশার মাঝে ধৈর্য।",
+      "summaryBn": "প্রিয় পুত্র ইউসুফ (আ.)-কে হারিয়ে দীর্ঘ বছর শোকে কাটিয়েছেন, তবুও আবার মিলনের আশা কখনো ছাড়েননি। দীর্ঘ দুঃখের মধ্যে তাঁর এই ধৈর্য নীরব ও অটল ঈমানের আদর্শ।"
     },
     {
       "name": "Yusuf (Joseph)",
       "arabic": "يوسف",
       "topic": "Betrayal, trial, and forgiveness — the best of stories.",
-      "summary": "Betrayed by his own brothers, sold into slavery, and imprisoned on a false accusation — yet he rose to a position of power in Egypt and forgave everyone who wronged him. His story is called the most detailed and instructive in the Qur'an."
+      "summary": "Betrayed by his own brothers, sold into slavery, and imprisoned on a false accusation — yet he rose to a position of power in Egypt and forgave everyone who wronged him. His story is called the most detailed and instructive in the Qur'an.",
+      "nameBn": "ইউসুফ (আ.)",
+      "topicBn": "বিশ্বাসঘাতকতা, পরীক্ষা ও ক্ষমা — সর্বোত্তম কাহিনি।",
+      "summaryBn": "নিজের ভাইদের বিশ্বাসঘাতকতার শিকার হয়ে দাস হিসেবে বিক্রি হয়েছেন, মিথ্যা অভিযোগে কারাবন্দী হয়েছেন — তবুও মিসরে ক্ষমতার আসনে পৌঁছেছেন এবং যারা তাঁর প্রতি অন্যায় করেছিল সবাইকে ক্ষমা করেছেন। কুরআনে তাঁর কাহিনিকে সর্বোত্তম কাহিনি বলা হয়েছে।"
     },
     {
       "name": "Ayyub (Job)",
       "arabic": "أيوب",
       "topic": "Patience in prolonged suffering and illness.",
-      "summary": "Lost his wealth, his health, and his children, yet never stopped praising Allah. His patience through extreme, prolonged suffering has made his name synonymous with steadfastness in hardship."
+      "summary": "Lost his wealth, his health, and his children, yet never stopped praising Allah. His patience through extreme, prolonged suffering has made his name synonymous with steadfastness in hardship.",
+      "nameBn": "আইয়ুব (আ.)",
+      "topicBn": "দীর্ঘ কষ্ট ও অসুস্থতায় ধৈর্য।",
+      "summaryBn": "সম্পদ, স্বাস্থ্য ও সন্তান — সবই হারিয়েছেন, তবুও আল্লাহর প্রশংসা কখনো থামাননি। চরম ও দীর্ঘ কষ্টে তাঁর ধৈর্যের কারণে তাঁর নাম বিপদে অবিচলতার প্রতীক হয়ে আছে।"
     },
     {
       "name": "Shuayb",
       "arabic": "شعيب",
       "topic": "Honesty in trade and dealing justly with people.",
-      "summary": "Sent to a community notorious for cheating in trade and dealing dishonestly. He called them to fairness in business and worship of Allah alone, warning that no amount of profit is worth built on dishonesty."
+      "summary": "Sent to a community notorious for cheating in trade and dealing dishonestly. He called them to fairness in business and worship of Allah alone, warning that no amount of profit is worth built on dishonesty.",
+      "nameBn": "শুয়াইব (আ.)",
+      "topicBn": "ব্যবসায় সততা ও মানুষের সাথে ন্যায্য আচরণ।",
+      "summaryBn": "এমন এক জাতির কাছে প্রেরিত, যারা ব্যবসায় প্রতারণা ও অসততার জন্য কুখ্যাত ছিল। তিনি তাদের লেনদেনে ন্যায্যতা এবং এক আল্লাহর ইবাদতের দিকে ডেকেছেন, আর সতর্ক করেছেন — অসততার ওপর গড়া কোনো লাভই মূল্যবান নয়।"
     },
     {
       "name": "Musa (Moses)",
       "arabic": "موسى",
       "topic": "Liberation, the Torah, and direct conversation with Allah.",
-      "summary": "Raised in Pharaoh's own palace, then called by Allah at Mount Sinai to free the Israelites from slavery. His confrontations with Pharaoh, the parting of the sea, and receiving the Torah make his story the most repeated in the Qur'an."
+      "summary": "Raised in Pharaoh's own palace, then called by Allah at Mount Sinai to free the Israelites from slavery. His confrontations with Pharaoh, the parting of the sea, and receiving the Torah make his story the most repeated in the Qur'an.",
+      "nameBn": "মুসা (আ.)",
+      "topicBn": "মুক্তি, তাওরাত এবং আল্লাহর সাথে সরাসরি কথোপকথন।",
+      "summaryBn": "ফেরাউনের নিজের প্রাসাদে বেড়ে উঠেছেন, তারপর তূর পাহাড়ে আল্লাহ তাঁকে বনি ইসরাইলকে দাসত্ব থেকে মুক্ত করার দায়িত্ব দেন। ফেরাউনের মুখোমুখি হওয়া, সমুদ্র বিভক্ত হওয়া এবং তাওরাত লাভ — কুরআনে তাঁর ঘটনাই সবচেয়ে বেশি বার এসেছে।"
     },
     {
       "name": "Harun (Aaron)",
       "arabic": "هارون",
       "topic": "Support, eloquence, and standing beside his brother.",
-      "summary": "Musa's brother and closest support, gifted with eloquence to help carry the message. He stood beside Musa through the hardest confrontations, a reminder that even prophets needed people they could lean on."
+      "summary": "Musa's brother and closest support, gifted with eloquence to help carry the message. He stood beside Musa through the hardest confrontations, a reminder that even prophets needed people they could lean on.",
+      "nameBn": "হারুন (আ.)",
+      "topicBn": "সহায়তা, বাগ্মিতা এবং ভাইয়ের পাশে থাকা।",
+      "summaryBn": "মুসা (আ.)-এর ভাই ও সবচেয়ে কাছের সহযোগী, বার্তা পৌঁছাতে সাহায্য করার জন্য যাঁকে বাগ্মিতা দান করা হয়েছিল। কঠিনতম মুহূর্তগুলোতেও তিনি মুসা (আ.)-এর পাশে ছিলেন — মনে করিয়ে দেয়, নবীদেরও ভরসা করার মতো মানুষের প্রয়োজন ছিল।"
     },
     {
       "name": "Dawud (David)",
       "arabic": "داود",
       "topic": "Justice, the Psalms, and a grateful heart.",
-      "summary": "A king known for his justice, beautiful recitation of the Psalms (Zabur), and remarkable gratitude despite ruling over a vast kingdom. He balanced worldly power with constant remembrance of Allah."
+      "summary": "A king known for his justice, beautiful recitation of the Psalms (Zabur), and remarkable gratitude despite ruling over a vast kingdom. He balanced worldly power with constant remembrance of Allah.",
+      "nameBn": "দাউদ (আ.)",
+      "topicBn": "ন্যায়বিচার, যাবুর এবং কৃতজ্ঞ হৃদয়।",
+      "summaryBn": "ন্যায়বিচার, যাবুরের সুমধুর তিলাওয়াত এবং বিশাল রাজ্যের শাসক হয়েও অসাধারণ কৃতজ্ঞতার জন্য পরিচিত একজন বাদশাহ। দুনিয়াবি ক্ষমতার সাথে তিনি আল্লাহর অবিরাম যিকিরের ভারসাম্য রেখেছেন।"
     },
     {
       "name": "Sulaiman (Solomon)",
       "arabic": "سليمان",
       "topic": "Wisdom, vast dominion, and humility in gratitude.",
-      "summary": "Inherited his father Dawud's kingdom and was given authority over jinn, animals, and the wind, along with immense wealth. Despite this, he remained humble, always attributing his blessings back to Allah's favor."
+      "summary": "Inherited his father Dawud's kingdom and was given authority over jinn, animals, and the wind, along with immense wealth. Despite this, he remained humble, always attributing his blessings back to Allah's favor.",
+      "nameBn": "সুলাইমান (আ.)",
+      "topicBn": "প্রজ্ঞা, বিশাল রাজত্ব এবং কৃতজ্ঞতায় বিনয়।",
+      "summaryBn": "পিতা দাউদ (আ.)-এর রাজত্বের উত্তরাধিকারী হয়েছেন এবং জিন, পশুপাখি ও বাতাসের ওপর কর্তৃত্বসহ বিপুল সম্পদ পেয়েছেন। এত কিছুর পরও তিনি বিনয়ী ছিলেন, সব নিয়ামতকে আল্লাহর অনুগ্রহ বলেই স্বীকার করতেন।"
     },
     {
       "name": "Ilyas (Elijah)",
       "arabic": "إلياس",
       "topic": "Calling his people away from idol worship.",
-      "summary": "Called his people away from worshipping an idol back to the worship of Allah alone. He faced fierce resistance from a society deeply attached to its false gods, staying firm in his message regardless."
+      "summary": "Called his people away from worshipping an idol back to the worship of Allah alone. He faced fierce resistance from a society deeply attached to its false gods, staying firm in his message regardless.",
+      "nameBn": "ইলিয়াস (আ.)",
+      "topicBn": "নিজের জাতিকে মূর্তিপূজা থেকে ফিরিয়ে আনার আহ্বান।",
+      "summaryBn": "নিজের জাতিকে একটি মূর্তির পূজা ছেড়ে এক আল্লাহর ইবাদতে ফিরে আসার আহ্বান জানিয়েছেন। মিথ্যা উপাস্যের প্রতি গভীরভাবে আসক্ত এক সমাজের তীব্র বিরোধিতার মুখেও তিনি নিজের বার্তায় অবিচল ছিলেন।"
     },
     {
       "name": "Al-Yasa (Elisha)",
       "arabic": "اليسع",
       "topic": "Continuing the guidance after Ilyas.",
-      "summary": "Continued the mission after Ilyas, carrying the same call to his community. The Qur'an lists him among the righteous, though it shares few specific details of his life."
+      "summary": "Continued the mission after Ilyas, carrying the same call to his community. The Qur'an lists him among the righteous, though it shares few specific details of his life.",
+      "nameBn": "আল-ইয়াসা (আ.)",
+      "topicBn": "ইলিয়াস (আ.)-এর পর হেদায়াতের ধারা অব্যাহত রাখা।",
+      "summaryBn": "ইলিয়াস (আ.)-এর পর একই দাওয়াত নিয়ে নিজের সম্প্রদায়ের কাছে মিশন চালিয়ে গেছেন। কুরআন তাঁকে সৎকর্মশীলদের মধ্যে উল্লেখ করেছে, যদিও তাঁর জীবনের বিস্তারিত খুব কমই জানানো হয়েছে।"
     },
     {
       "name": "Yunus (Jonah)",
       "arabic": "يونس",
       "topic": "Repentance from within the belly of the whale.",
-      "summary": "Left his people in frustration without Allah's permission and ended up swallowed by a whale. His prayer of repentance from within its belly is one of the most quoted verses on turning back to Allah in distress."
+      "summary": "Left his people in frustration without Allah's permission and ended up swallowed by a whale. His prayer of repentance from within its belly is one of the most quoted verses on turning back to Allah in distress.",
+      "nameBn": "ইউনুস (আ.)",
+      "topicBn": "মাছের পেটের ভেতর থেকে তওবা।",
+      "summaryBn": "আল্লাহর অনুমতি ছাড়াই হতাশ হয়ে নিজের জাতিকে ছেড়ে চলে গিয়েছিলেন, এরপর এক বিশাল মাছ তাঁকে গিলে ফেলে। মাছের পেটের ভেতর থেকে করা তাঁর তওবার দোয়া বিপদে আল্লাহর দিকে ফিরে আসার সবচেয়ে বেশি উচ্চারিত আয়াতগুলোর একটি।"
     },
     {
       "name": "Zakariya (Zechariah)",
       "arabic": "زكريا",
       "topic": "A prayer for righteous offspring, answered in old age.",
-      "summary": "Prayed for a righteous child late into old age, when it seemed biologically impossible. Allah answered with Yahya, a lesson in never underestimating the power of a sincere, persistent prayer."
+      "summary": "Prayed for a righteous child late into old age, when it seemed biologically impossible. Allah answered with Yahya, a lesson in never underestimating the power of a sincere, persistent prayer.",
+      "nameBn": "যাকারিয়া (আ.)",
+      "topicBn": "বার্ধক্যে কবুল হওয়া নেক সন্তানের দোয়া।",
+      "summaryBn": "বার্ধক্যের শেষ প্রান্তে, যখন সন্তান লাভ প্রায় অসম্ভব মনে হচ্ছিল, তখনও তিনি একটি নেক সন্তানের জন্য দোয়া করেছেন। আল্লাহ তাঁকে ইয়াহইয়া (আ.)-কে দান করেন — আন্তরিক ও অবিরাম দোয়ার শক্তিকে কখনো ছোট করে না দেখার এক শিক্ষা।"
     },
     {
       "name": "Yahya (John)",
       "arabic": "يحيى",
       "topic": "Purity and righteousness from childhood.",
-      "summary": "Given wisdom and purity from a very young age, living a life devoted entirely to worship and guidance. He's remembered for his integrity and the seriousness with which he approached his mission from childhood."
+      "summary": "Given wisdom and purity from a very young age, living a life devoted entirely to worship and guidance. He's remembered for his integrity and the seriousness with which he approached his mission from childhood.",
+      "nameBn": "ইয়াহইয়া (আ.)",
+      "topicBn": "শৈশব থেকেই পবিত্রতা ও সততা।",
+      "summaryBn": "খুব অল্প বয়সেই প্রজ্ঞা ও পবিত্রতা লাভ করেছেন, এবং পুরো জীবন ইবাদত ও হেদায়াতে উৎসর্গ করেছেন। শৈশব থেকেই নিজের দায়িত্বের প্রতি তাঁর সততা ও গাম্ভীর্যের জন্য তিনি স্মরণীয়।"
     },
     {
       "name": "Isa (Jesus)",
       "arabic": "عيسى",
       "topic": "Miracles, compassion, and calling to worship Allah alone.",
-      "summary": "Born miraculously to Maryam without a father, and given the ability to perform miracles by Allah's permission. He called his people to worship Allah alone, and the Qur'an describes him with deep honor while rejecting claims of divinity."
+      "summary": "Born miraculously to Maryam without a father, and given the ability to perform miracles by Allah's permission. He called his people to worship Allah alone, and the Qur'an describes him with deep honor while rejecting claims of divinity.",
+      "nameBn": "ঈসা (আ.)",
+      "topicBn": "মুজিজা, মমতা এবং এক আল্লাহর ইবাদতের আহ্বান।",
+      "summaryBn": "পিতা ছাড়াই মারইয়াম (আ.)-এর গর্ভে অলৌকিকভাবে জন্মগ্রহণ করেছেন, এবং আল্লাহর অনুমতিতে মুজিজা দেখানোর ক্ষমতা পেয়েছেন। তিনি নিজের জাতিকে এক আল্লাহর ইবাদতের দিকে ডেকেছেন; কুরআন তাঁকে গভীর সম্মানের সাথে বর্ণনা করে, তবে তাঁর ঈশ্বরত্বের দাবি প্রত্যাখ্যান করে।"
     },
     {
       "name": "Muhammad ﷺ",
       "arabic": "محمد",
       "topic": "The seal of the prophets — mercy to all of creation.",
-      "summary": "The final messenger, sent as a mercy to all of creation. His life — from an orphaned childhood in Makkah to receiving the Qur'an and establishing a community built on justice and compassion — completes and confirms the message of every prophet before him."
+      "summary": "The final messenger, sent as a mercy to all of creation. His life — from an orphaned childhood in Makkah to receiving the Qur'an and establishing a community built on justice and compassion — completes and confirms the message of every prophet before him.",
+      "nameBn": "মুহাম্মদ ﷺ",
+      "topicBn": "সর্বশেষ নবী — সমগ্র সৃষ্টির জন্য রহমত।",
+      "summaryBn": "সমগ্র সৃষ্টির জন্য রহমত হিসেবে প্রেরিত সর্বশেষ রাসুল। মক্কায় এতিম শৈশব থেকে কুরআন লাভ এবং ন্যায় ও মমতার ভিত্তিতে একটি সমাজ গড়ে তোলা পর্যন্ত — তাঁর জীবন পূর্ববর্তী সকল নবীর বার্তাকে পূর্ণতা দেয় ও সত্যায়ন করে।"
     }
   ],
   "islamicCalendar": [
@@ -854,31 +1227,41 @@
       "name": "Ramadan",
       "note": "A month of fasting, increased prayer, and Qur'an recitation.",
       "hijriDay": 1,
-      "hijriMonth": 9
+      "hijriMonth": 9,
+      "nameBn": "রমজান",
+      "noteBn": "রোজা, বাড়তি নামাজ আর কুরআন তিলাওয়াতের মাস।"
     },
     {
       "name": "Eid al-Fitr",
       "note": "Marks the end of Ramadan — a day of gratitude and celebration.",
       "hijriDay": 1,
-      "hijriMonth": 10
+      "hijriMonth": 10,
+      "nameBn": "ঈদুল ফিতর",
+      "noteBn": "রমজানের সমাপ্তি — কৃতজ্ঞতা ও আনন্দের দিন।"
     },
     {
       "name": "Eid al-Adha",
       "note": "Commemorates Ibrahim's willingness to sacrifice, marked by Hajj.",
       "hijriDay": 10,
-      "hijriMonth": 12
+      "hijriMonth": 12,
+      "nameBn": "ঈদুল আজহা",
+      "noteBn": "ইবরাহিম (আ.)-এর কুরবানির প্রস্তুতির স্মরণে, হজের সময়ে পালিত হয়।"
     },
     {
       "name": "Ashura",
       "note": "A recommended day of fasting, rich with historical significance.",
       "hijriDay": 10,
-      "hijriMonth": 1
+      "hijriMonth": 1,
+      "nameBn": "আশুরা",
+      "noteBn": "রোজা রাখার জন্য উৎসাহিত একটি দিন, ইতিহাসে যার বিশেষ তাৎপর্য রয়েছে।"
     },
     {
       "name": "Mawlid al-Nabi",
       "note": "Commemorates the birth of the Prophet Muhammad ﷺ.",
       "hijriDay": 12,
-      "hijriMonth": 3
+      "hijriMonth": 3,
+      "nameBn": "মিলাদুন্নবী",
+      "noteBn": "নবী মুহাম্মদ ﷺ-এর জন্মের স্মরণ।"
     }
   ],
   "goodDeeds": [
@@ -890,31 +1273,55 @@
     "Help someone with a task",
     "Forgive a small grudge"
   ],
+  "goodDeedsBn": [
+    "আজ কাউকে একটি সুন্দর কথা বলা",
+    "কিছু সদকা করা, অল্প হলেও",
+    "কুরআনের এক পৃষ্ঠা পড়া",
+    "কাউকে না জানিয়ে তার জন্য দোয়া করা",
+    "অপরিচিত কারো দিকে তাকিয়ে হাসা",
+    "কাউকে কোনো কাজে সাহায্য করা",
+    "ছোটখাটো কোনো মনোমালিন্য ক্ষমা করে দেওয়া"
+  ],
   "dreamMosques": [
     {
       "name": "Masjid al-Haram",
       "place": "Mecca, Saudi Arabia",
-      "note": "The holiest site in Islam, surrounding the Kaaba."
+      "note": "The holiest site in Islam, surrounding the Kaaba.",
+      "nameBn": "মসজিদুল হারাম",
+      "placeBn": "মক্কা, সৌদি আরব",
+      "noteBn": "ইসলামের পবিত্রতম স্থান, কাবা শরিফকে ঘিরে।"
     },
     {
       "name": "Al-Masjid an-Nabawi",
       "place": "Medina, Saudi Arabia",
-      "note": "The Prophet’s ﷺ mosque, second holiest site."
+      "note": "The Prophet’s ﷺ mosque, second holiest site.",
+      "nameBn": "মসজিদে নববী",
+      "placeBn": "মদিনা, সৌদি আরব",
+      "noteBn": "নবী ﷺ-এর মসজিদ, দ্বিতীয় পবিত্রতম স্থান।"
     },
     {
       "name": "Al-Aqsa Mosque",
       "place": "Jerusalem",
-      "note": "The third holiest site, rich with prophetic history."
+      "note": "The third holiest site, rich with prophetic history.",
+      "nameBn": "মসজিদুল আকসা",
+      "placeBn": "জেরুজালেম (বায়তুল মুকাদ্দাস)",
+      "noteBn": "তৃতীয় পবিত্রতম স্থান, নবীদের ইতিহাসে সমৃদ্ধ।"
     },
     {
       "name": "Sultan Ahmed (Blue) Mosque",
       "place": "Istanbul, Turkey",
-      "note": "Ottoman architecture famous for its blue interior tiles."
+      "note": "Ottoman architecture famous for its blue interior tiles.",
+      "nameBn": "সুলতান আহমেদ (ব্লু) মসজিদ",
+      "placeBn": "ইস্তাম্বুল, তুরস্ক",
+      "noteBn": "উসমানীয় স্থাপত্য, ভেতরের নীল টাইলসের জন্য বিখ্যাত।"
     },
     {
       "name": "Sheikh Zayed Grand Mosque",
       "place": "Abu Dhabi, UAE",
-      "note": "One of the largest mosques in the world, striking white marble."
+      "note": "One of the largest mosques in the world, striking white marble.",
+      "nameBn": "শেখ জায়েদ গ্র্যান্ড মসজিদ",
+      "placeBn": "আবুধাবি, সংযুক্ত আরব আমিরাত",
+      "noteBn": "বিশ্বের বৃহত্তম মসজিদগুলোর একটি, ঝকঝকে সাদা মার্বেলে গড়া।"
     }
   ],
   "gratitudeList": [
@@ -923,5 +1330,12 @@
     "A mind that can still learn new things",
     "Food on the table without having to think twice",
     "Friends who make hard seasons easier"
+  ],
+  "gratitudeListBn": [
+    "সুস্থ শরীরে ঘুম থেকে ওঠা আর কাজ করতে পারা",
+    "পরিবার, যারা দূর থেকেও খোঁজ নেয়",
+    "এমন একটি মন, যা এখনো নতুন কিছু শিখতে পারে",
+    "দ্বিতীয়বার না ভেবেই টেবিলে খাবার পাওয়া",
+    "বন্ধুরা, যারা কঠিন সময়গুলো সহজ করে দেয়"
   ]
 }

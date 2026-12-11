@@ -3,17 +3,22 @@ import { Mail, MapPin } from "lucide-react";
 import { FaWhatsapp, FaFacebook, FaLinkedin, FaGithub } from "react-icons/fa";
 import GlassCard from "./GlassCard";
 import { profile } from "../../data/profile";
+import { useT } from "../../i18n";
 
+const strip = (url) => (url || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+// Any item left empty in db/profile.json is hidden.
 const ITEMS = [
-  { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}`, color: "var(--color-amber)" },
-  { icon: FaWhatsapp, label: "WhatsApp", value: profile.whatsapp, href: `https://wa.me/${profile.whatsapp.replace(/[^\d]/g, "")}`, color: "#3fbfb0" },
-  { icon: FaFacebook, label: "Facebook", value: profile.facebook.replace("https://", ""), href: profile.facebook, color: "#4267B2" },
-  { icon: FaLinkedin, label: "LinkedIn", value: profile.linkedin.replace("https://", ""), href: profile.linkedin, color: "#0A66C2" },
-  { icon: FaGithub, label: "GitHub", value: profile.github.replace("https://", ""), href: profile.github, color: "#333" },
-  { icon: MapPin, label: "Address", value: profile.address, href: `https://maps.google.com/?q=${encodeURIComponent(profile.address)}`, color: "var(--color-coral)" },
-];
+  { icon: Mail, label: "Email", labelBn: "ইমেইল", value: profile.email, href: `mailto:${profile.email}`, color: "var(--tx-amber)" },
+  { icon: FaGithub, label: "GitHub", value: strip(profile.github), href: profile.github, color: "currentColor" },
+  { icon: FaLinkedin, label: "LinkedIn", value: strip(profile.linkedin), href: profile.linkedin, color: "#0A66C2" },
+  { icon: FaFacebook, label: "Facebook", value: strip(profile.facebook), href: profile.facebook, color: "#1877F2" },
+  { icon: FaWhatsapp, label: "WhatsApp", value: profile.whatsapp, href: `https://wa.me/${(profile.whatsapp || "").replace(/[^\d]/g, "")}`, color: "#3fbfb0" },
+  { icon: MapPin, label: "Address", labelBn: "ঠিকানা", value: profile.address, valueBn: profile.addressBn, href: `https://maps.google.com/?q=${encodeURIComponent(profile.address || "")}`, color: "var(--tx-coral)" },
+].filter((item) => item.value);
 
 export default function SocialInfoGrid() {
+  const t = useT();
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {ITEMS.map((item, i) => (
@@ -22,7 +27,7 @@ export default function SocialInfoGrid() {
           href={item.href}
           target="_blank"
           rel="noreferrer"
-          title={item.value}
+          title={t.tr(item, "value")}
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -39,13 +44,13 @@ export default function SocialInfoGrid() {
                 <item.icon size={18} style={{ color: item.color }} />
               </span>
               <div className="min-w-0">
-                <p className="text-xs opacity-55">{item.label}</p>
-                <p className="truncate text-sm font-medium">{item.label === "Address" ? "Tap to open in Maps" : item.value}</p>
+                <p className="text-xs opacity-55">{t.tr(item, "label")}</p>
+                <p className="truncate text-sm font-medium">{item.label === "Address" ? t("Tap to open in Maps", "Maps-এ খুলতে ট্যাপ করুন") : t.tr(item, "value")}</p>
               </div>
             </div>
             {/* hover reveal of full url/value */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-current/5 px-5 py-2 text-[11px] opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              {item.value}
+              {t.tr(item, "value")}
             </div>
           </GlassCard>
         </motion.a>

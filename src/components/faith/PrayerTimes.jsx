@@ -3,23 +3,28 @@ import { motion } from "framer-motion";
 import { Sunrise, Sun, CloudSun, Sunset, Moon, Clock, MapPin, Navigation, Loader2 } from "lucide-react";
 import GlassCard from "../ui/GlassCard";
 import PrayerClock from "./PrayerClock";
-import { fallbackPrayerTimes } from "../../data/faith";
+import { fallbackPrayerTimes, prayerNamesBn, hijriMonthsBn } from "../../data/faith";
 import { toBengaliDate } from "../../utils/bengaliDate";
+import { useNow } from "../../hooks/useNow";
+import { useT } from "../../i18n";
 
 const ICONS = { Fajr: Sunrise, Sunrise: Sun, Dhuhr: Sun, Asr: CloudSun, Maghrib: Sunset, Isha: Moon };
 
+// `city` / `country` are the English values sent to the API; the Bn fields are display-only.
 const CITIES = [
-  { city: "Dhaka", country: "Bangladesh" },
-  { city: "Chittagong", country: "Bangladesh" },
-  { city: "Mecca", country: "Saudi Arabia" },
-  { city: "Dubai", country: "United Arab Emirates" },
-  { city: "Istanbul", country: "Turkey" },
-  { city: "Karachi", country: "Pakistan" },
-  { city: "Kuala Lumpur", country: "Malaysia" },
-  { city: "Cairo", country: "Egypt" },
-  { city: "London", country: "United Kingdom" },
-  { city: "New York", country: "United States" },
+  { city: "Dhaka", country: "Bangladesh", cityBn: "ঢাকা", countryBn: "বাংলাদেশ" },
+  { city: "Chittagong", country: "Bangladesh", cityBn: "চট্টগ্রাম", countryBn: "বাংলাদেশ" },
+  { city: "Mecca", country: "Saudi Arabia", cityBn: "মক্কা", countryBn: "সৌদি আরব" },
+  { city: "Dubai", country: "United Arab Emirates", cityBn: "দুবাই", countryBn: "সংযুক্ত আরব আমিরাত" },
+  { city: "Istanbul", country: "Turkey", cityBn: "ইস্তাম্বুল", countryBn: "তুরস্ক" },
+  { city: "Karachi", country: "Pakistan", cityBn: "করাচি", countryBn: "পাকিস্তান" },
+  { city: "Kuala Lumpur", country: "Malaysia", cityBn: "কুয়ালালামপুর", countryBn: "মালয়েশিয়া" },
+  { city: "Cairo", country: "Egypt", cityBn: "কায়রো", countryBn: "মিসর" },
+  { city: "London", country: "United Kingdom", cityBn: "লন্ডন", countryBn: "যুক্তরাজ্য" },
+  { city: "New York", country: "United States", cityBn: "নিউ ইয়র্ক", countryBn: "যুক্তরাষ্ট্র" },
 ];
+
+const MY_LOCATION = "__my_location__";
 
 function extractTimings(data) {
   const t = data.timings;
@@ -30,12 +35,15 @@ function extractTimings(data) {
 }
 
 export default function PrayerTimes() {
+  const t = useT();
+  const bn = t.lang === "bn";
+  const now = useNow(60000);
   const [times, setTimes] = useState(fallbackPrayerTimes);
   const [dates, setDates] = useState(null);
   const [source, setSource] = useState("fallback");
   const [loading, setLoading] = useState(true);
   const [locating, setLocating] = useState(false);
-  const [placeLabel, setPlaceLabel] = useState("Dhaka, Bangladesh");
+  const [place, setPlace] = useState("Dhaka"); // English city name, or MY_LOCATION
   const [selectedCity, setSelectedCity] = useState("Dhaka");
 
   const loadByCity = (city, country) => {
@@ -46,7 +54,7 @@ export default function PrayerTimes() {
         if (data.code !== 200) throw new Error("bad response");
         setTimes(extractTimings(data.data));
         setDates(data.data.date);
-        setPlaceLabel(`${city}, ${country}`);
+        setPlace(city);
         setSource("live");
       })
       .catch(() => setSource("fallback"))
@@ -61,7 +69,7 @@ export default function PrayerTimes() {
         if (data.code !== 200) throw new Error("bad response");
         setTimes(extractTimings(data.data));
         setDates(data.data.date);
-        setPlaceLabel("Your location");
+        setPlace(MY_LOCATION);
         setSource("live");
       })
       .catch(() => setSource("fallback"))
@@ -93,24 +101,32 @@ export default function PrayerTimes() {
     if (match) loadByCity(match.city, match.country);
   };
 
-  const gregorian = new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-  const bengali = toBengaliDate().formatted;
+  // Dates fill in after mount so the pre-rendered HTML never shows a stale day.
+  const gregorian = now ? now.toLocaleDateString(bn ? t.locale : "en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) : " ";
+  const bengali = now ? toBengaliDate(now).formatted : " ";
   const hijri = dates
-    ? `${dates.hijri.day} ${dates.hijri.month.en} ${dates.hijri.year} AH`
-    : "Hijri date loading…";
+    ? bn
+      ? `${t.num(Number(dates.hijri.day))} ${hijriMonthsBn[dates.hijri.month.number - 1] || dates.hijri.month.en} ${t.num(dates.hijri.year)} হিজরি`
+      : `${dates.hijri.day} ${dates.hijri.month.en} ${dates.hijri.year} AH`
+    : t("Hijri date loading…", "হিজরি তারিখ লোড হচ্ছে…");
+
+  const cityLabel = (c) => (bn ? `${c.cityBn}, ${c.countryBn}` : `${c.city}, ${c.country}`);
+  const placeMatch = CITIES.find((c) => c.city === place);
+  const placeLabel = placeMatch ? cityLabel(placeMatch) : t("Your location", "আপনার অবস্থান");
 
   return (
     <div className="mx-auto max-w-4xl">
       <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
         <div className="flex items-center gap-2 rounded-full border border-current/15 bg-current/5 px-3 py-2">
-          <MapPin size={14} style={{ color: "var(--color-amber)" }} />
+          <MapPin size={14} style={{ color: "var(--tx-amber)" }} />
           <select
             value={selectedCity}
             onChange={onCityChange}
+            aria-label={t("City", "শহর")}
             className="bg-transparent text-sm outline-none"
           >
             {CITIES.map((c) => (
-              <option key={c.city} value={c.city}>{c.city}, {c.country}</option>
+              <option key={c.city} value={c.city}>{cityLabel(c)}</option>
             ))}
           </select>
         </div>
@@ -120,13 +136,13 @@ export default function PrayerTimes() {
           className="flex items-center gap-1.5 rounded-full border border-current/15 px-3.5 py-2 text-xs hover:bg-current/5 disabled:opacity-50"
         >
           {locating ? <Loader2 size={13} className="animate-spin" /> : <Navigation size={13} />}
-          Use my location
+          {t("Use my location", "আমার অবস্থান ব্যবহার করুন")}
         </button>
       </div>
 
       <div className="mb-6 grid gap-3 text-center sm:grid-cols-3">
         <GlassCard className="p-4 border-current/10">
-          <p className="font-mono text-[10px] uppercase tracking-wide opacity-45">English</p>
+          <p className="font-mono text-[10px] uppercase tracking-wide opacity-45">{t("English", "ইংরেজি")}</p>
           <p className="mt-1 text-sm font-medium">{gregorian}</p>
         </GlassCard>
         <GlassCard className="p-4 border-current/10">
@@ -134,7 +150,7 @@ export default function PrayerTimes() {
           <p className="mt-1 text-sm font-medium">{bengali}</p>
         </GlassCard>
         <GlassCard className="p-4 border-current/10">
-          <p className="font-mono text-[10px] uppercase tracking-wide opacity-45">Hijri</p>
+          <p className="font-mono text-[10px] uppercase tracking-wide opacity-45">{t("Hijri", "হিজরি")}</p>
           <p className="mt-1 text-sm font-medium">{hijri}</p>
         </GlassCard>
       </div>
@@ -155,9 +171,9 @@ export default function PrayerTimes() {
               transition={{ delay: i * 0.05 }}
             >
               <GlassCard className="p-4 text-center border-current/10">
-                <Icon size={18} className="mx-auto mb-2" style={{ color: "var(--color-amber)" }} />
-                <p className="text-xs opacity-60">{name}</p>
-                <p className="mt-1 font-display text-lg font-semibold">{time}</p>
+                <Icon size={18} className="mx-auto mb-2" style={{ color: "var(--tx-amber)" }} />
+                <p className="text-xs opacity-60">{t(name, prayerNamesBn[name])}</p>
+                <p className="mt-1 font-display text-lg font-semibold">{t.num(time)}</p>
               </GlassCard>
             </motion.div>
           );
@@ -165,8 +181,8 @@ export default function PrayerTimes() {
       </div>
       <p className="mt-4 text-center text-xs opacity-45">
         {source === "live"
-          ? `Live timings for ${placeLabel} via the Aladhan API.`
-          : `Showing typical Dhaka timings — live lookup unavailable right now.`}
+          ? t(`Live timings for ${placeLabel} via the Aladhan API.`, `${placeLabel} — Aladhan API থেকে সরাসরি নামাজের সময়।`)
+          : t("Showing typical Dhaka timings — live lookup unavailable right now.", "ঢাকার সাধারণ নামাজের সময় দেখানো হচ্ছে — এই মুহূর্তে সরাসরি সময় পাওয়া যাচ্ছে না।")}
       </p>
     </div>
   );

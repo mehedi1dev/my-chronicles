@@ -2,7 +2,7 @@
 // Edit that file to change site content; components import from here
 // and never need to change.
 import db from "../../db/profile.json";
-import travelsDb from "../../db/travels.json";
+import { placesVisited } from "virtual:home-summary";
 
 export const profile = db.profile;
 export const experience = db.experience;
@@ -25,7 +25,7 @@ export const techStack = skillGroups.flatMap((g) =>
 // so they stay correct as skills and trips are added.
 const DERIVED = {
   skillCount: techStack.length,
-  placesVisited: travelsDb.destinations.filter((d) => d.visited).length,
+  placesVisited,
 };
 
 export const stats = db.stats.map(({ derive, ...s }) =>

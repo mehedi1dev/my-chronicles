@@ -1,140 +1,198 @@
 {
   "projects": [
     {
-      "id": "vision-inspect",
-      "title": "VisionInspect",
+      "id": "mcp-ad-platforms",
+      "title": "MCP Server for Ad Platforms",
       "category": "AI",
+      "categoryBn": "AI",
+      "featured": true,
+      "description": "A Model Context Protocol server that connects AI assistants to Google, Meta, LinkedIn and TikTok ad accounts, letting media teams pull campaign data through plain-language prompts.",
+      "descriptionBn": "একটি Model Context Protocol সার্ভার, যা AI অ্যাসিস্ট্যান্টকে Google, Meta, LinkedIn ও TikTok-এর অ্যাড অ্যাকাউন্টের সঙ্গে জুড়ে দেয় — ফলে মিডিয়া টিম সাধারণ ভাষায় প্রশ্ন করেই ক্যাম্পেইনের ডেটা পেয়ে যায়।",
       "tags": [
-        "Python",
-        "OpenCV",
-        "TensorFlow",
-        "FastAPI"
+        "Model Context Protocol",
+        "AI integration",
+        "Google Ads",
+        "Meta",
+        "LinkedIn",
+        "TikTok"
       ],
-      "description": "Real-time defect detection for manufacturing lines using a custom CNN trained on production imagery.",
-      "challenges": "Low-light factory footage produced noisy, inconsistent detections.",
-      "solution": "Built a preprocessing pipeline with adaptive histogram equalization and trained an ensemble of lightweight CNNs, cutting false positives by 68%.",
-      "github": "https://github.com/mehedi/vision-inspect",
-      "demo": "https://vision-inspect.demo.dev",
-      "timeline": "4 months",
-      "role": "Lead Engineer",
-      "team": 3,
-      "featured": true
+      "role": "Developer",
+      "roleBn": "ডেভেলপার",
+      "team": "Team of 4–7",
+      "teamBn": "৪–৭ জনের টিম",
+      "github": "",
+      "demo": ""
     },
     {
-      "id": "ledgerly",
-      "title": "Ledgerly",
+      "id": "mojut",
+      "title": "Mojut — Dealer Management",
+      "category": "Commercial",
+      "categoryBn": "কমার্শিয়াল",
+      "featured": true,
+      "description": "A full-stack dealer-management platform, co-built as a freelance part-time project, that now runs a live business.",
+      "descriptionBn": "একটি full-stack ডিলার ম্যানেজমেন্ট প্ল্যাটফর্ম — পার্ট-টাইম ফ্রিল্যান্স প্রজেক্ট হিসেবে মিলেমিশে বানানো, যেটা দিয়ে এখন একটি আসল ব্যবসা চলছে।",
+      "tags": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "role": "Full-stack · freelance",
+      "roleBn": "Full-stack · ফ্রিল্যান্স",
+      "team": "2-person team",
+      "teamBn": "২ জনের টিম",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "id": "rems",
+      "title": "Requisition & Expense Management (REMS)",
       "category": "Enterprise",
-      "tags": [
-        "Next.js",
-        "ASP.NET",
-        "SQL Server",
-        "Azure"
-      ],
-      "description": "Multi-tenant accounting platform serving 40+ SMB clients with real-time reconciliation.",
-      "challenges": "Needed strict tenant isolation without duplicating infrastructure cost.",
-      "solution": "Designed a schema-per-tenant SQL Server strategy with a shared ASP.NET Core API layer and row-level caching.",
-      "github": "https://github.com/mehedi/ledgerly",
-      "demo": "https://ledgerly.demo.dev",
-      "timeline": "8 months",
-      "role": "Full Stack Engineer",
-      "team": 5,
-      "featured": true
-    },
-    {
-      "id": "trailmap",
-      "title": "TrailMap",
-      "category": "Featured",
+      "categoryBn": "এন্টারপ্রাইজ",
+      "featured": true,
+      "description": "Built full-stack — from React screens to REST APIs and the database — covering requests, approvals and expense tracking.",
+      "descriptionBn": "React স্ক্রিন থেকে শুরু করে REST API আর ডেটাবেস পর্যন্ত — পুরোটাই full-stack বানিয়েছি; রিকুইজিশন, অ্যাপ্রুভাল আর খরচের হিসাব সবকিছু এক জায়গায়।",
       "tags": [
         "React",
+        "MUI",
+        "Tailwind CSS",
         "Node.js",
-        "MongoDB",
-        "Mapbox"
-      ],
-      "description": "A social trip-planning app for hikers and travelers, with collaborative itineraries and offline maps.",
-      "challenges": "Rendering thousands of trail geometries without freezing the map on mobile.",
-      "solution": "Implemented tile-based clustering and a custom Web Worker for geometry simplification.",
-      "github": "https://github.com/mehedi/trailmap",
-      "demo": "https://trailmap.demo.dev",
-      "timeline": "3 months",
-      "role": "Solo Developer",
-      "team": 1,
-      "featured": true
-    },
-    {
-      "id": "opencommit",
-      "title": "opencommit-cli",
-      "category": "Open Source",
-      "tags": [
-        "Node.js",
-        "OpenAI API",
-        "CLI"
-      ],
-      "description": "A CLI that writes conventional commit messages from your staged diff using an LLM.",
-      "challenges": "Keeping generated messages concise and accurate across large diffs.",
-      "solution": "Chunked diffs semantically and summarized hierarchically before the final generation pass.",
-      "github": "https://github.com/mehedi/opencommit-cli",
-      "demo": "https://www.npmjs.com/package/opencommit-cli",
-      "timeline": "Ongoing",
-      "role": "Maintainer",
-      "team": 1,
-      "featured": false
-    },
-    {
-      "id": "pulse-crm",
-      "title": "Pulse CRM",
-      "category": "Case Study",
-      "tags": [
-        "React",
         "Express",
-        "PostgreSQL",
-        "Docker"
+        "MongoDB"
       ],
-      "description": "Lightweight CRM built for a logistics startup to replace a spreadsheet-based workflow.",
-      "challenges": "Sales team needed offline-first support for field visits with spotty connectivity.",
-      "solution": "Added an IndexedDB-backed sync layer with conflict resolution reconciled against PostgreSQL.",
-      "github": "https://github.com/mehedi/pulse-crm",
-      "demo": "https://pulse-crm.demo.dev",
-      "timeline": "5 months",
-      "role": "Full Stack Engineer",
-      "team": 4,
-      "featured": false
+      "role": "Full-stack",
+      "roleBn": "Full-stack",
+      "team": "Team of 4–7",
+      "teamBn": "৪–৭ জনের টিম",
+      "github": "",
+      "demo": ""
     },
     {
-      "id": "focuslens",
-      "title": "FocusLens",
-      "category": "AI",
+      "id": "mnext",
+      "title": "Media Buying Software (MNext)",
+      "category": "Enterprise",
+      "categoryBn": "এন্টারপ্রাইজ",
+      "description": "The front end for planning and tracking media buys, with server-state caching and data-heavy tables and forms.",
+      "descriptionBn": "মিডিয়া বায়িং প্ল্যান ও ট্র্যাক করার Frontend — server-state caching আর ডেটায় ঠাসা টেবিল ও ফর্ম সহ।",
       "tags": [
-        "Python",
-        "OpenCV",
-        "React"
+        "React",
+        "React Query",
+        "Ant Design",
+        "Tailwind CSS"
       ],
-      "description": "Webcam-based posture and focus tracker for remote workers, entirely on-device.",
-      "challenges": "Needed real-time inference in-browser without sending video anywhere.",
-      "solution": "Ported the detection model to run via WASM, keeping all processing client-side for privacy.",
-      "github": "https://github.com/mehedi/focuslens",
-      "demo": "https://focuslens.demo.dev",
-      "timeline": "6 weeks",
-      "role": "Solo Developer",
-      "team": 1,
-      "featured": false
+      "role": "Front end",
+      "roleBn": "Frontend",
+      "team": "Team of 4–7",
+      "teamBn": "৪–৭ জনের টিম",
+      "github": "",
+      "demo": "",
+      "featured": true
+    },
+    {
+      "id": "fpc",
+      "title": "Fixed Point Chart (FPC)",
+      "category": "Enterprise",
+      "categoryBn": "এন্টারপ্রাইজ",
+      "description": "A TV channel program-scheduling system that helps media planners prepare and manage fixed-point broadcast schedules across channels.",
+      "descriptionBn": "টিভি চ্যানেলের প্রোগ্রাম-শিডিউলিং সিস্টেম, যা মিডিয়া প্ল্যানারদের বিভিন্ন চ্যানেলের fixed-point সম্প্রচার শিডিউল তৈরি ও সামলাতে সাহায্য করে।",
+      "tags": [],
+      "role": "Developer",
+      "roleBn": "ডেভেলপার",
+      "team": "Team of 4–7",
+      "teamBn": "৪–৭ জনের টিম",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "id": "reserveit",
+      "title": "Space Management (Reserveit)",
+      "category": "Enterprise",
+      "categoryBn": "এন্টারপ্রাইজ",
+      "description": "A type-safe booking interface for reserving office spaces and meeting rooms.",
+      "descriptionBn": "অফিস স্পেস আর মিটিং রুম বুক করার জন্য একটি type-safe বুকিং ইন্টারফেস।",
+      "tags": [
+        "React",
+        "TypeScript",
+        "React Query",
+        "Ant Design",
+        "Tailwind CSS"
+      ],
+      "role": "Front end",
+      "roleBn": "Frontend",
+      "team": "Team of 4–7",
+      "teamBn": "৪–৭ জনের টিম",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "id": "itsm",
+      "title": "IT Service Management (ITSM)",
+      "category": "Enterprise",
+      "categoryBn": "এন্টারপ্রাইজ",
+      "description": "Front-end modules for raising, assigning, tracking and resolving IT support tickets.",
+      "descriptionBn": "IT সাপোর্ট টিকিট তোলা, অ্যাসাইন করা, ট্র্যাক করা আর সমাধান করার Frontend মডিউল।",
+      "tags": [
+        "React",
+        "Redux",
+        "Ant Design"
+      ],
+      "role": "Front end",
+      "roleBn": "Frontend",
+      "team": "Team of 4–7",
+      "teamBn": "৪–৭ জনের টিম",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "id": "digital-planner",
+      "title": "Digital Planner",
+      "category": "Enterprise",
+      "categoryBn": "এন্টারপ্রাইজ",
+      "description": "A planning tool for scheduling, assigning and tracking team activities.",
+      "descriptionBn": "টিমের কাজ শিডিউল, অ্যাসাইন আর ট্র্যাক করার একটি প্ল্যানিং টুল।",
+      "tags": [],
+      "role": "Developer",
+      "roleBn": "ডেভেলপার",
+      "team": "Team of 4–7",
+      "teamBn": "৪–৭ জনের টিম",
+      "github": "",
+      "demo": ""
     }
   ],
   "workPrinciples": [
     {
-      "title": "Ship small, ship often",
-      "detail": "Small, reviewable changes beat big-bang releases every time."
+      "icon": "search",
+      "title": "Problem before keyboard",
+      "titleBn": "আগে সমস্যা, পরে কিবোর্ড",
+      "detail": "I stay with the problem until it feels obvious. By then, the code is the easy part.",
+      "detailBn": "সমস্যাটা যতক্ষণ না একদম পানির মতো পরিষ্কার হয়, ততক্ষণ ওটার সঙ্গেই থাকি। তখন কোড লেখাটাই সবচেয়ে সহজ অংশ।"
     },
     {
-      "title": "Tests aren't optional",
-      "detail": "If it's worth shipping, it's worth a test that fails when it breaks."
+      "icon": "compass",
+      "title": "Tools are borrowed, outcomes are owned",
+      "titleBn": "টুল ধার করা, ফলাফলটা নিজের",
+      "detail": "Any stack can work. What I own is software people actually open every morning.",
+      "detailBn": "যেকোনো stack দিয়েই কাজ চলে। আমার দায় সেই সফটওয়্যারের, যেটা মানুষ সত্যিই প্রতিদিন সকালে খোলে।"
     },
     {
-      "title": "Documentation is a feature",
-      "detail": "Code nobody can onboard onto is code that slows the whole team down."
+      "icon": "footprints",
+      "title": "Small steps, steady delivery",
+      "titleBn": "ছোট ছোট পা, নিয়মিত ডেলিভারি",
+      "detail": "Tiny changes, delivered often, beat one heroic launch that never quite lands.",
+      "detailBn": "ছোট পরিবর্তন, ঘন ঘন ডেলিভারি — এমন এক বিশাল লঞ্চের চেয়ে ঢের ভালো, যেটা কখনো ঠিকঠাক মাটিতেই নামে না।"
     },
     {
-      "title": "Boring technology wins",
-      "detail": "Reach for the exciting new tool only when the boring one actually can't do it."
+      "icon": "leaf",
+      "title": "Leave the campsite cleaner",
+      "titleBn": "যেমন পেয়েছি, তার চেয়ে গুছিয়ে রেখে যাই",
+      "detail": "Every file I touch should be a little kinder to the next person who opens it.",
+      "detailBn": "যে ফাইলেই হাত দিই, পরে যে ওটা খুলবে তার জন্য যেন একটু সহজ আর আপন হয়ে থাকে।"
+    },
+    {
+      "icon": "sparkles",
+      "title": "Stay curious, stay useful",
+      "titleBn": "কৌতূহলী থাকি, কাজের থাকি",
+      "detail": "AI, a new framework, a new hill track — learn it fast, then use it where it truly helps.",
+      "detailBn": "AI, নতুন কোনো framework, কিংবা নতুন কোনো পাহাড়ি ট্রেইল — দ্রুত শিখে নিই, তারপর যেখানে সত্যিই কাজে লাগে সেখানেই লাগাই।"
     }
   ]
 }

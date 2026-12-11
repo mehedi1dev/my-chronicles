@@ -1,5 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useNow } from "../../hooks/useNow";
+import { useT } from "../../i18n";
+import { prayerNamesBn } from "../../data/faith";
 
 const SIZE = 280;
 const CX = SIZE / 2;
@@ -29,26 +32,22 @@ function arcPath(fromFrac, toFrac, radius = R) {
 }
 
 const SEGMENTS = (t) => [
-  { from: t.Isha, to: t.Fajr, color: "#1b2340", label: "Night" },
-  { from: t.Fajr, to: t.Sunrise, color: "#e8735f", label: "Dawn" },
-  { from: t.Sunrise, to: t.Dhuhr, color: "#ffd9a6", label: "Morning" },
-  { from: t.Dhuhr, to: t.Asr, color: "#f2a65a", label: "Midday" },
-  { from: t.Asr, to: t.Maghrib, color: "#e0955a", label: "Afternoon" },
-  { from: t.Maghrib, to: t.Isha, color: "#5a4a8a", label: "Dusk" },
+  { from: t.Isha, to: t.Fajr, color: "#1b2340", label: "Night", labelBn: "রাত" },
+  { from: t.Fajr, to: t.Sunrise, color: "#e8735f", label: "Dawn", labelBn: "ভোর" },
+  { from: t.Sunrise, to: t.Dhuhr, color: "#ffd9a6", label: "Morning", labelBn: "সকাল" },
+  { from: t.Dhuhr, to: t.Asr, color: "#f2a65a", label: "Midday", labelBn: "দুপুর" },
+  { from: t.Asr, to: t.Maghrib, color: "#e0955a", label: "Afternoon", labelBn: "বিকেল" },
+  { from: t.Maghrib, to: t.Isha, color: "#5a4a8a", label: "Dusk", labelBn: "সন্ধ্যা" },
 ];
 
 const MARKERS = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
 export default function PrayerClock({ times }) {
+  const tr = useT();
   const [hovered, setHovered] = useState(null);
-  const [now, setNow] = useState(() => new Date());
+  const now = useNow(3000); // null until mounted — keeps pre-rendered HTML stable
 
-  useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 3000);
-    return () => clearInterval(t);
-  }, []);
-
-  const nowFraction = (now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600) / 24;
+  const nowFraction = !now ? 0 : (now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600) / 24;
   const needle = polar(nowFraction, R + 14);
 
   return (
@@ -102,10 +101,10 @@ export default function PrayerClock({ times }) {
 
         {/* center label */}
         <text x={CX} y={CY - 8} textAnchor="middle" className="fill-current" style={{ fontSize: 11, opacity: 0.5, fontFamily: "monospace" }}>
-          {now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+          {now ? now.toLocaleTimeString(tr.lang === "bn" ? tr.locale : [], { hour: "2-digit", minute: "2-digit" }) : "--:--"}
         </text>
         <text x={CX} y={CY + 10} textAnchor="middle" className="fill-current" style={{ fontSize: 9, opacity: 0.4 }}>
-          NOW
+          {tr("NOW", "এখন")}
         </text>
         </svg>
 
@@ -117,7 +116,7 @@ export default function PrayerClock({ times }) {
               exit={{ opacity: 0 }}
               className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+70px)] whitespace-nowrap rounded-full bg-black/75 px-3 py-1 text-[11px] text-white"
             >
-              {hovered} · {times[hovered]}
+              {tr(hovered, prayerNamesBn[hovered])} · {tr.num(times[hovered])}
             </motion.div>
           )}
         </AnimatePresence>
@@ -127,7 +126,7 @@ export default function PrayerClock({ times }) {
         {SEGMENTS(times).map((seg) => (
           <span key={seg.label} className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ background: seg.color }} />
-            {seg.label}
+            {tr(seg.label, seg.labelBn)}
           </span>
         ))}
       </div>

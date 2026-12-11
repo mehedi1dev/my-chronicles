@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "../../i18n";
 import { Play } from "lucide-react";
 
 const W = 320;
@@ -23,6 +24,7 @@ function buildBricks() {
 }
 
 export default function BreakoutBall() {
+  const t = useT();
   const canvasRef = useRef(null);
   const rafRef = useRef(null);
   const paddleRef = useRef(W / 2 - PADDLE_W / 2);
@@ -151,8 +153,8 @@ export default function BreakoutBall() {
   return (
     <div className="flex flex-col items-center">
       <div className="mb-3 flex items-center gap-4 text-sm">
-        <span className="font-mono">Score: {score}</span>
-        <span className="font-mono">Lives: {"❤️".repeat(Math.max(lives, 0))}</span>
+        <span className="font-mono">{t("Score", "স্কোর")}: {t.num(score)}</span>
+        <span className="font-mono">{t("Lives", "জীবন")}: {"❤️".repeat(Math.max(lives, 0))}</span>
       </div>
       <div className="relative">
         <canvas
@@ -167,11 +169,15 @@ export default function BreakoutBall() {
             className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-black/40 text-sm font-medium text-white"
           >
             <Play size={18} />
-            {status === "won" ? `All bricks cleared — ${score} pts! Play again` : status === "lost" ? "Out of lives — try again" : "Start"}
+            {status === "won"
+              ? t(`All bricks cleared — ${score} pts! Play again`, `সব ইট ভাঙা শেষ — ${t.num(score)} পয়েন্ট! আবার খেলুন`)
+              : status === "lost"
+                ? t("Out of lives — try again", "জীবন শেষ — আবার চেষ্টা করুন")
+                : t("Start", "শুরু করুন")}
           </button>
         )}
       </div>
-      <p className="mt-3 text-xs opacity-50">Move the mouse, drag, or use A / D (arrow keys work too)</p>
+      <p className="mt-3 text-xs opacity-50">{t("Move the mouse, drag, or use A / D (arrow keys work too)", "মাউস সরান, টেনে আনুন, অথবা A / D চাপুন (arrow key-ও চলবে)")}</p>
     </div>
   );
 }

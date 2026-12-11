@@ -1,14 +1,33 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Download, Mail, Plane, Gamepad2, PartyPopper } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { ArrowDown, Download, Plane, Gamepad2, PartyPopper } from "lucide-react";
 import { Link } from "react-router-dom";
 import { profile } from "../../data/profile";
+import { ALL_LINKS } from "../../data/socials";
+import portrait from "../../assets/profile.webp";
 import Doodles from "../ui/Doodles";
 import AnimatedButton from "../ui/AnimatedButton";
 import CoffeeMug from "../ui/CoffeeMug";
+import { useT } from "../../i18n";
 
-const ROLES = ["Full Stack Developer", "React & Next.js Engineer", "AI & Computer Vision Explorer", "Coffee-Powered Coder"];
+// Typewriter lines — kept stack-agnostic on purpose: tools change, adaptability doesn't.
+const ROLES = [
+  "Full Stack Developer",
+  "Market-Ready Developer",
+  "Built for the AI Era",
+  "Any Stack. Any Problem.",
+  "AI & Computer Vision Explorer",
+  "Coffee-Powered Coder",
+];
+
+const ROLES_BN = [
+  "Full Stack Developer",
+  "ইন্ডাস্ট্রির জন্য তৈরি Developer",
+  "AI যুগের জন্য প্রস্তুত",
+  "যেকোনো Stack, যেকোনো সমস্যা।",
+  "AI ও Computer Vision-এর অভিযাত্রী",
+  "কফি-চালিত কোডার",
+];
 
 function useTypewriter(words, speed = 55, pause = 1400) {
   const [text, setText] = useState("");
@@ -44,7 +63,8 @@ const CODE_LINES = [
 ];
 
 export default function Hero() {
-  const typed = useTypewriter(ROLES);
+  const t = useT();
+  const typed = useTypewriter(t.lang === "bn" ? ROLES_BN : ROLES);
 
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-12">
@@ -67,31 +87,35 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <p className="font-mono text-sm tracking-wide opacity-60">Hi, I'm</p>
+          <p className="font-mono text-sm tracking-wide opacity-60">{t("Hi, I'm", "হাই, আমি")}</p>
           <h1 className="mt-2 font-display text-5xl font-bold leading-[1.05] sm:text-6xl md:text-7xl">
-            {profile.name}
-            <span className="block text-gradient">builds software</span>
-            that travels well.
+            {t.tr(profile, "name")}
+            <span className="block text-gradient">{t("builds software", "এমন সফটওয়্যার বানায়")}</span>
+            {t("that makes work easier.", "যা কাজকে সহজ করে।")}
           </h1>
           <div className="mt-5 h-8 font-mono text-lg opacity-75">
             {typed}
-            <span className="animate-blink" style={{ color: "var(--color-amber)" }}>|</span>
+            <span className="animate-blink" style={{ color: "var(--tx-amber)" }}>|</span>
           </div>
-          <p className="mt-5 max-w-lg text-base opacity-70">{profile.tagline}</p>
+          <p className="mt-5 max-w-lg text-base opacity-70">{t.tr(profile, "tagline")}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <AnimatedButton as={Link} to="/works">
-              See my work
+            <AnimatedButton as={Link} to="/career#projects">
+              {t("See my work", "আমার কাজ দেখুন")}
             </AnimatedButton>
-            <AnimatedButton as="a" href={profile.resumeUrl} download variant="outline">
-              <Download size={15} /> Resume
-            </AnimatedButton>
+            {profile.resumeUrl && (
+              <AnimatedButton as="a" href={profile.resumeUrl} target="_blank" rel="noreferrer" variant="outline">
+                <Download size={15} /> {t("Resume", "রিজিউমে")}
+              </AnimatedButton>
+            )}
           </div>
 
           <div className="mt-9 flex items-center gap-4">
-            <a href={profile.github} target="_blank" rel="noreferrer" className="opacity-70 hover:opacity-100"><FaGithub size={20} /></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="opacity-70 hover:opacity-100"><FaLinkedin size={20} /></a>
-            <a href={`mailto:${profile.email}`} className="opacity-70 hover:opacity-100"><Mail size={20} /></a>
+            {ALL_LINKS.map(({ id, icon: Icon, href, label, labelBn }) => (
+              <a key={id} href={href} target={id === "email" ? undefined : "_blank"} rel="noreferrer" aria-label={t(label, labelBn)} className="opacity-70 hover:opacity-100">
+                <Icon size={20} />
+              </a>
+            ))}
           </div>
         </motion.div>
 
@@ -118,7 +142,7 @@ export default function Hero() {
                   transition={{ delay: 0.6 + i * 0.15 }}
                   style={{ paddingLeft: line.indent * 16 }}
                 >
-                  <span style={{ color: line.indent ? "var(--color-teal)" : "var(--color-amber)" }}>
+                  <span style={{ color: line.indent ? "var(--tx-teal)" : "var(--tx-amber)" }}>
                     {line.text}
                   </span>
                 </motion.p>
@@ -133,8 +157,8 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="animate-float glass absolute -left-3 top-[108px] flex h-11 w-11 items-center justify-center rounded-full shadow-xl sm:top-[122px]"
           >
-            <span className="font-mono text-xs font-bold" style={{ color: "var(--color-teal)" }}>
-              &lt;/&gt;<span className="animate-blink" style={{ color: "var(--color-amber)" }}>|</span>
+            <span className="font-mono text-xs font-bold" style={{ color: "var(--tx-teal)" }}>
+              &lt;/&gt;<span className="animate-blink" style={{ color: "var(--tx-amber)" }}>|</span>
             </span>
           </motion.div>
 
@@ -155,7 +179,7 @@ export default function Hero() {
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             className="glass absolute right-[88px] top-[78px] flex h-10 w-10 items-center justify-center rounded-full shadow-lg sm:top-[86px]"
           >
-            <Plane size={16} style={{ color: "var(--color-teal)" }} />
+            <Plane size={16} style={{ color: "var(--tx-teal)" }} />
           </motion.div>
 
           <motion.div
@@ -164,21 +188,21 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="glass animate-float-slow absolute top-[108px] right-0 w-56 rounded-2xl p-4 shadow-2xl sm:top-[120px]"
           >
-            <p className="font-mono text-[10px] uppercase tracking-widest opacity-50">Boarding Pass</p>
+            <p className="font-mono text-[10px] uppercase tracking-widest opacity-50">{t("Boarding Pass", "বোর্ডিং পাস")}</p>
             <div className="mt-2 flex items-center justify-between">
               <div>
                 <p className="font-display text-lg font-semibold">DHK</p>
-                <p className="text-[10px] opacity-50">Home</p>
+                <p className="text-[10px] opacity-50">{t("Home", "বাড়ি")}</p>
               </div>
               <span className="opacity-40">✈</span>
               <div className="text-right">
                 <p className="font-display text-lg font-semibold">???</p>
-                <p className="text-[10px] opacity-50">Next stop</p>
+                <p className="text-[10px] opacity-50">{t("Next stop", "পরের গন্তব্য")}</p>
               </div>
             </div>
             <div className="mt-2 flex justify-between border-t border-dashed border-current/20 pt-1.5 text-[10px] opacity-50">
-              <span>Seat: 4A</span>
-              <span>Gate: Curiosity</span>
+              <span>{t("Seat: 4A", "সিট: 4A")}</span>
+              <span>{t("Gate: Curiosity", "গেট: কৌতূহল")}</span>
             </div>
           </motion.div>
 
@@ -188,7 +212,7 @@ export default function Hero() {
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
             className="glass absolute left-[44%] top-[220px] flex h-10 w-10 items-center justify-center rounded-full shadow-lg sm:top-[240px]"
           >
-            <Gamepad2 size={16} style={{ color: "var(--color-violet)" }} />
+            <Gamepad2 size={16} style={{ color: "var(--tx-violet)" }} />
           </motion.div>
 
           <VisitingCard />
@@ -201,7 +225,7 @@ export default function Hero() {
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-50"
-        aria-label="Scroll down"
+        aria-label={t("Scroll down", "নিচে স্ক্রল করুন")}
       >
         <ArrowDown size={20} />
       </motion.a>
@@ -228,7 +252,10 @@ function TicketNotch({ side }) {
 }
 
 function FunCard() {
-  const items = ["Coffee chats", "Pair programming", "Co-op game nights", "Trip planning talk"];
+  const t = useT();
+  const items = t.lang === "bn"
+    ? ["কফি আড্ডা", "Pair programming", "Co-op গেম নাইট", "ট্রিপ প্ল্যানিংয়ের গল্প"]
+    : ["Coffee chats", "Pair programming", "Co-op game nights", "Trip planning talk"];
   return (
     <motion.div
       initial={{ opacity: 0, y: 30, rotate: 5 }}
@@ -253,11 +280,11 @@ function FunCard() {
             className="flex h-8 w-8 items-center justify-center rounded-full"
             style={{ background: "color-mix(in srgb, var(--color-coral) 22%, transparent)" }}
           >
-            <PartyPopper size={15} style={{ color: "var(--color-coral)" }} />
+            <PartyPopper size={15} style={{ color: "var(--tx-coral)" }} />
           </span>
           <div>
-            <p className="font-display text-sm font-semibold">Open for fun</p>
-            <p className="text-[9px] font-mono uppercase tracking-wider opacity-45">Admit one · No expiry</p>
+            <p className="font-display text-sm font-semibold">{t("Open for fun", "মজার জন্য সবসময় রাজি")}</p>
+            <p className="text-[9px] font-mono uppercase tracking-wider opacity-45">{t("Admit one · No expiry", "একজনের প্রবেশ · মেয়াদ নেই")}</p>
           </div>
         </div>
       </div>
@@ -280,6 +307,7 @@ function FunCard() {
 }
 
 function VisitingCard() {
+  const t = useT();
   return (
     <motion.div
       initial={{ opacity: 0, y: 30, rotate: -4 }}
@@ -288,32 +316,43 @@ function VisitingCard() {
       transition={{ duration: 0.8, delay: 0.55 }}
       className="glass animate-float-slow absolute bottom-0 left-2 w-56 rounded-2xl p-4 shadow-2xl sm:left-4"
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="font-display text-base font-semibold">{profile.name}</p>
-          <p className="text-[11px] opacity-55">{profile.fullTitle}</p>
+          <p className="font-display text-base font-semibold">{t.tr(profile, "name")}</p>
+          <p className="mt-0.5 text-[11px] leading-snug opacity-55">{profile.fullTitle}</p>
         </div>
-        <span
-          className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold"
-          style={{ background: "var(--color-amber)", color: "var(--color-ink)" }}
-        >
-          {profile.name.slice(0, 1)}
-        </span>
+        <img
+          src={portrait}
+          alt={t("S. M. Mehedi", "এস. এম. মেহেদী")}
+          width={40}
+          height={40}
+          className="h-10 w-10 shrink-0 rounded-full object-cover object-top"
+          style={{ background: "var(--color-amber)" }}
+        />
       </div>
       <div className="mt-2.5 border-t border-dashed border-current/20 pt-2.5">
-        <a href={`mailto:${profile.email}`} className="block truncate text-[11px] opacity-60 hover:opacity-100">
-          {profile.email}
-        </a>
-        <div className="mt-2 flex items-center gap-2.5">
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="opacity-60 hover:opacity-100">
-            <FaGithub size={14} />
+        {profile.email ? (
+          <a href={`mailto:${profile.email}`} className="block truncate text-[11px] opacity-60 hover:opacity-100">
+            {profile.email}
           </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="opacity-60 hover:opacity-100">
-            <FaLinkedin size={14} />
-          </a>
-          <a href={`mailto:${profile.email}`} aria-label="Email" className="opacity-60 hover:opacity-100">
-            <Mail size={14} />
-          </a>
+        ) : (
+          <p className="truncate text-[11px] opacity-60">{t.tr(profile, "location")}</p>
+        )}
+        <div className="mt-2 flex items-center gap-1.5">
+          {ALL_LINKS.map(({ id, icon: Icon, href, label, labelBn, brand }) => (
+            <a
+              key={id}
+              href={href}
+              target={id === "email" ? undefined : "_blank"}
+              rel="noreferrer"
+              aria-label={t(label, labelBn)}
+              title={t(label, labelBn)}
+              className="-m-1 inline-flex h-7 w-7 items-center justify-center opacity-60 transition hover:text-(--brand) hover:opacity-100"
+              style={{ "--brand": brand }}
+            >
+              <Icon size={14} />
+            </a>
+          ))}
         </div>
       </div>
     </motion.div>

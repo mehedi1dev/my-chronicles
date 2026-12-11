@@ -20,7 +20,7 @@ export default function TravelBucketList({ destinations }) {
               className="mb-3 flex h-9 w-9 items-center justify-center rounded-full"
               style={{ background: "color-mix(in srgb, var(--color-violet) 18%, transparent)" }}
             >
-              <Sparkles size={15} style={{ color: "var(--color-violet)" }} />
+              <Sparkles size={15} style={{ color: "var(--tx-violet)" }} />
             </span>
             <p className="font-display font-semibold">{d.name}</p>
             <p className="text-xs opacity-55">{d.country}</p>

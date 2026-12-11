@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# build-time pre-render bundle (deleted after build)
+dist-ssr

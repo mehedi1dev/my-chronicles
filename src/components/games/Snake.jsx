@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "../../i18n";
 import { RotateCcw, Play } from "lucide-react";
 
 const COLS = 16;
@@ -14,6 +15,7 @@ function randomFood(snake) {
 }
 
 export default function Snake() {
+  const t = useT();
   const canvasRef = useRef(null);
   const dirRef = useRef({ x: 1, y: 0 });
   const nextDirRef = useRef({ x: 1, y: 0 });
@@ -101,8 +103,8 @@ export default function Snake() {
   return (
     <div className="flex flex-col items-center">
       <div className="mb-3 flex items-center gap-4 text-sm">
-        <span className="font-mono">Score: {score}</span>
-        {status === "over" && <span className="opacity-70">Game over — try again!</span>}
+        <span className="font-mono">{t("Score", "স্কোর")}: {t.num(score)}</span>
+        {status === "over" && <span className="opacity-70">{t("Game over — try again!", "খেলা শেষ — আবার চেষ্টা করুন!")}</span>}
       </div>
       <div className="relative">
         <canvas
@@ -116,16 +118,16 @@ export default function Snake() {
             onClick={start}
             className="absolute inset-0 flex items-center justify-center gap-2 rounded-xl bg-black/40 text-sm font-medium text-white"
           >
-            <Play size={16} /> {status === "over" ? "Play again" : "Start"}
+            <Play size={16} /> {status === "over" ? t("Play again", "আবার খেলুন") : t("Start", "শুরু করুন")}
           </button>
         )}
       </div>
-      <p className="mt-3 text-xs opacity-50">Use W A S D (or arrow keys) to steer</p>
+      <p className="mt-3 text-xs opacity-50">{t("Use W A S D (or arrow keys) to steer", "দিক বদলাতে W A S D (বা arrow key) ব্যবহার করুন")}</p>
       <button
         onClick={start}
         className="mt-4 flex items-center gap-2 rounded-full border border-current/15 px-4 py-2 text-sm hover:bg-current/5"
       >
-        <RotateCcw size={14} /> Restart
+        <RotateCcw size={14} /> {t("Restart", "আবার শুরু")}
       </button>
     </div>
   );

@@ -13,17 +13,18 @@ npm run preview   # preview the production build
 
 ## Editing content
 
-All content lives in plain JS objects under `src/data/` — edit these files to
+All content lives in JSON under `db/` (with thin adapters in `src/data/`) — edit these files to
 update text, projects, travels, skills, blog posts, etc. without touching any
 component code:
 
 - `src/data/profile.js` — name, bio, stats, tech stack, skills, experience, testimonials, contact details (email, WhatsApp, Facebook, LinkedIn, GitHub, address)
 - `src/data/projects.js` — "My Works" project cards
-- `src/data/travels.js` — map pins (with category, images, description), and travel stories
-- `src/data/photography.js` — photo carousel highlights + Favorites/Nature/Beach galleries
-- `src/data/entertainment.js` — games you've played, plus Top Picks (Web Series / Movies / Anime) with IMDb links & ratings
+- `db/travels.json` — map pins (category, images, description, `visitedOn`) and travel stories. Set `"favorite": true` to star a place on the timeline and map.
+- `db/holidays.json` — Bangladesh government holidays per year (Other → Calendar). Add a new `"YYYY"` block each year.
+- `src/data/others.js` — the "Extras" menu registry. Each entry becomes a card and a route automatically.
+- `src/data/games.js` — the games under Other → Games (title, category, how-to-play, controls).
 - `src/data/faith.js` — Qur'an verses, Hadith quotes, and fallback prayer times
-- `src/data/content.js` — education, certifications, games/photography/reading interests
+- `src/data/content.js` — education, certifications, games/reading interests
 - `src/data/journey.js` — the "My Journey" timeline
 
 ## Structure
@@ -53,8 +54,6 @@ component code:
 - Swap in your real project screenshots, travel photos, and blog content — placeholder images
   currently come from picsum.photos; swap in real URLs (Google Drive direct-view links work too:
   `https://drive.google.com/uc?export=view&id=YOUR_FILE_ID`).
-- `src/data/entertainment.js` ratings/links are static — update them by hand, or wire up the OMDb
-  API with your own key if you want live IMDb data.
 - Prayer times on the Faith page fetch live from the Aladhan API for the selected city (default
   Dhaka), with a "Use my location" geolocation option, and fall back to `src/data/faith.js`
   static times if the request fails.
@@ -74,11 +73,11 @@ component code:
 This project ships with the SEO groundwork already in place:
 
 - Full meta tags in `index.html` — title, description, keywords, Open Graph, Twitter Card, and a `Person` JSON-LD structured data block.
-- `public/robots.txt` and `public/sitemap.xml`.
+- `public/robots.txt`, plus a `sitemap.xml` generated at build time.
 - `src/components/ui/SEO.jsx` — sets a unique `<title>` and meta description per page (see it used at the top of each file in `src/pages`).
 - Routes are code-split with `React.lazy` so the initial JS payload is much smaller (better Core Web Vitals).
 
-**Before deploying**, replace every `https://meetmehedi.com/` in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your real domain, and add a real `og-image.png` (1200×630px) to `public/`.
+**Before deploying**, replace every `https://meetmehedi.com/` in `index.html`, `public/robots.txt`, `src/components/ui/SEO.jsx` and `scripts/prerender.mjs` with your real domain, and add a real `og-image.png` (1200×630px) to `public/`.
 
 ### Getting found on Google — realistic next steps
 
@@ -94,3 +93,23 @@ Good on-page SEO (what's already set up here) makes your site _eligible_ to rank
 
 "name": "Mehedi",
 "alternateName": ["Mehedi Portfolio", "Mehedi Dev"],
+
+## Build & deploy (Netlify)
+
+`npm run build` does three things:
+
+1. `vite build` — the normal browser bundle.
+2. `vite build --ssr src/entry-server.jsx` — a build-time renderer.
+3. `node scripts/prerender.mjs` — renders **every route to its own HTML file** (`/works` → `works.html`), writes `_redirects` and generates `sitemap.xml` from the route list.
+
+So every URL returns real content instantly (refresh, deep links and pasted links all work), search engines and link previews see each page's own title and description, and React then hydrates the page in the browser. Unknown URLs fall back to the empty app shell (`spa.html`).
+
+Rules for pre-rendering: don't read `window`, `document`, `localStorage` or the current time during render. Use `useEffect`, the `useNow()` hook (null until mounted), or wrap browser-only components in `<ClientOnly>`.
+
+## SEO checklist
+
+- Each page sets its own title, description, canonical URL and `og:url` through `src/components/ui/SEO.jsx`.
+- New pages are added to the sitemap automatically — list them in `src/entry-server.jsx` (Extras tools and games are picked up from their registries).
+- Empty contact fields in `db/profile.json` (email, WhatsApp, LinkedIn, Facebook, resume) are hidden
+  across the site; fill them in to show them again, and add LinkedIn to `sameAs` in `index.html`.
+- Add a 1200×630 `public/og-image.png` and uncomment the `og:image` tags in `index.html` for rich link previews.

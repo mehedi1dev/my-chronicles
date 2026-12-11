@@ -1,33 +1,64 @@
 {
   "profile": {
     "name": "Mehedi",
-    "fullTitle": "Full Stack Software Developer",
-    "tagline": "I ship products between two monitors and a mountain view.",
+    "nameBn": "মেহেদী",
+    "fullTitle": "Problem-First, Stack-Agnostic Engineer",
+    "tagline": "Problems first, tools second, results always — coffee included.",
+    "taglineBn": "আগে সমস্যা, পরে টুলস, ফলাফল সবসময় — সাথে কফি তো আছেই।",
     "location": "Dhaka, Bangladesh",
-    "address": "Mirpur, Dhaka 1216, Bangladesh",
-    "email": "hello@mehedi.dev",
-    "whatsapp": "+8801XXXXXXXXX",
-    "facebook": "https://facebook.com/mehedi",
-    "github": "https://github.com/mehedi",
-    "linkedin": "https://linkedin.com/in/mehedi",
-    "resumeUrl": "/resume.pdf",
-    "goal": "Becoming an AI-powered Full Stack Engineer — shipping products where classic engineering meets computer vision and LLMs.",
+    "locationBn": "ঢাকা, বাংলাদেশ",
+    "address": "Dhaka, Bangladesh",
+    "addressBn": "ঢাকা, বাংলাদেশ",
+    "email": "s.mehedi2022@gmail.com",
+    "whatsapp": "",
+    "facebook": "https://www.facebook.com/mehedi1dev",
+    "github": "https://github.com/mehedi1dev",
+    "linkedin": "https://www.linkedin.com/in/mehedi1dev/",
+    "resumeUrl": "https://drive.google.com/drive/folders/19OA_n8pdoxrL2zEbO2ZfNeRfz3S6o4C4",
+    "goal": "Becoming an AI-powered Full Stack Engineer — delivering products where classic engineering meets computer vision and LLMs.",
+    "goalBn": "একজন AI-powered Full Stack Engineer হয়ে ওঠা — এমন সব প্রোডাক্ট তৈরি করা, যেখানে ক্লাসিক ইঞ্জিনিয়ারিং মিলে যায় Computer Vision আর LLM-এর সাথে।",
     "bio": [
-      "I'm Mehedi, a full-stack developer who builds end to end — React and Next.js on the front, Node/Express and ASP.NET Core on the back, SQL Server, PostgreSQL and MongoDB underneath.",
+      "I'm Mehedi, a market-ready full-stack developer who builds end to end — interfaces, APIs, databases and the AI glue in between — and picks up whatever stack the problem actually needs.",
       "Somewhere between debugging a race condition and refilling my coffee, I fell in love with computer vision and machine learning — now most of my side projects sit at the intersection of web engineering and AI.",
       "Outside the editor, I'm usually planning a trip to the mountains, at the beach with a camera, or deep in a co-op game with friends."
+    ],
+    "bioBn": [
+      "আমি মেহেদী, একজন market-ready Full Stack Developer। ইন্টারফেস, API, ডেটাবেস আর এর মাঝের AI-এর জোড়া লাগানো — পুরোটা শুরু থেকে শেষ পর্যন্ত নিজেই বানাই, আর সমস্যার যে Stack দরকার, সেটাই শিখে নিই।",
+      "কোনো এক race condition ডিবাগ করা আর কফির মগ আবার ভরার ফাঁকে কখন যেন Computer Vision আর Machine Learning-এর প্রেমে পড়ে গেছি — এখন আমার বেশিরভাগ সাইড প্রজেক্টই ওয়েব ইঞ্জিনিয়ারিং আর AI-এর মিলনস্থলে।",
+      "এডিটরের বাইরে আমাকে সাধারণত পাওয়া যায় পাহাড়ে যাওয়ার প্ল্যান করতে, ক্যামেরা হাতে সমুদ্রের ধারে, নয়তো বন্ধুদের সাথে কোনো co-op গেমে ডুবে থাকতে।"
     ]
   },
   "stats": [
     {
-      "label": "Projects shipped",
-      "value": 42,
-      "suffix": "+"
+      "label": "Enterprise apps delivered",
+      "value": 8,
+      "suffix": ""
     },
     {
       "label": "Years of experience",
-      "value": 3,
+      "value": 3.5,
       "suffix": "+"
+    },
+    {
+      "label": "Daily users on each of 7 apps",
+      "prefix": "~",
+      "value": 200,
+      "suffix": ""
+    },
+    {
+      "label": "Media team members on my AI tool",
+      "value": 40,
+      "suffix": ""
+    },
+    {
+      "label": "Dealer points running Mojut",
+      "value": 15,
+      "suffix": "+"
+    },
+    {
+      "label": "B.Sc. CSE CGPA (of 4.00)",
+      "value": 3.95,
+      "suffix": ""
     },
     {
       "label": "Technologies",
@@ -40,69 +71,57 @@
       "value": 0,
       "suffix": "",
       "derive": "placesVisited"
-    },
-    {
-      "label": "Repositories",
-      "value": 130,
-      "suffix": "+"
-    },
-    {
-      "label": "Commits",
-      "value": 8200,
-      "suffix": "+"
-    },
-    {
-      "label": "Cups of coffee",
-      "value": 3650,
-      "suffix": "☕"
-    },
-    {
-      "label": "Games completed",
-      "value": 57,
-      "suffix": ""
     }
   ],
   "skillGroups": [
     {
       "id": "frontend",
       "title": "Frontend",
+      "titleBn": "Frontend",
       "skills": [
         "React",
-        "JavaScript",
+        "Next.js",
         "TypeScript",
+        "JavaScript",
+        "Redux",
+        "React Query",
         "Tailwind CSS",
-        "AntD",
-        "Redux"
+        "Ant Design",
+        "Material UI"
       ]
     },
     {
       "id": "backend",
       "title": "Backend",
+      "titleBn": "Backend",
       "skills": [
         "Node.js",
-        "Express",
-        ".NET Core",
-        "Microservices"
+        "Express.js",
+        ".NET Core Web API (C#)",
+        "REST APIs",
+        "Mongoose"
       ]
     },
     {
       "id": "database",
-      "title": "Database",
+      "title": "Databases",
+      "titleBn": "ডেটাবেস",
       "skills": [
+        "PostgreSQL",
         "MongoDB",
-        "MS SQL Server",
-        "PostgreSQL"
+        "SQL Server"
       ]
     },
     {
-      "id": "tools-devops",
-      "title": "Tools & DevOps",
+      "id": "ai-tools",
+      "title": "AI & Tools",
+      "titleBn": "AI ও Tools",
       "skills": [
+        "Model Context Protocol (MCP)",
+        "n8n",
         "Git",
         "GitHub",
-        "ClickUp",
-        "Figma",
-        "Docker"
+        "Figma"
       ]
     }
   ],
@@ -110,9 +129,12 @@
     {
       "id": "aml-senior",
       "period": "2025 — Present",
+      "periodBn": "২০২৫ — বর্তমান",
       "role": "Senior Executive, Software Development",
+      "roleBn": "সিনিয়র এক্সিকিউটিভ, সফটওয়্যার ডেভেলপমেন্ট",
       "org": "AML Media Group",
       "desc": "Stepped up to a senior role on the same team — building and maintaining full-stack applications with React on the front end, Node.js/Express and .NET Core services on the back end, backed by MongoDB and MS SQL Server.",
+      "descBn": "একই টিমে সিনিয়র রোলে উঠে আসা — Front end-এ React, Back end-এ Node.js/Express ও .NET Core সার্ভিস, আর ডেটার জন্য MongoDB ও MS SQL Server দিয়ে Full Stack অ্যাপ্লিকেশন তৈরি ও মেইনটেইন করছি।",
       "tech": [
         "React",
         "Node.js",
@@ -125,9 +147,12 @@
     {
       "id": "aml-executive",
       "period": "2023 — 2024",
+      "periodBn": "২০২৩ — ২০২৪",
       "role": "Executive, Software Development",
+      "roleBn": "এক্সিকিউটিভ, সফটওয়্যার ডেভেলপমেন্ট",
       "org": "AML Media Group",
       "desc": "Started my professional career here — building web applications with React and JavaScript, Express APIs on top of MongoDB, and deploying to Azure.",
+      "descBn": "এখানেই আমার পেশাদার Career-এর শুরু — React ও JavaScript দিয়ে ওয়েব অ্যাপ্লিকেশন, MongoDB-র ওপর Express API তৈরি, আর Azure-এ deploy করা।",
       "tech": [
         "React",
         "JavaScript",
@@ -139,9 +164,12 @@
     {
       "id": "bsc",
       "period": "2018 — 2022",
+      "periodBn": "২০১৮ — ২০২২",
       "role": "B.Sc. in Computer Science & Engineering",
+      "roleBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ে B.Sc.",
       "org": "Bangladesh University of Business & Technology",
       "desc": "Where it all started — programming fundamentals, data structures, algorithms, databases and software engineering.",
+      "descBn": "যেখান থেকে সবকিছুর শুরু — প্রোগ্রামিংয়ের ভিত্তি, ডেটা স্ট্রাকচার, অ্যালগরিদম, ডেটাবেস আর সফটওয়্যার ইঞ্জিনিয়ারিং।",
       "tech": []
     }
   ],

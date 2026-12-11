@@ -3,25 +3,27 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   Search, Home, GraduationCap, Briefcase, Plane, Gamepad2, Moon as MoonIcon,
-  Camera, BookOpen, Brain, Award, Route, Mail, Download, SunMoon,
+  LayoutGrid, CalendarDays, Mail, Download, SunMoon,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useTheme } from "../../hooks/useTheme";
 import { profile } from "../../data/profile";
+import { useT } from "../../i18n";
 
 const ROUTES = [
-  { label: "Home", path: "/", desc: "Back to the landing page", icon: Home },
-  { label: "Education", path: "/education", desc: "Timeline, courses & books", icon: GraduationCap },
-  { label: "Work & Skills", path: "/works", desc: "Tech stack, projects & case studies", icon: Briefcase },
-  { label: "Travels", path: "/travels", desc: "Interactive map & travel stories", icon: Plane },
-  { label: "Entertainment", path: "/entertainment", desc: "Games, movies, shows & anime", icon: Gamepad2 },
-  { label: "Faith", path: "/faith", desc: "Qur'an, prayer times & hadith", icon: MoonIcon },
-  { label: "Photography", path: "/activities/photography", desc: "Photo galleries", icon: Camera },
-  { label: "My Journey", path: "/journey", desc: "University to current job", icon: Route },
-  { label: "Contact", path: "/contact", desc: "Email, socials & FAQ", icon: Mail },
+  { label: "Home", labelBn: "হোম", path: "/", desc: "Back to the landing page", descBn: "প্রথম পাতায় ফিরে যান", icon: Home },
+  { label: "Education", labelBn: "পড়াশোনা", path: "/education", desc: "Timeline, courses & books", descBn: "টাইমলাইন, কোর্স ও বই", icon: GraduationCap },
+  { label: "Career", labelBn: "ক্যারিয়ার", path: "/career", desc: "Journey timeline, skills & projects", descBn: "যাত্রার টাইমলাইন, Skills ও Projects", icon: Briefcase },
+  { label: "Pastimes", labelBn: "অবসরে", path: "/pastimes", desc: "Travels, films, anime, books & games", descBn: "ভ্রমণ, সিনেমা, অ্যানিমে, বই ও গেমস", icon: Plane },
+  { label: "Games", labelBn: "গেমস", path: "/extras/games", desc: "Snake, DX-Ball, Pac-Chase & more", descBn: "Snake, DX-Ball, Pac-Chase সহ আরও অনেক", icon: Gamepad2 },
+  { label: "Faith", labelBn: "বিশ্বাস", path: "/faith", desc: "Qur'an, prayer times & hadith", descBn: "কুরআন, নামাজের সময় ও হাদিস", icon: MoonIcon },
+  { label: "Extras", labelBn: "এক্সট্রা", path: "/extras", desc: "Free tools & games", descBn: "ফ্রি টুলস ও গেমস", icon: LayoutGrid },
+  { label: "Calendar", labelBn: "ক্যালেন্ডার", path: "/extras/calendar", desc: "Bangladesh govt holidays & countdown", descBn: "বাংলাদেশের সরকারি ছুটি ও কাউন্টডাউন", icon: CalendarDays },
+  { label: "Contact", labelBn: "যোগাযোগ", path: "/contact", desc: "Email, socials & FAQ", descBn: "ইমেইল, সোশ্যাল ও প্রশ্নোত্তর", icon: Mail },
 ];
 
 export default function CommandPalette() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
@@ -43,23 +45,24 @@ export default function CommandPalette() {
 
   const ACTIONS = useMemo(
     () => [
-      { label: "Toggle theme", desc: "Switch between light & dark", icon: SunMoon, run: () => { toggleTheme(); close(); } },
-      { label: "Download resume", desc: "Opens the PDF in a new tab", icon: Download, run: () => { window.open(profile.resumeUrl, "_blank"); close(); } },
-      { label: "Email me", desc: profile.email, icon: Mail, run: () => { window.location.href = `mailto:${profile.email}`; close(); } },
-      { label: "Open GitHub", desc: "View my repositories", icon: FaGithub, run: () => { window.open(profile.github, "_blank"); close(); } },
-      { label: "Open LinkedIn", desc: "Connect with me", icon: FaLinkedin, run: () => { window.open(profile.linkedin, "_blank"); close(); } },
-    ],
-    [toggleTheme]
+      { label: t("Toggle theme", "থিম বদলান"), desc: t("Switch between light & dark", "লাইট ও ডার্ক মোডের মধ্যে বদলান"), icon: SunMoon, run: () => { toggleTheme(); close(); } },
+      profile.resumeUrl && { label: t("View resume", "রিজিউমে দেখুন"), desc: t("Opens my resume in a new tab", "নতুন ট্যাবে আমার রিজিউমে খুলবে"), icon: Download, run: () => { window.open(profile.resumeUrl, "_blank"); close(); } },
+      profile.email && { label: t("Email me", "আমাকে ইমেইল করুন"), desc: profile.email, icon: Mail, run: () => { window.location.href = `mailto:${profile.email}`; close(); } },
+      profile.github && { label: t("Open GitHub", "GitHub খুলুন"), desc: t("View my repositories", "আমার repositories দেখুন"), icon: FaGithub, run: () => { window.open(profile.github, "_blank"); close(); } },
+      profile.linkedin && { label: t("Open LinkedIn", "LinkedIn খুলুন"), desc: t("Connect with me", "আমার সাথে যুক্ত হোন"), icon: FaLinkedin, run: () => { window.open(profile.linkedin, "_blank"); close(); } },
+    ].filter(Boolean), // empty values in db/profile.json are hidden
+    [toggleTheme, t]
   );
 
   const results = useMemo(() => {
     const q = query.toLowerCase();
-    const routeMatches = ROUTES.filter((r) => r.label.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q))
-      .map((r) => ({ ...r, run: () => go(r.path) }));
+    const routeMatches = ROUTES.filter((r) =>
+      [r.label, r.desc, r.labelBn, r.descBn].some((v) => v && v.toLowerCase().includes(q))
+    ).map((r) => ({ ...r, label: t.tr(r, "label"), desc: t.tr(r, "desc"), run: () => go(r.path) }));
     const actionMatches = ACTIONS.filter((a) => a.label.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
     return [...routeMatches, ...actionMatches];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, ACTIONS]);
+  }, [query, ACTIONS, t]);
 
   const go = (path) => {
     navigate(path);
@@ -89,14 +92,14 @@ export default function CommandPalette() {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jump to a section or run a command…"
+                placeholder={t("Jump to a section or run a command…", "কোনো সেকশনে যান বা কমান্ড চালান…")}
                 className="w-full bg-transparent text-sm outline-none placeholder:opacity-50"
               />
               <kbd className="rounded border border-current/20 px-1.5 py-0.5 text-[10px] opacity-50">esc</kbd>
             </div>
             <div className="max-h-80 overflow-y-auto py-2">
               {results.length === 0 && (
-                <p className="px-4 py-3 text-sm opacity-50">No matches.</p>
+                <p className="px-4 py-3 text-sm opacity-50">{t("No matches.", "কিছু মেলেনি।")}</p>
               )}
               {results.map((r) => (
                 <button
