@@ -12,7 +12,7 @@ const STEPS = [
   { word: "Coffee", tag: "included", wordBn: "কফি", tagBn: "সাথে আছেই", icon: Coffee, color: "var(--tx-amber)" },
 ];
 
-function MottoDisc() {
+export function MottoDisc() {
   const tr = useT();
   const [i, setI] = useState(0);
   useEffect(() => {

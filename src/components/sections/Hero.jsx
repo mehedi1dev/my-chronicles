@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Download, Plane, Gamepad2, PartyPopper } from "lucide-react";
 import { Link } from "react-router-dom";
+import { createPortal } from "react-dom";
+import Modal from "../ui/Modal";
 import { profile } from "../../data/profile";
 import { ALL_LINKS } from "../../data/socials";
 import portrait from "../../assets/profile.webp";
 import Doodles from "../ui/Doodles";
 import AnimatedButton from "../ui/AnimatedButton";
 import CoffeeMug from "../ui/CoffeeMug";
+import { MottoDisc } from "../ui/ProfilePortrait";
 import { useT } from "../../i18n";
 
 // Typewriter lines — kept stack-agnostic on purpose: tools change, adaptability doesn't.
@@ -211,7 +214,15 @@ function FunCard() {
 
 function VisitingCard() {
   const t = useT();
+  const [zoom, setZoom] = useState(false);
   return (
+    <>
+    {zoom && createPortal(
+      <Modal open onClose={() => setZoom(false)}>
+        <img src={portrait} alt={t("S. M. Mehedi", "এস. এম. মেহেদী")} className="mx-auto max-h-[75vh] w-full rounded-2xl object-contain" style={{ background: "var(--color-amber)" }} />
+      </Modal>,
+      document.body
+    )}
     <motion.div
       initial={{ opacity: 0, y: 30, rotate: -4 }}
       animate={{ opacity: 1, y: 0, rotate: -4 }}
@@ -224,7 +235,8 @@ function VisitingCard() {
           <p className="font-display text-base font-semibold">{t.tr(profile, "name")}</p>
           <p className="mt-0.5 text-[11px] leading-snug opacity-55">{profile.fullTitle}</p>
         </div>
-        <img
+        <button type="button" onClick={() => setZoom(true)} aria-label={t("Enlarge photo", "ছবি বড় করে দেখুন")} className="shrink-0 cursor-zoom-in rounded-full transition-transform hover:scale-110">
+          <img
           src={portrait}
           alt={t("S. M. Mehedi", "এস. এম. মেহেদী")}
           width={40}
@@ -232,6 +244,7 @@ function VisitingCard() {
           className="h-10 w-10 shrink-0 rounded-full object-cover object-top"
           style={{ background: "var(--color-amber)" }}
         />
+        </button>
       </div>
       <div className="mt-2.5 border-t border-dashed border-current/20 pt-2.5">
         {profile.email ? (
@@ -259,6 +272,7 @@ function VisitingCard() {
         </div>
       </div>
     </motion.div>
+    </>
   );
 }
 
@@ -423,7 +437,7 @@ function HeroOrbit() {
         <div className="orbit-host relative h-[600px] w-[600px] shrink-0 scale-[0.8] xl:scale-100">
           <OrbitPath radius={120} />
           <OrbitPath radius={228} />
-          <Portrait size={150} />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.72]"><MottoDisc /></div>
           <Ring radius={120} dir="ccw" duration={60} offset={20} items={BADGES} z={10} />
           <Ring radius={228} dir="cw" duration={110} offset={225} items={cards} z={20} />
         </div>
@@ -433,7 +447,7 @@ function HeroOrbit() {
       <div className="lg:hidden">
         <div className="orbit-host relative mx-auto h-[290px] w-[290px]">
           <OrbitPath radius={112} />
-          <Portrait size={150} />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.72]"><MottoDisc /></div>
           <Ring radius={112} dir="ccw" duration={50} offset={20} items={BADGES} z={10} />
         </div>
         <div className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto px-6 py-4">
