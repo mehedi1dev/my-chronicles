@@ -245,6 +245,14 @@ function VisitingCard() {
           style={{ background: "var(--color-amber)" }}
         />
         </button>
+        {/* tiny hint: thin curved arrow pointing at the photo */}
+        <span aria-hidden="true" className="pointer-events-none absolute -top-8 right-1 flex items-start gap-0.5 font-mono text-xs italic text-(--tx-teal)">
+          {t("tap to zoom", "বড় করে দেখুন")}
+          <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" className="mt-1.5">
+            <path d="M2 2 C 14 2, 18 10, 16 22" />
+            <path d="M12.5 18.5 L16 22.5 L19 18" />
+          </svg>
+        </span>
       </div>
       <div className="mt-2.5 border-t border-dashed border-current/20 pt-2.5">
         {profile.email ? (
