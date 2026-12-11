@@ -9,6 +9,7 @@ import ScrollProgress from "./components/ui/ScrollProgress";
 import BackToTop from "./components/ui/BackToTop";
 import CommandPalette from "./components/ui/CommandPalette";
 import FloatingSocial from "./components/ui/FloatingSocial";
+import NavProgress, { PageLoader } from "./components/ui/NavProgress";
 import { useKonamiCode } from "./hooks/useKonamiCode";
 import { otherFeatures } from "./data/others";
 
@@ -76,13 +77,14 @@ export default function App() {
     <>
       <Cursor />
       <ScrollProgress />
+      <NavProgress />
       <CommandPalette />
       <FloatingSocial />
       <KonamiEasterEgg />
       <Navbar />
       <ScrollToTop />
       <main>
-        <Suspense fallback={<div className="min-h-screen" />}>
+        <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/education" element={<Education />} />

@@ -14,7 +14,18 @@ import { useT, toBnDigits as bn } from "../../i18n";
 
 // Live numbers and lists, read from the data — they stay right as content changes.
 const lastJobs = experience.slice(0, 2);
-const featured = projects.filter((p) => p.featured).slice(0, 3);
+// Home-page project list: order and short names chosen by hand (ids from db/projects.json).
+const HOME_PROJECTS = [
+  ["mcp-ad-platforms"],
+  ["mnext", "Media Management", "মিডিয়া ম্যানেজমেন্ট"],
+  ["reserveit", "Space Management", "স্পেস ম্যানেজমেন্ট"],
+  ["mojut", "Dealer Management", "ডিলার ম্যানেজমেন্ট"],
+  ["rems", "Requisition & Expense Management", "রিকুইজিশন ও খরচ ম্যানেজমেন্ট"],
+];
+const featured = HOME_PROJECTS.map(([id, title, titleBn]) => {
+  const p = projects.find((x) => x.id === id);
+  return p && (title ? { ...p, title, titleBn } : p);
+}).filter(Boolean);
 
 // ---------- small building blocks ----------
 const Panel = ({ children, className = "" }) => (

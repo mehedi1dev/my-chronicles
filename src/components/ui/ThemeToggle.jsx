@@ -11,17 +11,23 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      aria-label={t("Toggle theme", "থিম বদলান")}
-      className="relative flex h-9 w-16 items-center rounded-full border border-current/15 bg-current/5 px-1"
+      aria-label={isDark ? t("Switch to light theme", "লাইট থিমে যান") : t("Switch to dark theme", "ডার্ক থিমে যান")}
+      title={isDark ? t("Light theme", "লাইট থিম") : t("Dark theme", "ডার্ক থিম")}
+      className="relative flex h-9 w-16 items-center justify-between rounded-full border border-current/15 bg-current/5 px-1"
     >
+      {/* sliding highlight behind the active icon; both icons always visible (like the EN/বাং switch) */}
       <motion.span
         layout
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
-        className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-amber)] text-[var(--color-ink)]"
-        style={{ marginLeft: isDark ? "auto" : 0 }}
-      >
-        {isDark ? <Moon size={14} /> : <Sun size={14} />}
-      </motion.span>
+        className="absolute top-1/2 h-7 w-7 -translate-y-1/2 rounded-full bg-[var(--color-amber)]"
+        style={isDark ? { right: 4 } : { left: 4 }}
+      />
+      <span className={`relative z-10 flex h-7 w-7 items-center justify-center transition-opacity ${isDark ? "opacity-60" : "text-[var(--color-ink)]"}`}>
+        <Sun size={14} />
+      </span>
+      <span className={`relative z-10 flex h-7 w-7 items-center justify-center transition-opacity ${isDark ? "text-[var(--color-ink)]" : "opacity-60"}`}>
+        <Moon size={14} />
+      </span>
     </button>
   );
 }

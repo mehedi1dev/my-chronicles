@@ -314,7 +314,7 @@ function VisitingCard() {
       animate={{ opacity: 1, y: 0, rotate: -4 }}
       whileHover={{ rotate: 0, scale: 1.03 }}
       transition={{ duration: 0.8, delay: 0.55 }}
-      className="glass animate-float-slow absolute bottom-0 left-2 w-56 rounded-2xl p-4 shadow-2xl sm:left-4"
+      className="glass animate-float-slow absolute bottom-0 left-2 z-30 w-56 rounded-2xl p-4 shadow-2xl sm:left-4"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
