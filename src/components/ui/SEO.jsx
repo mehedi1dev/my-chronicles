@@ -6,8 +6,8 @@ import { useLang, BN_BASE } from "../../i18n";
 const SITE_URL = "https://meetmehedi.com";
 const SITE_NAME = { en: "S. M. Mehedi", bn: "এস. এম. মেহেদী" };
 const DEFAULT_TITLE = {
-  en: "S. M. Mehedi — Full Stack Developer & AI Engineer",
-  bn: "এস. এম. মেহেদী — ফুল স্ট্যাক ডেভেলপার ও AI ইঞ্জিনিয়ার",
+  en: "S. M. Mehedi — Full Stack Developer Portfolio | Dhaka, Bangladesh",
+  bn: "এস. এম. মেহেদী — ফুল স্ট্যাক ডেভেলপার পোর্টফোলিও | ঢাকা, বাংলাদেশ",
 };
 
 const enUrl = (p) => SITE_URL + (p === "/" ? "/" : p.replace(/\/+$/, ""));

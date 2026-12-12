@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 
 import Navbar from "./components/layout/Navbar";
@@ -17,18 +17,71 @@ import { otherFeatures } from "./data/others";
 import Home from "./pages/Home";
 // Everything else is code-split. Pages are also pre-rendered to static HTML at
 // build time (scripts/prerender.mjs), so every URL shows content instantly.
-const Education = lazy(() => import("./pages/Education"));
-const Career = lazy(() => import("./pages/Career"));
-const Travels = lazy(() => import("./pages/Travels"));
-const Faith = lazy(() => import("./pages/Faith"));
-const Extras = lazy(() => import("./pages/Others"));
+const PAGES = {
+  education: () => import("./pages/Education"),
+  career: () => import("./pages/Career"),
+  travels: () => import("./pages/Travels"),
+  faith: () => import("./pages/Faith"),
+  extras: () => import("./pages/Others"),
+  contact: () => import("./pages/Contact"),
+};
+const Education = lazy(PAGES.education);
+const Career = lazy(PAGES.career);
+const Travels = lazy(PAGES.travels);
+const Faith = lazy(PAGES.faith);
+const Extras = lazy(PAGES.extras);
 const GamePlay = lazy(() => import("./pages/others/GamePlay"));
-const Contact = lazy(() => import("./pages/Contact"));
+const Contact = lazy(PAGES.contact);
+
+// After the first page has settled, quietly download the main pages in the
+// background so clicking a menu link opens them instantly (no loader, no pause).
+// Skipped when the visitor has "data saver" on.
+function usePrefetchPages() {
+  useEffect(() => {
+    if (navigator.connection?.saveData) return;
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
+    const id = setTimeout(() => idle(() => Object.values(PAGES).forEach((load) => load().catch(() => {}))), 2500);
+    return () => clearTimeout(id);
+  }, []);
+}
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+// Remembered scroll position per history entry, so Back/Forward return to the
+// same place on the page instead of the top.
+const scrollPositions = new Map();
+
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const navType = useNavigationType();
+
   useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }, []);
+
+  // Keep saving where we are on the current entry.
+  useEffect(() => {
+    const save = () => scrollPositions.set(key, window.scrollY);
+    window.addEventListener("scroll", save, { passive: true });
+    return () => {
+      save();
+      window.removeEventListener("scroll", save);
+    };
+  }, [key]);
+
+  useEffect(() => {
+    // Back / Forward: restore the saved position once the page is tall enough.
+    if (navType === "POP" && scrollPositions.has(key)) {
+      const y = scrollPositions.get(key);
+      let tries = 0;
+      const t = setInterval(() => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        if (max >= y || ++tries > 40) {
+          clearInterval(t);
+          window.scrollTo({ top: y, behavior: "instant" in window ? "instant" : "auto" });
+        }
+      }, 25);
+      return () => clearInterval(t);
+    }
     if (!hash) {
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       return;
@@ -43,7 +96,8 @@ function ScrollToTop() {
       }
     }, 50);
     return () => clearInterval(t);
-  }, [pathname, hash]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, hash, key]);
   return null;
 }
 
@@ -73,6 +127,7 @@ function KonamiEasterEgg() {
 }
 
 export default function App() {
+  usePrefetchPages();
   return (
     <>
       <Cursor />

@@ -56,15 +56,6 @@ function useTypewriter(words, speed = 55, pause = 1400) {
   return text;
 }
 
-const CODE_LINES = [
-  { indent: 0, text: "const engineer = {" },
-  { indent: 1, text: "name: 'Mehedi'," },
-  { indent: 1, text: "stack: ['React', 'Node', 'ASP.NET']," },
-  { indent: 1, text: "loves: ['coffee', 'mountains', 'sea']," },
-  { indent: 1, text: "goal: 'AI-powered full stack engineer'," },
-  { indent: 0, text: "};" },
-];
-
 export default function Hero() {
   const t = useT();
   const typed = useTypewriter(t.lang === "bn" ? ROLES_BN : ROLES);
@@ -246,13 +237,14 @@ function VisitingCard() {
         />
         </button>
         {/* tiny hint: thin curved arrow pointing at the photo */}
-        <span aria-hidden="true" className="pointer-events-none absolute -top-8 right-1 flex items-start gap-0.5 font-mono text-xs italic text-(--tx-teal)">
+        {/* text sits above the card; the arrow curves down and ends on the photo (top-right of the card) */}
+        <span aria-hidden="true" className="pointer-events-none absolute -top-7 right-[58px] whitespace-nowrap font-mono text-xs italic text-(--tx-teal)">
           {t("tap image to zoom", "tap image to zoom")}
-          <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" className="mt-1.5">
-            <path d="M2 2 C 14 2, 18 10, 16 22" />
-            <path d="M12.5 18.5 L16 22.5 L19 18" />
-          </svg>
         </span>
+        <svg aria-hidden="true" width="30" height="44" viewBox="0 0 30 44" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute -top-[19px] right-[32px] text-(--tx-teal)">
+          <path d="M2 2 C 18 2, 27 14, 26 39" />
+          <path d="M22 35 L26 40 L29.5 35" />
+        </svg>
       </div>
       <div className="mt-2.5 border-t border-dashed border-current/20 pt-2.5">
         {profile.email ? (
@@ -285,32 +277,6 @@ function VisitingCard() {
 }
 
 // ---------- Orbit: photo in the centre, cards on the outer ring, badges on the inner ring ----------
-
-function CodeCard() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20, rotate: -2 }}
-      animate={{ opacity: 1, y: 0, rotate: -2 }}
-      whileHover={{ rotate: 0, scale: 1.03 }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-      className="glass w-64 shrink-0 rounded-2xl p-3.5 shadow-2xl"
-    >
-      <div className="mb-2 flex items-center gap-1.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-        <span className="ml-2 font-mono text-[10px] opacity-50">profile.ts</span>
-      </div>
-      <div className="space-y-0.5 font-mono text-[11px] leading-relaxed">
-        {CODE_LINES.map((line, i) => (
-          <motion.p key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 + i * 0.15 }} style={{ paddingLeft: line.indent * 14 }}>
-            <span style={{ color: line.indent ? "var(--tx-teal)" : "var(--tx-amber)" }}>{line.text}</span>
-          </motion.p>
-        ))}
-      </div>
-    </motion.div>
-  );
-}
 
 function PassCard() {
   const t = useT();
@@ -400,29 +366,6 @@ function Ring({ radius, dir, duration, offset = 0, items, z }) {
   );
 }
 
-function Portrait({ size }) {
-  const t = useT();
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8 }}
-      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full p-1.5 shadow-2xl"
-      style={{ width: size, height: size, background: "conic-gradient(from 200deg, var(--color-amber), var(--color-teal), var(--color-violet), var(--color-amber))" }}
-    >
-      <img
-        src={portrait}
-        alt={t("S. M. Mehedi", "এস. এম. মেহেদী")}
-        width={size}
-        height={size}
-        fetchPriority="high"
-        className="h-full w-full rounded-full border-4 border-[var(--color-paper)] object-cover object-top dark:border-[var(--color-ink)]"
-        style={{ background: "var(--color-amber)" }}
-      />
-    </motion.div>
-  );
-}
-
 const OrbitPath = ({ radius }) => (
   <span
     aria-hidden="true"
@@ -432,8 +375,8 @@ const OrbitPath = ({ radius }) => (
 );
 
 function HeroOrbit() {
+  // profile.ts code card removed from the home page; three cards orbit.
   const cards = [
-    { id: "code", el: <CodeCard /> },
     { id: "pass", el: <PassCard /> },
     { id: "fun", el: <FunCard /> },
     { id: "biz", el: <VisitingCard /> },
@@ -444,10 +387,10 @@ function HeroOrbit() {
       <div className="hidden h-[490px] items-center justify-center lg:flex xl:h-[600px]">
         <div className="orbit-host relative h-[600px] w-[600px] shrink-0 scale-[0.8] xl:scale-100">
           <OrbitPath radius={120} />
-          <OrbitPath radius={228} />
+          <OrbitPath radius={215} />
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.72]"><MottoDisc /></div>
           <Ring radius={120} dir="ccw" duration={60} offset={20} items={BADGES} z={10} />
-          <Ring radius={228} dir="cw" duration={110} offset={225} items={cards} z={20} />
+          <Ring radius={215} dir="cw" duration={90} offset={-60} items={cards} z={20} />
         </div>
       </div>
 
@@ -458,8 +401,8 @@ function HeroOrbit() {
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.72]"><MottoDisc /></div>
           <Ring radius={112} dir="ccw" duration={50} offset={20} items={BADGES} z={10} />
         </div>
-        <div className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto px-6 py-4">
-          {[cards[3], cards[0], cards[1], cards[2]].map((c) => (
+        <div className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto px-6 pb-4 pt-11">
+          {[cards[2], cards[0], cards[1]].map((c) => (
             <div key={c.id} className="snap-center">{c.el}</div>
           ))}
         </div>
