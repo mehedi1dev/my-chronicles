@@ -17,70 +17,58 @@ export default function About() {
   return (
     <section id="about" className="relative overflow-hidden py-24 px-5 md:px-8">
       <Doodles theme="education" />
-      <div className="relative mx-auto max-w-5xl">
-        <SectionTitle
-          eyebrow={t("About me", "আমার সম্পর্কে")}
-          title={t("A developer who works best near a window and a coffee cup.", "জানালার পাশে এক কাপ কফি হাতে যে Developer সবচেয়ে ভালো কাজ করে।")}
-        />
+      {/* One grid for the whole section: title + text on the left, and the motto circle on the
+          right spanning both rows, so it sits in the vertical middle of the section.
+          On phones it stacks: title, circle, text. */}
+      <div className="relative mx-auto grid max-w-5xl gap-10 md:grid-cols-5 md:gap-y-0">
+        <div className="md:col-span-3 md:col-start-1 md:row-start-1">
+          <SectionTitle
+            eyebrow={t("About me", "আমার সম্পর্কে")}
+            title={t("A developer who works best near a window and a coffee cup.", "জানালার পাশে এক কাপ কফি হাতে যে Developer সবচেয়ে ভালো কাজ করে।")}
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 md:mb-10"
+            style={{ background: "color-mix(in srgb, var(--color-amber) 16%, transparent)" }}
+          >
+            <Sparkles size={15} style={{ color: "var(--tx-amber)" }} />
+            <span className="text-sm">
+              <span className="font-display font-semibold" style={{ color: "var(--tx-amber)" }}>{experience}</span>
+              {t(" of hands-on experience — and counting", " হাতে-কলমে কাজের অভিজ্ঞতা — এবং বেড়েই চলেছে")}
+            </span>
+          </motion.div>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="mb-10 inline-flex items-center gap-2.5 rounded-full px-5 py-2.5"
-          style={{ background: "color-mix(in srgb, var(--color-amber) 16%, transparent)" }}
+          className="md:col-span-2 md:col-start-4 md:row-span-2 md:row-start-1 md:self-center"
         >
-          <Sparkles size={15} style={{ color: "var(--tx-amber)" }} />
-          <span className="text-sm">
-            <span className="font-display font-semibold" style={{ color: "var(--tx-amber)" }}>{experience}</span>
-            {t(" of hands-on experience — and counting", " হাতে-কলমে কাজের অভিজ্ঞতা — এবং বেড়েই চলেছে")}
-          </span>
+          <ProfilePortrait />
         </motion.div>
 
-        <div className="grid gap-10 md:grid-cols-3 md:items-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+        <div className="space-y-6 md:col-span-3 md:col-start-1 md:row-start-2">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="order-1 md:order-2"
+            className="text-base leading-relaxed opacity-80 md:text-lg"
           >
-            <ProfilePortrait />
+            {bio.join(" ")}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass rounded-2xl p-6"
+          >
+            <p className="font-mono text-xs uppercase tracking-wide opacity-50">{t("Current goal", "বর্তমান লক্ষ্য")}</p>
+            <p className="mt-2 text-sm leading-relaxed opacity-80">{t.tr(profile, "goal")}</p>
           </motion.div>
-
-          <div className="order-2 space-y-4 md:order-1 md:col-span-1">
-            {bio.slice(0, 2).map((p, i) => (
-              <motion.p
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-base leading-relaxed opacity-80"
-              >
-                {p}
-              </motion.p>
-            ))}
-          </div>
-
-          <div className="order-3 space-y-4 md:col-span-1">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-base leading-relaxed opacity-80"
-            >
-              {bio[2]}
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="glass rounded-2xl p-6"
-            >
-              <p className="font-mono text-xs uppercase tracking-wide opacity-50">{t("Current goal", "বর্তমান লক্ষ্য")}</p>
-              <p className="mt-2 text-sm leading-relaxed opacity-80">{t.tr(profile, "goal")}</p>
-            </motion.div>
-          </div>
         </div>
       </div>
     </section>
