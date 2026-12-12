@@ -72,7 +72,7 @@ export function VisitingCard() {
       animate={{ opacity: 1, y: 0, rotate: -4 }}
       whileHover={{ rotate: 0, scale: 1.03 }}
       transition={{ duration: 0.8, delay: 0.55 }}
-      className="glass relative w-56 shrink-0 rounded-2xl p-4 shadow-2xl"
+      className="glass relative w-56 max-[360px]:w-52 shrink-0 rounded-2xl p-4 shadow-2xl"
     >
       <div className="flex items-center justify-between gap-3">
         <div>

@@ -231,7 +231,7 @@ export default function HeroBoard() {
   }, []);
 
   return (
-    <div ref={ref} className="relative mx-auto flex w-full max-w-xl flex-wrap items-start justify-center gap-10 pt-10 lg:block lg:h-[500px] lg:pt-0">
+    <div ref={ref} className="relative mx-auto flex w-full max-w-xl items-center justify-center pt-10 lg:block lg:h-[500px] lg:pt-0">
       {drawing && segs.length > 0 && (
         <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible" aria-hidden="true">
           {segs.map((d, i) => (
@@ -249,21 +249,27 @@ export default function HeroBoard() {
           ))}
         </svg>
       )}
-      <div data-card="tl" className="relative z-[1] -rotate-6 lg:absolute lg:left-0 lg:top-8">
+      <div data-card="tl" className="relative z-[1] shrink-0 -rotate-2 lg:absolute lg:-rotate-6 lg:left-0 lg:top-8">
         <Staple order={1} tilt={-3} delay={1.1} />
         <VisitingCard />
       </div>
-      <div data-card="tr" className="relative z-[1] rotate-3 lg:absolute lg:right-0 lg:top-4">
+      <div data-card="tr" className="relative z-[1] hidden rotate-3 lg:absolute lg:block lg:right-0 lg:top-4">
         <Staple order={2} tilt={6} delay={1.2} />
         <PassCard />
       </div>
-      <div className="relative z-[1] order-last w-full lg:absolute lg:left-[44%] lg:top-[46%] lg:scale-[0.85] xl:scale-100 lg:w-auto lg:-translate-x-1/2 lg:-translate-y-1/2" style={center || undefined}>
-        <div className="mx-auto w-fit"><MiniOrbit /></div>
+      {/* Phones: a smaller orbit in the same row as the business card. lg+: centred between the four cards. */}
+      <div
+        className="relative z-[1] -ml-3 h-[120px] w-[120px] shrink-0 max-[360px]:h-[96px] max-[360px]:w-[96px] lg:absolute lg:left-[44%] lg:top-[46%] lg:ml-0 lg:h-auto lg:w-auto lg:-translate-x-1/2 lg:-translate-y-1/2"
+        style={center || undefined}
+      >
+        <div className="origin-top-left scale-75 max-[360px]:scale-[0.6] lg:origin-center lg:scale-[0.85] xl:scale-100">
+          <MiniOrbit />
+        </div>
       </div>
-      <div data-card="br" className="relative z-[1] lg:absolute lg:right-2 lg:top-[290px]">
+      <div data-card="br" className="relative z-[1] hidden lg:absolute lg:block lg:right-2 lg:top-[290px]">
         <NowSticky />
       </div>
-      <div data-card="bl" className="relative z-[1] lg:absolute lg:left-2 lg:top-[290px]">
+      <div data-card="bl" className="relative z-[1] hidden lg:absolute lg:block lg:left-2 lg:top-[290px]">
         <DhakaStatus />
       </div>
     </div>
