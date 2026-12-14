@@ -37,7 +37,7 @@ export default function QuranSlider() {
         >
           <GlassCard className="p-8 text-center border-current/10">
             <BookOpen size={22} className="mx-auto mb-4 opacity-40" />
-            <p dir="rtl" className="font-display text-2xl leading-relaxed sm:text-3xl min-h-[68px] sm:min-h-[84px] flex items-center justify-center">
+            <p dir="rtl" lang="ar" className="font-arabic text-[26px] leading-[2] sm:text-[32px] min-h-[68px] sm:min-h-[84px] flex items-center justify-center">
               {v.arabic}
             </p>
             {bn ? (

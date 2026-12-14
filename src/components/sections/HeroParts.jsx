@@ -19,7 +19,6 @@ const ROLES = [
   "Market-Ready Developer",
   "Built for the AI Era",
   "Any Stack. Any Problem.",
-  "AI & Computer Vision Explorer",
   "Coffee-Powered Coder",
 ];
 
@@ -28,7 +27,6 @@ const ROLES_BN = [
   "ইন্ডাস্ট্রির জন্য তৈরি Developer",
   "AI যুগের জন্য প্রস্তুত",
   "যেকোনো Stack, যেকোনো সমস্যা।",
-  "AI ও Computer Vision-এর অভিযাত্রী",
   "কফি-চালিত কোডার",
 ];
 

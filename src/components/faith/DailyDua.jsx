@@ -33,7 +33,7 @@ export default function DailyDua() {
             >
               <HandHeart size={20} style={{ color: "var(--tx-teal)" }} />
             </motion.div>
-            <p dir="rtl" className="font-display text-xl leading-relaxed sm:text-2xl">{d.arabic}</p>
+            <p dir="rtl" lang="ar" className="font-arabic text-[22px] leading-[2] sm:text-[26px]">{d.arabic}</p>
             {bn ? (
               <>
                 {d.bnPronunciation && (

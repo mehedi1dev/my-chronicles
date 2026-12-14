@@ -160,7 +160,7 @@ export default function AgeCalculator() {
               <div className="min-w-0">
                 <p className="text-sm opacity-70">{t("Hijri date of birth", "হিজরি জন্মতারিখ")}</p>
                 <p className="font-display text-lg font-semibold">{t(hj.formatted, `${t.num(hj.day)} ${HIJRI_MONTHS_BN[hj.monthIndex]} ${t.num(hj.year)} হিজরি`)}</p>
-                <p className="text-xs opacity-70" dir="rtl" lang="ar">{hj.arabic}</p>
+                <p className="font-arabic text-sm opacity-70" dir="rtl" lang="ar">{hj.arabic}</p>
               </div>
             </GlassCard>
           </div>

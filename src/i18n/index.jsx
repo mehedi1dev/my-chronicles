@@ -18,6 +18,10 @@ import { createContext, useContext, useMemo } from "react";
 export const LANGS = ["en", "bn"];
 export const BN_BASE = "/bn";
 
+// Scroll position at the moment of a language switch, so the scroll manager
+// keeps the reader where they were instead of jumping to the top.
+export const langSwitchScroll = { y: null };
+
 export const LangContext = createContext("en");
 export const useLang = () => useContext(LangContext);
 

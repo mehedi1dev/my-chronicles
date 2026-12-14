@@ -18,10 +18,6 @@ const FAQ = [
     q: "Do you take on short-term contract work?", a: "Yes — both short engagements and longer partnerships work well.",
     qBn: "স্বল্পমেয়াদি contract কাজ করেন?", aBn: "হ্যাঁ — ছোট কাজ আর দীর্ঘমেয়াদি পার্টনারশিপ, দুটোই আমার জন্য ভালো চলে।",
   },
-  {
-    q: "Can you help with AI/computer vision specifically?", a: "That's actually my favorite kind of project right now.",
-    qBn: "বিশেষ করে AI/Computer Vision নিয়ে সাহায্য করতে পারবেন?", aBn: "সত্যি বলতে, এই মুহূর্তে এ ধরনের প্রজেক্টই আমার সবচেয়ে প্রিয়।",
-  },
 ];
 
 function FaqItem({ item }) {

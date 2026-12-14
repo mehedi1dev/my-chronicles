@@ -1,7 +1,7 @@
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
-import { LangContext, LangSwitchContext, langFromPath, BN_BASE } from "./i18n";
+import { LangContext, LangSwitchContext, langFromPath, langSwitchScroll, BN_BASE } from "./i18n";
 
 // Switching language without a reload: put the other-language URL in the
 // address bar, then let the router pick it up (via a popstate event) in the
@@ -14,6 +14,7 @@ export default function LangRoot({ initialLang }) {
 
   const switchLang = useCallback((url) => {
     const next = langFromPath(new URL(url, window.location.origin).pathname);
+    langSwitchScroll.y = window.scrollY;
     const idx = (window.history.state?.idx ?? 0) + 1;
     window.history.pushState({ usr: null, key: Math.random().toString(36).slice(2, 10), idx }, "", url);
     window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));

@@ -47,7 +47,7 @@ export default function NamesOfAllah({ compact = false }) {
               transition={{ duration: 0.4 }}
               className="px-3"
             >
-              <p className="font-display text-2xl font-semibold sm:text-3xl">{n.arabic}</p>
+              <p dir="rtl" lang="ar" className="font-arabic text-[30px] leading-[1.6] sm:text-[36px]">{n.arabic}</p>
               <p className="mt-1 text-xs font-medium opacity-70">{say(n)}</p>
             </motion.div>
           </AnimatePresence>
@@ -78,7 +78,7 @@ export default function NamesOfAllah({ compact = false }) {
           {namesOfAllah.map((name, i) => (
             <GlassCard key={name.transliteration} className="p-3 text-center border-current/10">
               <p className="font-mono text-[10px] opacity-40">{t.num(i + 1)}</p>
-              <p className="mt-1 font-display text-base font-semibold">{name.arabic}</p>
+              <p dir="rtl" lang="ar" className="mt-1 font-arabic text-[19px] leading-[1.6]">{name.arabic}</p>
               <p className="mt-0.5 text-[11px] font-medium opacity-70">{say(name)}</p>
               <p className="mt-0.5 text-[10px] opacity-50">{mean(name)}</p>
             </GlassCard>

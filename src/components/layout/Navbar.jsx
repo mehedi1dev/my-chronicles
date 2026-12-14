@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu, X, ChevronDown, Home, GraduationCap, Briefcase, Bus,
-  Star, LayoutGrid,
+  Star, LayoutGrid, BookOpen,
 } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import LangToggle from "../ui/LangToggle";
@@ -15,7 +15,13 @@ const NAV = [
   { label: "Career", labelBn: "ক্যারিয়ার", path: "/career", icon: Briefcase, color: "var(--tx-violet)" },
   { label: "Education", labelBn: "শিক্ষা", path: "/education", icon: GraduationCap, color: "var(--tx-amber)" },
   { label: "Pastimes", labelBn: "অবসর", path: "/pastimes", icon: Bus, color: "var(--tx-coral)" },
-  { label: "Faith", labelBn: "বিশ্বাস", path: "/faith", icon: Star, color: "var(--tx-amber)" },
+  {
+    label: "Faith", labelBn: "বিশ্বাস", path: "/faith", icon: Star, color: "var(--tx-amber)",
+    children: [
+      { label: "My Faith", labelBn: "আমার বিশ্বাস", path: "/faith", end: true, icon: Star, color: "var(--tx-amber)" },
+      { label: "Our Prophet ﷺ", labelBn: "আমাদের নবী ﷺ", path: "/faith/prophet", icon: BookOpen, color: "var(--tx-teal)" },
+    ],
+  },
   { label: "Extras", labelBn: "এক্সট্রা", path: "/extras", icon: LayoutGrid, color: "var(--tx-violet)" },
 ];
 
@@ -44,6 +50,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
+  const { pathname } = useLocation();
+
+  // Close the submenu after navigating
+  useEffect(() => setDropdown(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -72,15 +82,24 @@ export default function Navbar() {
                 onMouseEnter={() => setDropdown(true)}
                 onMouseLeave={() => setDropdown(false)}
               >
-                <button className="group relative flex items-center gap-1 rounded-full px-3.5 py-2 text-sm opacity-80 hover:opacity-100">
+                <button
+                  type="button"
+                  onClick={() => setDropdown((o) => !o)}
+                  aria-expanded={dropdown}
+                  aria-haspopup="true"
+                  className={`group relative flex items-center gap-1 rounded-full px-3.5 py-2 text-sm transition-opacity hover:opacity-100 ${
+                    pathname.startsWith(item.path) ? "opacity-100" : "opacity-70"
+                  }`}
+                >
                   <span className="relative">
-                    {t.tr(item, "label")}
-                    <item.icon
-                      className="pointer-events-none absolute -top-0.5 -right-1.5 opacity-80 transition-all duration-200 ease-out group-hover:-top-1.5 group-hover:-right-3"
-                      style={{ width: "0.7em", height: "0.7em", color: item.color }}
+                    <NavLabel
+                      label={t.tr(item, "label")}
+                      Icon={item.icon}
+                      isActive={pathname.startsWith(item.path)}
+                      color={item.color}
                     />
                   </span>
-                  <ChevronDown size={13} />
+                  <ChevronDown size={13} className={`ml-1.5 transition-transform ${dropdown ? "rotate-180" : ""}`} />
                 </button>
                 <AnimatePresence>
                   {dropdown && (
@@ -88,16 +107,22 @@ export default function Navbar() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
-                      className="glass absolute left-0 mt-1 w-44 overflow-hidden rounded-xl p-1"
+                      className="absolute left-0 mt-1 w-48 overflow-hidden rounded-xl border border-current/10 bg-paper p-1 shadow-xl shadow-black/10 dark:bg-ink-soft"
                     >
                       {item.children.map((c) => (
                         <NavLink
                           key={c.path}
                           to={c.path}
-                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm opacity-80 hover:opacity-100 hover:bg-current/5"
+                          end={c.end}
+                          className={({ isActive }) =>
+                            `flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:opacity-100 hover:bg-current/5 ${
+                              isActive ? "font-bold opacity-100" : "opacity-80"
+                            }`
+                          }
+                          style={({ isActive }) => ({ color: isActive ? "var(--color-amber)" : undefined })}
                         >
                           <c.icon size={13} style={{ color: c.color }} />
-                          {c.label}
+                          {t.tr(c, "label")}
                         </NavLink>
                       ))}
                     </motion.div>
@@ -153,14 +178,15 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="glass overflow-hidden lg:hidden"
+            className="overflow-hidden border-t border-current/10 bg-paper shadow-lg shadow-black/5 dark:bg-ink lg:hidden"
           >
             <div className="flex flex-col gap-1 px-5 pb-6">
               <div className="mb-2 flex justify-end sm:hidden"><LangToggle /></div>
               {NAV.flatMap((item) => (item.children ? item.children : [item])).map((item) => (
                 <NavLink
-                  key={item.path}
+                  key={item.path + item.label}
                   to={item.path}
+                  end={item.end}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm hover:bg-current/5 ${
@@ -170,7 +196,7 @@ export default function Navbar() {
                   style={({ isActive }) => ({ color: isActive ? "var(--color-amber)" : undefined })}
                 >
                   <item.icon size={14} style={{ color: item.color }} />
-                  {item.label}
+                  {t.tr(item, "label")}
                 </NavLink>
               ))}
               <NavLink

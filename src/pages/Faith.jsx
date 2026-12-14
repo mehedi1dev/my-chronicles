@@ -11,8 +11,6 @@ import LifeJourney from "../components/faith/LifeJourney";
 import ProphetsJourney from "../components/faith/ProphetsJourney";
 import IslamicCalendar from "../components/faith/IslamicCalendar";
 import GoodDeedTracker from "../components/faith/GoodDeedTracker";
-import GratitudeList from "../components/faith/GratitudeList";
-import { gratitudeList, gratitudeListBn } from "../data/faith";
 import { useT } from "../i18n";
 
 export default function Faith() {
@@ -91,7 +89,7 @@ export default function Faith() {
           <SectionTitle
             eyebrow={eyebrow("05", "Prophets' Journey", "নবীদের পথচলা")}
             title={t("From Adam to Muhammad ﷺ", "আদম (আ.) থেকে মুহাম্মদ ﷺ")}
-            subtitle={t("Every prophet named in the Qur'an, one step at a time.", "কুরআনে উল্লিখিত প্রত্যেক নবী, এক এক ধাপে।")}
+            subtitle={t("Every prophet named in the Qur'an, along one road.", "কুরআনে উল্লিখিত প্রত্যেক নবী, একই পথের যাত্রায়।")}
             align="center"
           />
           <ProphetsJourney />
@@ -107,15 +105,11 @@ export default function Faith() {
           <HadithSlider />
         </section>
 
-        <section className="cv-auto relative py-14 px-5 md:px-8">
+        <section className="cv-auto relative py-14 px-5 md:px-8 pb-28">
           <SectionTitle eyebrow={eyebrow("08", "Islamic Calendar", "ইসলামি ক্যালেন্ডার")} title={t("Occasions worth marking", "যে দিনগুলো স্মরণীয়")} align="center" />
           <IslamicCalendar />
         </section>
 
-        <section className="cv-auto relative py-14 px-5 md:px-8 pb-28">
-          <SectionTitle eyebrow={eyebrow("09", "Gratitude", "কৃতজ্ঞতা")} title={t("A short list, kept honest", "ছোট একটি তালিকা, সৎভাবে রাখা")} align="center" />
-          <GratitudeList items={t.lang === "bn" ? gratitudeListBn : gratitudeList} />
-        </section>
       </div>
     </div>
   );

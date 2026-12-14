@@ -354,7 +354,7 @@ function DateConverter({ open, onClose, initial, onGo }) {
             </div>
             <div className="rounded-2xl p-3 text-center" style={{ background: "color-mix(in srgb, var(--color-violet) 12%, transparent)" }}>
               <p className="font-mono text-[10px] uppercase tracking-wider opacity-55">{t("Hijri", "হিজরি")}</p>
-              <p className="mt-1 font-semibold" dir="rtl" lang="ar">{h.arabic}</p>
+              <p className="mt-1 font-arabic text-[17px] font-bold" dir="rtl" lang="ar">{h.arabic}</p>
               <p className="text-[11px] opacity-60">{t(h.formatted, `${t.num(h.day)} ${HIJRI_MONTHS_BN[h.monthIndex]} ${t.num(h.year)} হিজরি`)}</p>
             </div>
           </div>

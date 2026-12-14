@@ -18,6 +18,7 @@ const basePaths = [
   { path: "/education", priority: 0.7 },
   { path: "/pastimes", priority: 0.6 },
   { path: "/faith", priority: 0.5 },
+  { path: "/faith/prophet", priority: 0.6 },
   { path: "/extras", priority: 0.7 },
   ...otherFeatures.map((f) => ({ path: f.path, priority: 0.6 })),
   ...games.map((g) => ({ path: `/extras/games/${g.id}`, priority: 0.4 })),

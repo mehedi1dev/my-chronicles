@@ -25,7 +25,8 @@ const columns = [
     title: "Beyond Code", titleBn: "কোডের বাইরে",
     links: [
       { label: "Games", labelBn: "গেমস", path: "/extras/games" },
-      { label: "Faith", labelBn: "বিশ্বাস", path: "/faith" },
+      { label: "My Faith", labelBn: "আমার বিশ্বাস", path: "/faith" },
+      { label: "Our Prophet ﷺ", labelBn: "আমাদের নবী ﷺ", path: "/faith/prophet" },
       { label: "Extras", labelBn: "এক্সট্রা", path: "/extras" },
       { label: "Calendar", labelBn: "ক্যালেন্ডার", path: "/extras/calendar" },
     ],

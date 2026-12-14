@@ -1,0 +1,861 @@
+/* Ported from "Nobi_Muhammad_SAW_Jiboner_Roadmap.html" — every selector is scoped to .seerah.
+   Theme colours mapped onto the site palette (index.css); phase colours p1–p6 unchanged. */
+.seerah{
+  --sh:68px; --th:47px; /* site header height, section-tab row height */
+  --bg:var(--color-paper); --paper:#ffffff; --cream:color-mix(in srgb,var(--color-amber) 10%,var(--color-paper));
+  --ink:var(--color-ink); --muted:color-mix(in srgb,var(--color-ink) 60%,var(--color-paper)); --line:var(--color-paper-soft);
+  --accent:var(--color-amber); --accent-ink:var(--tx-amber); --soft:color-mix(in srgb,var(--color-amber) 22%,#ffffff);
+  --land:#f4eedf; --sea:#dfe9ee; --grat:#e6dcc4; --coast:#c9bfa6;
+  --p1:#d98b3a; --p2:#a8708f; --p3:#3f86a8; --p4:#c85a44; --p5:#3f8f61; --p6:#7d776b;
+  --shadow:0 1px 2px rgba(11,15,25,.04),0 8px 24px -12px rgba(11,15,25,.12);
+  --fb:var(--font-body); --fh:var(--font-display);
+}
+html.dark .seerah{
+  --bg:var(--color-ink); --paper:var(--color-ink-soft); --cream:color-mix(in srgb,var(--color-amber) 7%,var(--color-ink-soft));
+  --ink:var(--color-paper); --muted:color-mix(in srgb,var(--color-paper) 62%,var(--color-ink)); --line:var(--color-ink-line);
+  --accent:var(--color-amber); --accent-ink:var(--color-amber); --soft:color-mix(in srgb,var(--color-amber) 14%,var(--color-ink));
+  --land:#151b2e; --sea:#0f2230; --grat:#1e2540; --coast:#2b3350;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+}
+/* Undo the site's Tailwind preflight inside the roadmap so it renders like the standalone page */
+:where(.seerah) :where(h1,h2,h3,h4,h5,h6){font-size:revert;font-weight:revert}
+:where(.seerah) :where(ul,ol){list-style:revert}
+:where(.seerah) :where(svg,img){display:revert;vertical-align:revert}
+:where(.seerah) :where(button){background-color:revert;border:revert;border-radius:revert;color:revert;font-size:revert;line-height:revert;cursor:revert}
+:where(.seerah) :where(button,input){font-family:inherit}
+
+.seerah *{box-sizing:border-box;margin:0;padding:0}
+.seerah{font-family:var(--fb);background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px;transition:background .35s,color .35s}
+.seerah h1,.seerah h2,.seerah h3,.seerah h4,.seerah h5,.seerah .num,.seerah .disp{font-family:var(--fh);letter-spacing:-.005em}
+.seerah .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+.seerah .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:10px}
+.seerah .brand{display:flex;align-items:center;gap:12px}
+.seerah .brand .mark{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-family:'Amiri';color:var(--accent-ink);font-size:20px;border:1px solid var(--line)}
+.seerah .brand b{font-family:var(--fh);font-weight:600;font-size:17px;display:block;line-height:1.2}
+.seerah .brand small{color:var(--muted);font-size:13px}
+.seerah .tools{display:flex;gap:8px}
+.seerah .toggle{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:center;transition:.2s}
+.seerah .toggle:hover{border-color:var(--accent)}
+.seerah .toggle b{font-family:'Inter';font-size:12.5px;letter-spacing:.04em}
+
+.seerah .tabs{position:sticky;top:var(--sh);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.seerah .tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.seerah .tabs .wrap::-webkit-scrollbar{display:none}
+.seerah .tab{flex:0 0 auto;background:none;border:none;color:var(--muted);padding:14px 13px 12px;cursor:pointer;font-size:15px;position:relative;transition:color .2s;display:flex;gap:7px;align-items:baseline}
+.seerah .tab .n{font-family:var(--fh);font-size:12px;color:var(--c,var(--accent));font-weight:600}
+.seerah .tab:hover{color:var(--ink)}
+.seerah .tab.active{color:var(--ink);font-weight:600}
+.seerah .tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--c,var(--accent));transform:scaleX(0);transition:transform .3s}
+.seerah .tab.active::after{transform:scaleX(1)}
+
+.seerah .panel{display:none;padding:34px 0 70px}
+.seerah .panel.active{display:block;animation:sr-fadeUp .5s ease}
+@keyframes sr-fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.seerah .hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.seerah .hero .big{font-family:var(--fh);font-size:96px;line-height:.85;font-weight:700;color:var(--c)}
+.seerah .hero .eyebrow{font-size:13px;letter-spacing:.08em;color:var(--c);font-weight:600}
+.seerah .hero h2{font-size:clamp(28px,4vw,42px);line-height:1.2;font-weight:600}
+.seerah .hero p{color:var(--muted);max-width:740px;margin-top:6px}
+.seerah .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seerah .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--muted)}
+.seerah .chip b{color:var(--ink);font-family:var(--fh);font-weight:600}
+
+.seerah .block{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:22px;box-shadow:var(--shadow)}
+.seerah .block h3{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seerah .block .lead{color:var(--muted);font-size:14.5px;margin:4px 0 18px}
+.seerah .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-bottom:22px}
+.seerah .grid2 > .block{margin-bottom:0}
+.seerah .hint{font-size:12.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;background:var(--cream);border-radius:999px;padding:2px 10px;margin-left:auto;font-weight:400}
+.seerah [data-k],.seerah [data-go]{cursor:pointer}
+
+/* Qur'an & hadith cards */
+.seerah .qh{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.seerah .qc{border-radius:16px;padding:16px 18px;border:1px solid var(--line);display:flex;flex-direction:column}
+.seerah .qc.q{background:color-mix(in srgb,var(--p5) 7%,var(--paper))}
+.seerah .qc.h{background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+.seerah .qc .lb{font-size:11.5px;font-weight:700;letter-spacing:.08em;display:flex;gap:6px;align-items:center}
+.seerah .qc.q .lb{color:var(--p5)} .seerah .qc.h .lb{color:var(--accent-ink)}
+.seerah .qc p{font-size:15px;line-height:1.75;margin:8px 0 12px;flex:1}
+.seerah .qc .rf{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+
+.seerah .qc .qar{font-family:'Amiri',serif;font-size:21px;line-height:2;direction:rtl;text-align:right;color:var(--ink);margin:10px 0 2px;font-weight:400}
+.seerah .qc .qtr{font-size:14.5px;line-height:1.75;color:var(--muted);margin:4px 0 12px;flex:1;padding-top:8px;border-top:1px dashed var(--line)}
+/* summary */
+.seerah .intro{text-align:center;padding:30px 0 40px}
+.seerah .intro .ar{font-family:'Amiri';font-size:28px;color:var(--accent-ink)}
+.seerah .intro h1{font-size:clamp(34px,6vw,64px);font-weight:700;line-height:1.15;margin-top:6px}
+.seerah .intro h1 span{background:linear-gradient(transparent 62%,var(--soft) 62%)}
+.seerah .intro p{color:var(--muted);max-width:640px;margin:10px auto 0}
+.seerah .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:30px 0}
+.seerah .stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px}
+.seerah .stat .num{font-size:34px;font-weight:600;line-height:1}
+.seerah .stat .num small{font-size:15px;color:var(--muted);font-weight:500}
+.seerah .stat span{display:block;color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+.seerah .lifebar{display:flex;height:64px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.seerah .lifebar .seg{display:flex;flex-direction:column;justify-content:center;padding:0 12px;color:#fff;font-size:13.5px;line-height:1.3;transition:filter .2s;overflow:hidden;white-space:nowrap}
+.seerah .lifebar .seg small{opacity:.85;font-size:12px}
+.seerah .lifebar .seg:hover{filter:brightness(1.1)}
+.seerah .ticks{position:relative;height:26px;margin-top:6px;font-family:var(--fh);font-size:12.5px;color:var(--muted)}
+.seerah .ticks span{position:absolute;transform:translateX(-50%)}
+.seerah .cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.seerah .pcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.seerah .pcard:hover{border-color:color-mix(in srgb,var(--c) 50%,var(--line));transform:translateY(-3px);box-shadow:0 22px 44px -28px color-mix(in srgb,var(--c) 70%,transparent)}
+.seerah .pc-head{display:flex;align-items:center;gap:8px;font-family:var(--fh);font-size:12.5px;color:var(--muted)}
+.seerah .pc-dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.seerah .pc-no{color:var(--c);font-weight:700;letter-spacing:.08em}
+.seerah .pc-rg{margin-left:auto;padding:2px 9px;border-radius:999px;background:var(--cream)}
+.seerah .pcard h4{font-size:21px;font-weight:600;line-height:1.3;margin-top:-4px}
+.seerah .pc-span{position:relative;height:4px;border-radius:4px;background:var(--line)}
+.seerah .pc-span i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--c);min-width:6px}
+.seerah .pc-span-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--fh);margin-top:-8px}
+.seerah .pc-avs{display:flex}
+.seerah .pc-avs span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:'Amiri';font-size:15px;color:#fff;background:var(--c);border:2px solid var(--paper);margin-left:-8px}
+.seerah .pc-avs span:first-child{margin-left:0}
+.seerah .pc-list{list-style:none;font-size:14px;color:var(--muted)}
+.seerah .pc-list li{padding:8px 0;border-top:1px solid var(--line);line-height:1.5}
+.seerah .pc-list li:first-child{border-top:none;padding-top:0}
+.seerah .pc-go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;padding-top:2px}
+.seerah .pc-go b{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s;color:var(--c);font-weight:500}
+.seerah .pcard:hover .pc-go b{background:var(--c);color:#fff;border-color:var(--c);transform:translateX(3px)}
+.seerah .stat{transition:border-color .2s,transform .2s}
+.seerah .stat:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+.seerah .tl{padding-top:4px}
+.seerah .tl-marks{position:relative;height:38px;margin:0 2px}
+.seerah .tl-mk{position:absolute;bottom:6px;transform:translateX(-50%);font-size:12.5px;color:var(--muted);white-space:nowrap;padding-bottom:8px;transition:color .2s}
+.seerah .tl-mk b{font-family:var(--fh);color:var(--ink);font-weight:600}
+.seerah .tl-mk::after{content:"";position:absolute;left:50%;bottom:-4px;width:1px;height:10px;background:var(--muted);opacity:.5}
+.seerah .tl-mk.first{transform:none}.seerah .tl-mk.first::after{left:0}
+.seerah .tl-mk.last{transform:translateX(-100%)}.seerah .tl-mk.last::after{left:auto;right:0}
+.seerah .tl-mk:hover{color:var(--accent-ink)}
+.seerah .tl-track{display:flex;gap:4px;height:22px;align-items:center}
+.seerah .tl-seg{height:8px;border-radius:8px;background:var(--c);transition:height .25s ease,opacity .25s ease;min-width:8px}
+.seerah .tl.dim .tl-seg{opacity:.25}.seerah .tl.dim .tl-seg.hl{opacity:1;height:16px}
+.seerah .tl-legend{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px}
+.seerah .tl-it{border-top:2px solid var(--line);padding-top:10px;transition:border-color .25s,opacity .25s}
+.seerah .tl-it .n{font-family:var(--fh);font-size:12px;font-weight:700;color:var(--c);letter-spacing:.06em}
+.seerah .tl-it b{display:block;font-size:15px;font-weight:600;line-height:1.35;margin-top:2px}
+.seerah .tl-it small{color:var(--muted);font-size:12.5px}
+.seerah .tl-it:hover,.seerah .tl-it.hl{border-top-color:var(--c)}
+.seerah .tl.dim .tl-it{opacity:.45}.seerah .tl.dim .tl-it.hl{opacity:1}
+@media(max-width:820px){.seerah .tl-legend{grid-template-columns:repeat(3,1fr)}.seerah .tl-mk{font-size:11px}}
+@media(max-width:520px){.seerah .tl-legend{grid-template-columns:repeat(2,1fr)}.seerah .tl-mk:not(.first):not(.last) .lb{display:none}}
+.seerah .srch{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.seerah .srctot{text-align:right;flex:0 0 auto}
+.seerah .srctot b{display:block;font-family:var(--fh);font-size:36px;font-weight:600;line-height:1}
+.seerah .srctot span{font-size:12.5px;color:var(--muted)}
+.seerah .srcgrid{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:32px;margin-top:6px}
+.seerah .srcg h6{font-family:var(--fh);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.seerah .srcg h6::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.seerah .srow{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.seerah .srow:first-of-type{border-top:none}
+.seerah .srow .nm,.seerah .qfeat .nm{font-weight:600;font-size:15px;line-height:1.35}
+.seerah .srow .au,.seerah .qfeat .au{font-size:12.5px;color:var(--muted);line-height:1.4}
+.seerah .srow>div:first-child{flex:1;min-width:0}
+.seerah .srow .ct{flex:0 0 auto;margin-left:auto;white-space:nowrap;font-family:var(--fh);font-size:12px;line-height:1.6;color:var(--muted);background:var(--cream);border-radius:999px;padding:1px 9px}
+.seerah .srow .ar{flex:0 1 auto;font-family:'Amiri';font-size:16px;color:var(--muted);direction:rtl;white-space:nowrap;min-width:0;max-width:40%;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.seerah .qfeat{border-radius:18px;background:color-mix(in srgb,var(--p5) 7%,var(--paper));border:1px solid var(--line);padding:22px 20px;margin-top:4px}
+.seerah .qfeat .ar{font-family:'Amiri';font-size:32px;color:var(--p5);line-height:1.5;margin-bottom:6px}
+.seerah .qst{display:flex;gap:18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.seerah .qst span{font-size:12px;color:var(--muted);display:flex;flex-direction:column}
+.seerah .qst b{font-family:var(--fh);font-size:20px;color:var(--ink);font-weight:600;line-height:1.2}
+.seerah .srcnote{display:flex;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+.seerah .srcnote span{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:12px}
+@media(max-width:960px){.seerah .srcgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.seerah .srow .ar{display:none}}
+/* ===== war tab ===== */
+.seerah .wmain{min-width:0}
+.seerah .wlay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+.seerah .wside{position:sticky;top:calc(68px + var(--sh));align-self:start}
+.seerah .wside-in{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 10px 14px;box-shadow:var(--shadow)}
+.seerah .ws-h{font-family:var(--fh);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 10px 10px;display:flex;justify-content:space-between}
+.seerah .ws-h span{color:var(--ink)}
+.seerah #wlist{list-style:none;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 170px - var(--sh));overflow:auto;scrollbar-width:thin}
+.seerah #wlist li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;cursor:pointer;position:relative;transition:background .2s,color .2s;color:var(--muted)}
+.seerah #wlist li:hover{background:var(--cream);color:var(--ink)}
+.seerah #wlist li .n{font-family:var(--fh);font-size:12px;font-weight:700;color:var(--c);min-width:20px;padding-top:2px}
+.seerah #wlist li .t{font-size:14px;line-height:1.35}
+.seerah #wlist li .t small{display:block;font-size:11.5px;color:var(--muted)}
+.seerah #wlist li.on{background:color-mix(in srgb,var(--c) 12%,var(--paper));color:var(--ink);font-weight:600}
+.seerah #wlist li.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--c)}
+.seerah .ws-prog{height:3px;background:var(--line);border-radius:3px;margin:12px 10px 0;overflow:hidden}
+.seerah .ws-prog i{display:block;height:100%;width:0;background:var(--p4);transition:width .4s}
+.seerah .wtl{position:relative;height:120px;margin:6px 10px 0}
+.seerah .wtl-axis{position:absolute;left:0;right:0;bottom:0;height:22px;border-top:1px solid var(--line)}
+.seerah .wtl-axis span{position:absolute;top:4px;transform:translateX(-50%);font-family:var(--fh);font-size:12px;color:var(--muted)}
+.seerah .wtl-dot{position:absolute;transform:translateX(-7px);background:none;border:none;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink);font-size:12.5px;white-space:nowrap;padding:0}
+.seerah .wtl-dot i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .2s}
+.seerah .wtl-dot:hover i{transform:scale(1.3)}
+.seerah .wsec{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 28px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:calc(72px + var(--sh))}
+.seerah .wh{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.seerah .wno{font-family:var(--fh);font-size:44px;font-weight:700;line-height:.9;color:var(--c)}
+.seerah .wht{flex:1}
+.seerah .wtag{font-size:12.5px;color:var(--muted);font-weight:500}
+.seerah .wh h3{font-size:26px;font-weight:600;line-height:1.25}
+.seerah .war{font-family:'Amiri';font-size:19px;color:var(--muted);text-align:left}
+.seerah .wout{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);max-width:220px;text-align:center;line-height:1.4}
+html.dark .seerah .wout{color:var(--ink)}
+.seerah .wstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.seerah .wstats div{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.seerah .wstats b{display:block;font-family:var(--fh);font-size:26px;font-weight:600;line-height:1.15}
+.seerah .wstats b.wsm{font-size:15px;line-height:1.4;padding-top:4px}
+.seerah .wstats span{font-size:12px;color:var(--muted)}
+.seerah .wforce{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.seerah .wforce div{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.seerah .wforce i{display:block;height:8px;border-radius:8px;min-width:6px}
+.seerah .wfoot{font-size:12px;color:var(--muted);margin:-8px 0 14px}
+.seerah .wsum{font-size:15.5px;line-height:1.85;margin:16px 0 6px}
+.seerah .wgrid2{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:14px}
+.seerah .wgrid2 h6,.seerah .wsec h6{font-family:var(--fh);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.seerah .wk{list-style:none;counter-reset:wk}
+.seerah .wk li{counter-increment:wk;position:relative;padding:0 0 12px 34px;font-size:14.5px;line-height:1.6}
+.seerah .wk li::before{content:counter(wk);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c);font-family:'Inter';font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.seerah .wk li::after{content:"";position:absolute;left:10.5px;top:26px;bottom:2px;width:1px;background:var(--line)}
+.seerah .wk li:last-child::after{display:none}
+.seerah .wles{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.7}
+.seerah .wfootrow{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.seerah .wsrc{display:flex;flex-wrap:wrap;gap:6px}
+.seerah .wsrc span{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.seerah .wsrc span.q{border-color:color-mix(in srgb,var(--p5) 40%,var(--line));color:var(--p5)}
+.seerah .wsrc span.h{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));color:var(--accent-ink)}
+.seerah .wbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:13.5px;cursor:pointer;transition:.2s}
+.seerah .wbtn:hover{background:var(--c);color:#fff;border-color:var(--c)}
+@media(max-width:900px){
+ .seerah .wlay{grid-template-columns:minmax(0,1fr);gap:14px}
+ .seerah .wside{top:calc(var(--th) + var(--sh) - 1px);z-index:20;margin:0 -22px}
+ .seerah .wside-in{border-radius:0;border-left:none;border-right:none;padding:8px 10px;box-shadow:none;background:var(--bg)}
+ .seerah .ws-h,.seerah .ws-prog{display:none}
+ .seerah #wlist{flex-direction:row;overflow-x:auto;max-height:none;gap:6px;scrollbar-width:none}
+ .seerah #wlist::-webkit-scrollbar{display:none}
+ .seerah #wlist li{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);padding:5px 12px;border-radius:999px}
+ .seerah #wlist li .t small{display:none}
+ .seerah #wlist li.on::before{display:none}
+ .seerah #wlist li.on{border-color:var(--c)}
+ .seerah .wsec{scroll-margin-top:calc(110px + var(--sh));padding:20px 16px}
+ .seerah .wstats{grid-template-columns:1fr 1fr}
+ .seerah .wgrid2{grid-template-columns:1fr}
+ .seerah .wh{flex-wrap:wrap}.seerah .wout{max-width:none}
+ .seerah .wtl{overflow-x:auto}
+}
+.seerah .wfil{display:flex;gap:4px;padding:0 6px 10px}
+.seerah .wfil button{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:4px 6px;font-size:12px;cursor:pointer;transition:.2s}
+.seerah .wfil button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seerah #wlist li .t small i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.seerah #wlist li .mks{margin-left:auto;display:flex;gap:2px;font-size:12px;padding-top:2px;white-space:nowrap}
+.seerah .mk-f{color:var(--p4)}.seerah .mk-s{color:var(--accent)}
+.seerah .whm{font-size:18px;margin-left:4px;letter-spacing:2px}
+.seerah .wtally{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.seerah .wtally div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:3px solid var(--c)}
+.seerah .wtally b{display:block;font-family:var(--fh);font-size:30px;font-weight:600;line-height:1.1}
+.seerah .wtally span{font-size:12.5px;color:var(--muted)}
+.seerah .wgridy{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.seerah .wy{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:start}
+.seerah .wyl{font-family:var(--fh);font-size:12.5px;color:var(--muted);padding-top:7px}
+.seerah .wyt{display:flex;flex-wrap:wrap;gap:6px}
+.seerah .wtile{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-left:3px solid var(--c);background:var(--paper);color:var(--ink);border-radius:10px;padding:5px 10px;font-size:13px;cursor:pointer;transition:.2s}
+.seerah .wtile:hover{background:color-mix(in srgb,var(--c) 10%,var(--paper));transform:translateY(-1px)}
+.seerah .wtile .tn{font-family:var(--fh);font-size:11px;color:var(--muted);font-weight:600}
+.seerah .wtile .tm{font-size:11px}
+.seerah .wsec.compact{padding:22px 26px}
+.seerah .wsec.compact .wh h3{font-size:22px}
+@media(max-width:900px){.seerah .wfil{display:none}.seerah #wlist li .mks{margin-left:6px}.seerah .wtally{grid-template-columns:1fr 1fr}}
+/* ===== routine ===== */
+.seerah .rlay{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start}
+.seerah .rsvg{width:100%;height:auto;display:block;max-width:580px;margin:0 auto;overflow:visible}
+.seerah .rsvg .rh{font-family:var(--fh);font-size:13px;fill:var(--muted);text-anchor:middle;dominant-baseline:middle;font-weight:500}
+.seerah .rsvg .rsun{font-size:11px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.seerah .rseg{cursor:pointer;transition:opacity .3s}
+.seerah .rseg .arc{fill:none;stroke-width:14;stroke-linecap:round;opacity:.85}
+.seerah .rseg.rm .arc{stroke-width:6;opacity:.75}
+.seerah .rseg .hit{fill:none;stroke:transparent;stroke-width:28}
+.seerah .rseg .hit2{fill:none;stroke:transparent;stroke-width:14}
+.seerah .rseg.hl .arc{stroke-width:20;opacity:1}
+.seerah .rseg.rm.hl .arc{stroke-width:10}
+.seerah .rsiw{transition:r .2s}
+.seerah .rcenter{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--fb);color:var(--ink);padding:0 8px}
+.seerah .rcenter .rc-ic{font-size:30px;line-height:1.2;margin-bottom:4px}
+.seerah .rcenter .rc-k{font-family:var(--fh);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.seerah .rcenter b{font-family:var(--fh);font-size:20px;font-weight:600;line-height:1.3;margin-top:4px}
+.seerah .rcenter .go{font-size:11.5px;color:var(--muted);margin-top:10px}
+.seerah .rc-l{display:flex;flex-direction:column;gap:3px;margin-top:12px;font-size:12px;color:var(--muted);align-items:flex-start}
+.seerah .rc-l span{display:flex;align-items:center;gap:6px}.seerah .rc-l i{width:14px;height:3px;border-radius:3px}
+.seerah .rlist{display:flex;flex-direction:column;gap:18px}
+.seerah .rclock{position:sticky;top:calc(70px + var(--sh))}
+@media(max-width:900px){.seerah .rclock{position:static}}
+.seerah .rpl{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:5px;margin-bottom:2px}
+.seerah .rpl span{font-family:var(--fh);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.seerah .rpl small{font-family:var(--fh);font-size:11.5px;color:var(--muted)}
+.seerah .rrow{display:grid;grid-template-columns:46px 10px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14.5px;transition:opacity .2s,padding .2s;cursor:pointer}
+.seerah .rrow:last-child{border-bottom:none}
+.seerah .rrow .rt{font-family:var(--fh);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seerah .rrow .rdot{width:8px;height:8px;border-radius:50%;background:var(--c);transition:transform .2s}
+.seerah .rrow .rn{line-height:1.35}
+.seerah .rrow:hover,.seerah .rrow.hl{padding-left:8px}
+.seerah .rrow:hover .rdot,.seerah .rrow.hl .rdot{transform:scale(1.5)}
+.seerah .rrow:hover .rn,.seerah .rrow.hl .rn{color:var(--c);font-weight:600}
+.seerah .rov{display:flex;gap:4px}
+.seerah .rov i{font-style:normal;font-size:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);transition:.2s}
+.seerah .rov i:hover,.seerah .rov i.hl{border-color:var(--p2);transform:scale(1.1)}
+.seerah #rleg{gap:16px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.seerah #rleg b{display:inline-block;width:16px;height:4px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.seerah #rleg b.dash{background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 5px)}
+.seerah #rleg b.dot{width:7px;height:7px;border-radius:50%;background:var(--p5)}
+.seerah .rmulti{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.seerah .rmc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:color-mix(in srgb,var(--p2) 6%,var(--paper));transition:.2s;display:flex;flex-direction:column}
+.seerah .rmc:hover{border-color:var(--p2);transform:translateY(-2px)}
+.seerah .rmh{display:flex;gap:10px;align-items:center}
+.seerah .rmh .ic{font-size:22px;width:40px;height:40px;border-radius:12px;background:var(--paper);display:grid;place-items:center;border:1px solid var(--line)}
+.seerah .rmh b{display:block;font-size:15px;line-height:1.35;font-weight:600}.seerah .rmh small{color:var(--muted);font-size:12px}
+.seerah .rmc .qar,.seerah .rall .qar{font-family:'Amiri',serif;font-size:19px;line-height:1.95;direction:rtl;text-align:right;margin:10px 0 2px}
+.seerah .rmc .qtr,.seerah .rall .qtr{font-size:14px;color:var(--muted);line-height:1.7;padding-top:8px;border-top:1px dashed var(--line);flex:1}
+.seerah .rmc .rf,.seerah .rall .rf{font-size:12px;color:var(--muted);margin-top:8px}
+.seerah .rall{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:color-mix(in srgb,var(--accent) 8%,var(--paper));transition:.2s}
+.seerah .rall:hover{border-color:var(--accent)}
+.seerah .rallf{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.seerah .rallf span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.seerah .qar2{font-family:'Amiri',serif;font-size:20px;line-height:1.9;direction:rtl;text-align:right;margin-bottom:6px}
+@media(max-width:900px){.seerah .rlay{grid-template-columns:1fr}}
+.seerah .wfil button{font-size:15px;padding:3px 0;line-height:1.6}
+.seerah .wvtally{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.seerah .wvtally span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.seerah .wvtally span b{font-family:var(--fh);color:var(--c);font-size:15px}
+.seerah .wvt{position:relative}
+.seerah .wvt::before{content:"";position:absolute;left:39px;top:26px;bottom:30px;width:2px;background:linear-gradient(var(--line),var(--line))}
+.seerah .wvy{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;padding-bottom:18px;position:relative}
+.seerah .wvyl{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.seerah .wvyl b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--paper);border:2px solid var(--p4);font-family:var(--fh);font-size:21px;font-weight:600;line-height:1}
+.seerah .wvyl span{font-size:11.5px;color:var(--muted);margin-top:4px;background:var(--paper);padding:0 4px}
+.seerah .wvyl small{font-family:var(--fh);font-size:11px;color:var(--muted);background:var(--paper);padding:0 4px}
+.seerah .wvi{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding-top:4px}
+.seerah .wvc{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-left:3px solid var(--c);background:var(--paper);border-radius:12px;padding:8px 12px 8px 10px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .2s,background .2s}
+.seerah .wvc:hover{background:color-mix(in srgb,var(--c) 8%,var(--paper));transform:translateY(-2px)}
+.seerah .wvic{font-size:19px;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--c) 12%,var(--paper));display:grid;place-items:center;flex:0 0 auto}
+.seerah .wvb{min-width:0}
+.seerah .wvb b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.seerah .wvm{font-size:11.5px;font-weight:400}
+.seerah .wvb small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.seerah .wvr{margin-left:auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--paper));flex:0 0 auto}
+@media(max-width:640px){.seerah .wvy{grid-template-columns:56px minmax(0,1fr);gap:10px}.seerah .wvt::before{left:27px}.seerah .wvyl b{width:44px;height:44px;font-size:18px}}
+/* timeline v2 */
+.seerah .tl2{position:relative;margin-top:4px}
+.seerah .tl2::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.seerah .ty{position:relative;padding-left:30px;margin-bottom:20px}
+.seerah .ty:last-child{margin-bottom:4px}
+.seerah .tyh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.seerah .tyd{position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.seerah .tyh b{font-family:var(--fh);font-size:18px;font-weight:600}
+.seerah .tym{font-size:12.5px;color:var(--muted)}
+.seerah .tydots{display:flex;gap:3px;margin-left:auto}
+.seerah .tydots i{width:8px;height:8px;border-radius:2px;display:block}
+.seerah .tyi{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.seerah .ti{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;align-items:center;gap:10px;padding:8px 10px;border:none;background:none;border-radius:12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:background .2s;border-bottom:1px solid var(--line);border-radius:0}
+.seerah .ti:hover{background:var(--cream);border-radius:10px}
+.seerah .tic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:color-mix(in srgb,var(--c) 10%,var(--paper));filter:grayscale(.6);opacity:.75;transition:.2s}
+.seerah .ti.f .tic,.seerah .ti:hover .tic{filter:none;opacity:1}
+.seerah .ti.f .tic{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.seerah .tib{min-width:0}
+.seerah .tib b{display:flex;align-items:center;gap:5px;font-size:14.5px;font-weight:500;line-height:1.3;color:var(--muted)}
+.seerah .ti.f .tib b{font-weight:600;color:var(--ink)}
+.seerah .tib b em{font-style:normal;color:var(--accent);font-size:12px}
+.seerah .tif{font-size:11px;color:var(--p4);margin-left:2px}
+.seerah .tib small{display:block;font-size:12px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seerah .tir{font-size:13px;font-weight:700;color:var(--c);text-align:center}
+.seerah .ti:not(.f) .tir{opacity:.6}
+@media(max-width:760px){.seerah .tyi{grid-template-columns:1fr}.seerah .tydots{margin-left:0}}
+/* timeline v3 (compact) */
+.seerah .tl3{position:relative;margin-top:2px}
+.seerah .tl3::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:var(--line)}
+.seerah .t3y{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;padding:7px 0;border-bottom:1px dashed var(--line);position:relative}
+.seerah .t3y:last-child{border-bottom:none}
+.seerah .t3y::before{content:"";position:absolute;left:1px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.seerah .t3l{padding-left:20px;line-height:1.15;padding-top:3px}
+.seerah .t3l b{font-family:var(--fh);font-size:17px;font-weight:600;margin-right:4px}
+.seerah .t3l span{font-family:var(--fh);font-size:11px;color:var(--muted);display:block;margin-top:1px}
+.seerah .t3c{display:flex;flex-wrap:wrap;gap:6px}
+.seerah .t3{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 10px 3px 3px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;line-height:1.3;transition:border-color .2s,background .2s,color .2s}
+.seerah .t3:hover{border-color:var(--c);color:var(--ink)}
+.seerah .t3.f{color:var(--ink);font-weight:600;border-color:color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--paper))}
+.seerah .t3i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--cream);filter:grayscale(.7);opacity:.8}
+.seerah .t3.f .t3i,.seerah .t3:hover .t3i{filter:none;opacity:1;background:color-mix(in srgb,var(--c) 15%,var(--paper))}
+.seerah .t3 em{font-style:normal;color:var(--accent);font-size:11px;margin-right:-2px}
+.seerah .t3r{color:var(--c);font-size:12px;font-weight:700;margin-left:2px}
+@media(max-width:640px){.seerah .t3y{grid-template-columns:64px minmax(0,1fr)}.seerah .t3l span{display:none}}
+/* mind map */
+.seerah .mmwrap{margin:0}
+.seerah .mx{display:flex;flex-direction:column;align-items:center}
+.seerah .mx b{font-weight:600}
+.seerah .mx small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+.seerah .mx [data-k],.seerah .mx [data-go]{cursor:pointer}
+.seerah .mx-c{display:flex;flex-direction:column;align-items:center;text-align:center;padding:9px 22px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);line-height:1.35;transition:border-color .2s}
+.seerah .mx-c b{font-family:var(--fh);font-size:16.5px}
+.seerah .mx-c:hover{border-color:var(--accent)}
+.seerah .mx-bs{position:relative;align-self:stretch;margin-top:22px;padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.seerah .mx-bs::before{content:"";position:absolute;left:50%;top:-22px;height:22px;width:1.5px;background:var(--line)}
+.seerah .mx-bs::after{content:"";position:absolute;left:6%;right:6%;top:0;height:1.5px;background:var(--line);border-radius:2px}
+.seerah .mx-b{border-radius:14px;padding:11px 13px 12px;background:color-mix(in srgb,var(--c) 6%,var(--paper));min-width:0}
+.seerah .mx-bh{display:flex;align-items:flex-start;gap:8px;line-height:1.35}
+.seerah .mx-bh i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--c);margin-top:6px}
+.seerah .mx-bh b{font-size:14.5px}
+.seerah .mx-bh[data-k]:hover b,.seerah .mx-bh[data-go]:hover b{color:var(--c)}
+.seerah .mx-b ul{list-style:none;margin:8px 0 0 3px;padding:0 0 0 12px;border-left:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);display:flex;flex-direction:column;gap:5px}
+.seerah .mx-b li{position:relative;font-size:13.5px;line-height:1.4}
+.seerah .mx-b li::before{content:"";position:absolute;left:-12px;top:.7em;width:8px;height:1.5px;background:color-mix(in srgb,var(--c) 35%,transparent)}
+.seerah .mx-b li b{font-weight:500}
+.seerah .mx-b li[data-k]:hover b{color:var(--c)}
+@media (min-width:900px){.seerah .mx-bs{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}}
+@media (max-width:560px){.seerah .mx-bs{grid-template-columns:1fr 1fr;gap:8px}.seerah .mx-b:last-child:nth-child(odd){grid-column:1/-1}.seerah .mx-b{padding:10px 11px}}
+
+/* The Ten: a compact hub — five names either side of the "10" */
+.seerah .tenmap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.seerah .tcol{position:relative;display:flex;flex-direction:column;gap:6px}
+.seerah .tcol.l{padding-right:22px}.seerah .tcol.r{padding-left:22px}
+.seerah .tcol::after{content:"";position:absolute;top:24px;bottom:24px;width:1.5px;background:var(--line)}
+.seerah .tcol.l::after{right:0}.seerah .tcol.r::after{left:0}
+.seerah .tenmap .tn{position:relative;padding:6px 10px 6px 6px}
+.seerah .tenmap .tn::after{content:"";position:absolute;top:50%;width:22px;height:1.5px;background:var(--line)}
+.seerah .tcol.l .tn::after{right:-23px}.seerah .tcol.r .tn::after{left:-23px}
+.seerah .tcol.l .tn{flex-direction:row-reverse;text-align:right;padding:6px 6px 6px 10px}
+.seerah .tenmap .tn small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seerah .tenmap .tn .mono.msm{width:32px;height:32px;border-radius:10px;font-size:17px}
+.seerah .thub{position:relative;width:118px;height:118px;margin:0 22px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:color-mix(in srgb,var(--accent) 13%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);transition:border-color .2s}
+.seerah .thub:hover{border-color:var(--accent)}
+.seerah .thub::before,.seerah .thub::after{content:"";position:absolute;top:50%;width:23px;height:1.5px;background:var(--line)}
+.seerah .thub::before{right:100%}.seerah .thub::after{left:100%}
+.seerah .thub b{font-family:var(--fh);font-size:34px;line-height:1;color:var(--accent-ink)}
+.seerah .thub small{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:4px;padding:0 10px}
+@media (max-width:760px){
+  .seerah .tenmap{grid-template-columns:1fr 1fr;gap:6px}
+  .seerah .thub{grid-column:1/-1;order:-1;width:auto;height:auto;margin:0 0 8px;flex-direction:row;gap:10px;border-radius:999px;padding:8px 18px;justify-self:center}
+  .seerah .thub b{font-size:22px}.seerah .thub small{margin:0;padding:0}
+  .seerah .thub::before,.seerah .thub::after,.seerah .tcol::after,.seerah .tenmap .tn::after{display:none}
+  .seerah .tcol.l,.seerah .tcol.r{padding:0}
+  .seerah .tcol.l .tn{flex-direction:row;text-align:left;padding:6px 10px 6px 6px}
+}
+@media (max-width:420px){.seerah .tenmap{grid-template-columns:1fr}.seerah .tcol{gap:6px}}
+
+
+.seerah svg.ruler{width:100%;height:auto;display:block;min-width:680px}
+.seerah .ruler text{font-family:var(--fb);font-size:12.5px;fill:var(--ink)}
+.seerah .ruler .tk{font-family:var(--fh);fill:var(--muted);font-size:12px}
+.seerah .ruler .mk:hover circle{r:9}
+
+.seerah .mapbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+.seerah svg.map{display:block;width:100%;height:auto}
+.seerah .map .land{fill:var(--land)}
+.seerah .map .sea{fill:var(--sea);stroke:var(--coast);stroke-width:1}
+.seerah .map .grat{stroke:var(--grat);stroke-width:.7;stroke-dasharray:2 4}
+.seerah .map .rl{font-family:var(--fh);fill:var(--muted);font-size:13px;letter-spacing:.12em;opacity:.75}
+.seerah .map .sl{font-family:var(--fh);fill:#6f93a8;font-size:13px;letter-spacing:.2em;font-style:italic;opacity:.8}
+.seerah .map .route{fill:none;stroke-width:2.6;stroke-linecap:round}
+.seerah .map .route.dash{stroke-dasharray:6 6}
+.seerah .map .route.dot{stroke-dasharray:1 6;stroke-width:3}
+.seerah .map .pin circle.h{opacity:.18;transition:r .25s}
+.seerah .map .pin:hover circle.h,.seerah .map .pin.hl circle.h{r:16;opacity:.3}
+.seerah .map .pin text{font-family:var(--fb);font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round;font-weight:500}
+.seerah .map .pin .no{font-family:var(--fh);font-size:11px;fill:#fff;stroke:none;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.seerah .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:12px}
+.seerah .legend i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+
+.seerah .chain{display:flex;align-items:stretch;overflow-x:auto;padding:4px 2px 10px}
+.seerah .gnode{flex:1 0 170px;background:var(--cream);border-radius:16px;padding:16px;border:1px solid var(--line);transition:.25s}
+.seerah .gnode:hover{border-color:var(--p1);transform:translateY(-3px)}
+.seerah .gnode .ag{font-family:var(--fh);font-size:13px;color:var(--p1);font-weight:600}
+.seerah .gnode h5{font-size:16.5px;font-weight:600;margin:2px 0}
+.seerah .gnode p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.seerah .gnode .ic{font-size:22px}
+.seerah .arrow{flex:0 0 34px;display:grid;place-items:center;color:var(--muted);font-size:20px}
+.seerah .lineage{display:flex;flex-direction:column;align-items:center}
+.seerah .lineage div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:5px 14px;font-size:14px;min-width:200px;text-align:center}
+.seerah .lineage div.me{background:var(--soft);border-color:var(--accent);font-weight:600}
+.seerah .lineage div[data-k]:hover{border-color:var(--accent)}
+.seerah .lineage i{width:1px;height:12px;background:var(--line)}
+.seerah .lineage .gap{border:none;background:none;color:var(--muted);font-size:13px;padding:2px}
+
+.seerah .ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.seerah .ytile{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper);min-height:118px;transition:.2s}
+.seerah .ytile:hover{border-color:var(--c)}
+.seerah .ytile .yn{font-family:var(--fh);font-size:26px;font-weight:700;color:var(--c);line-height:1}
+.seerah .ytile .yc{font-size:12px;color:var(--muted)}
+.seerah .ytile .ev{display:block;font-size:13.5px;margin-top:6px;padding:3px 8px;border-radius:8px;background:var(--cream);line-height:1.45;transition:.15s}
+.seerah .ytile .ev:hover{background:var(--soft)}
+.seerah .split{display:flex;border-radius:12px;overflow:hidden;margin-bottom:16px;font-size:13.5px;border:1px solid var(--line)}
+.seerah .split div{padding:8px 12px}
+
+.seerah .miraj{display:flex;flex-direction:column;gap:6px}
+.seerah .lay{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:12px;background:var(--cream);border:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s,border-color .2s}
+.seerah .lay.in{opacity:1;transform:none}
+.seerah .lay:hover{border-color:var(--p3)}
+.seerah .lay .lv{font-family:var(--fh);font-weight:700;color:var(--p3);min-width:58px;font-size:14px}
+.seerah .lay.top{background:var(--soft);border-color:var(--accent)}
+.seerah .lay.base{background:transparent}
+
+.seerah .bars{display:flex;flex-direction:column;gap:12px}
+.seerah .bar{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.seerah .bar .lb{font-size:14.5px;font-weight:500;line-height:1.3}
+.seerah .bar .lb small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.seerah .bar .tr{display:flex;flex-direction:column;gap:3px}
+.seerah .bar .b{height:14px;border-radius:7px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center}
+.seerah .bar .b span{font-family:var(--fh);font-size:12.5px;white-space:nowrap;padding-left:calc(100% + 8px);color:var(--muted)}
+.seerah .bar .b.m{background:var(--p5)} .seerah .bar .b.e{background:var(--p4);opacity:.55}
+.seerah .bar:hover .lb{color:var(--p5)}
+
+.seerah .hgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px}
+.seerah .steps{list-style:none;display:flex;flex-direction:column;gap:6px}
+.seerah .steps li{display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid transparent;transition:.2s;align-items:flex-start}
+.seerah .steps li:hover,.seerah .steps li.hl{background:var(--cream);border-color:var(--line)}
+.seerah .steps .sn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--p4);color:#fff;font-family:var(--fh);font-size:13px;display:grid;place-items:center;font-weight:600}
+.seerah .steps b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.seerah .steps small{color:var(--muted);font-size:13px;line-height:1.45;display:block}
+.seerah .play{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13.5px;transition:.2s;margin-left:auto}
+.seerah .play:hover{border-color:var(--p4);color:var(--p4)}
+.seerah .daytl{position:relative;padding-left:26px}
+.seerah .daytl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.seerah .day{position:relative;padding:4px 0 16px}
+.seerah .day::before{content:"";position:absolute;left:-23px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--c,var(--p4))}
+.seerah .day .dt{font-family:var(--fh);font-size:13.5px;color:var(--c,var(--p4));font-weight:600}
+.seerah .day b{display:block;font-size:15.5px;font-weight:600}
+.seerah .day p{font-size:14px;color:var(--muted)}
+.seerah .day:hover b{color:var(--c,var(--p4))}
+
+.seerah .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.seerah .mc{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--paper);transition:.2s}
+.seerah .mc:hover{border-color:var(--c,var(--accent));transform:translateY(-2px)}
+.seerah .mc .ic{font-size:22px}
+.seerah .mc h5{font-size:16.5px;font-weight:600;margin:4px 0 2px;line-height:1.35}
+.seerah .mc p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.seerah .mc .tg{font-family:var(--fh);font-size:12px;color:var(--c,var(--accent-ink));font-weight:600}
+.seerah svg.ill{width:100%;height:auto;display:block}
+.seerah .ill text{font-family:var(--fb);font-size:12.5px;fill:var(--ink)}
+
+/* people cards */
+.seerah .mono{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-family:'Amiri';font-size:40px;color:#fff;background:var(--c,var(--accent));flex:0 0 auto;line-height:1}
+.seerah .mono.msm{width:44px;height:44px;border-radius:14px;font-size:22px}
+.seerah .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seerah .fbtn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:13.5px;cursor:pointer;color:var(--muted);transition:.2s}
+.seerah .fbtn:hover{color:var(--ink)}
+.seerah .fbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seerah .sinput{width:100%;max-width:360px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;outline:none;margin-bottom:14px}
+.seerah .sinput:focus{border-color:var(--accent)}
+.seerah .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
+.seerah .sc{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--paper);transition:.2s}
+.seerah .sc:hover{border-color:var(--c);transform:translateY(-2px)}
+.seerah .sc b{font-size:15px;display:block;line-height:1.35;font-weight:600}
+.seerah .sc small{display:block;color:var(--c);font-size:12.5px;font-weight:600;line-height:1.4}
+.seerah .sc .rl{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px}
+.seerah .cnt{font-size:13px;color:var(--muted);margin-bottom:10px}
+.seerah .calbar{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:70px}
+.seerah .cal{padding:10px 12px;color:#fff;transition:filter .2s;display:flex;flex-direction:column;justify-content:center;line-height:1.3;overflow:hidden}
+.seerah .cal:hover{filter:brightness(1.1)}
+.seerah .cal b{font-size:14px} .seerah .cal small{font-size:12px;opacity:.9}
+.seerah .grouph{font-family:var(--fh);font-size:15px;font-weight:600;color:var(--muted);margin:18px 0 10px}
+.seerah .grouph:first-of-type{margin-top:0}
+
+/* org chart */
+.seerah .org ul{display:flex;justify-content:center;padding-top:18px;position:relative;list-style:none}
+.seerah .org li{position:relative;padding:18px 5px 0;text-align:center}
+.seerah .org li::before,.seerah .org li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:1.5px solid var(--line)}
+.seerah .org li::after{right:auto;left:50%;border-left:1.5px solid var(--line)}
+.seerah .org li:only-child::before,.seerah .org li:only-child::after{display:none}
+.seerah .org li:only-child{padding-top:0}
+.seerah .org li:first-child::before,.seerah .org li:last-child::after{border:none}
+.seerah .org li:last-child::before{border-right:1.5px solid var(--line);border-radius:0 6px 0 0}
+.seerah .org li:first-child::after{border-radius:6px 0 0 0}
+.seerah .org ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:1.5px solid var(--line)}
+.seerah .org .nd{display:inline-block;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-size:13.5px;line-height:1.35;transition:.2s;white-space:nowrap}
+.seerah .org .nd small{display:block;color:var(--muted);font-size:11.5px}
+.seerah .org .nd:hover{border-color:var(--accent);transform:translateY(-2px)}
+.seerah .org .nd.me{background:var(--soft);border-color:var(--accent);font-weight:600;font-family:var(--fh);font-size:16px}
+.seerah .org .nd.f{border-left:3px solid var(--p2)}
+.seerah .org .pair{display:inline-flex;gap:6px}
+.seerah .orgwrap{overflow-x:auto;padding-bottom:10px}
+.seerah .org{width:max-content;min-width:100%;margin:0 auto}
+.seerah .wives{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.seerah .wife{border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;background:var(--paper);transition:.2s}
+.seerah .wife:hover{border-color:var(--p2);transform:translateY(-2px)}
+.seerah .wife .o{position:absolute;top:10px;right:12px;font-family:var(--fh);color:var(--p2);font-weight:700;font-size:18px;opacity:.6}
+.seerah .wife b{font-size:14.5px;display:block;padding-right:24px;line-height:1.4;font-weight:600}
+.seerah .wife small{color:var(--muted);font-size:12.5px}
+
+.seerah .sermon{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.seerah .sm{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--paper);transition:.2s}
+.seerah .sm:hover{border-color:var(--p6);transform:translateY(-2px)}
+.seerah .sm .i{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--accent-ink)}
+.seerah .sm h5{font-size:16px;font-weight:600;margin:4px 0;line-height:1.35}
+.seerah .sm p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.seerah .quote{text-align:center;padding:30px 20px;border-radius:22px;background:var(--cream);border:1px solid var(--line)}
+.seerah .quote .ar{font-family:'Amiri';font-size:30px;color:var(--accent-ink);line-height:1.8}
+.seerah .quote p{color:var(--muted);margin-top:6px}
+
+.seerah .pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.seerah .pager button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:14px;cursor:pointer;font-size:14.5px;transition:.2s;text-align:left}
+.seerah .pager button:hover{border-color:var(--accent)}
+.seerah .pager button small{display:block;color:var(--muted);font-size:12px}
+.seerah .refsbox li{margin:6px 0 6px 20px;color:var(--muted);font-size:14.5px}
+.seerah .refsbox li b{color:var(--ink);font-weight:600}
+.seerah .note{font-size:13.5px;color:var(--muted);background:var(--cream);border-radius:14px;padding:12px 16px;border:1px dashed var(--line)}
+
+/* ===== Drawer ===== */
+.seerah .scrim{position:fixed;inset:0;background:rgba(25,20,10,.25);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.seerah .scrim.on{opacity:1;pointer-events:auto}
+.seerah .drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--paper);border-left:1px solid var(--line);z-index:61;transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px -30px rgba(0,0,0,.25)}
+.seerah .drawer.on{transform:none}
+.seerah .dw-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);gap:10px}
+.seerah .dw-nav{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);font-family:var(--fh)}
+.seerah .icbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:.2s}
+.seerah .icbtn:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}
+.seerah .icbtn:disabled{opacity:.3;cursor:default}
+.seerah .dw-kind{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.seerah .dw-body{overflow:auto;flex:1;padding-bottom:40px}
+.seerah .dw-body.anim > *{animation:sr-fadeUp .35s ease both}
+.seerah .dw-body.anim > *:nth-child(2){animation-delay:.04s}.seerah .dw-body.anim > *:nth-child(3){animation-delay:.08s}.seerah .dw-body.anim > *:nth-child(4){animation-delay:.12s}.seerah .dw-body.anim > *:nth-child(n+5){animation-delay:.16s}
+.seerah .evh{padding:26px 26px 18px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 13%,var(--paper)),var(--paper))}
+.seerah .evh .tag{font-size:12px;font-weight:700;color:var(--c);letter-spacing:.08em}
+.seerah .evh .ic{width:54px;height:54px;border-radius:16px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-size:27px;margin:12px 0 10px}
+.seerah .evh h2{font-size:27px;line-height:1.28;font-weight:600}
+.seerah .meta2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seerah .meta2 span{font-size:12.5px;padding:3px 10px;border-radius:8px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.seerah .lede{margin:6px 26px 6px;font-size:16.5px;line-height:1.7;padding:14px 16px;border-radius:14px;background:var(--soft)}
+.seerah .sec{padding:16px 26px 0}
+.seerah .sec h6{font-family:var(--fh);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.seerah .sec h6::after{content:"";flex:1;height:1px;background:var(--line)}
+.seerah .story p{position:relative;padding-left:22px;margin-bottom:12px;font-size:15.5px;line-height:1.8}
+.seerah .story p::before{content:"";position:absolute;left:3px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent))}
+.seerah .story p::after{content:"";position:absolute;left:6.5px;top:22px;bottom:-14px;width:1px;background:var(--line)}
+.seerah .story p:last-child::after{display:none}
+.seerah .kv{display:grid;grid-template-columns:minmax(90px,auto) 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.seerah .kv > div{padding:8px 14px;font-size:14px;border-bottom:1px solid var(--line)}
+.seerah .kv .k{color:var(--muted);background:var(--cream)}
+.seerah .kv > div:nth-last-child(-n+2){border-bottom:none}
+.seerah .pchips{display:flex;flex-wrap:wrap;gap:6px}
+.seerah .pchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;font-size:13.5px;background:var(--paper);transition:.2s}
+.seerah .pchip:hover{border-color:var(--accent)}
+.seerah .pchip i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:'Amiri';font-style:normal;font-size:14px;color:#fff;background:var(--c,var(--accent))}
+.seerah .srcs{display:grid;gap:8px}
+.seerah .src{border-radius:12px;padding:10px 14px;border:1px solid var(--line)}
+.seerah .src b{font-size:12px;display:flex;gap:6px;align-items:center;margin-bottom:4px;letter-spacing:.06em}
+.seerah .src.q{background:color-mix(in srgb,var(--p5) 7%,var(--paper))} .seerah .src.q b{color:var(--p5)}
+.seerah .src.h{background:color-mix(in srgb,var(--accent) 9%,var(--paper))} .seerah .src.h b{color:var(--accent-ink)}
+.seerah .src.s b{color:var(--muted)}
+.seerah .src li{font-size:13.5px;margin-left:16px}
+.seerah .pph{padding:28px 26px 18px;display:flex;gap:18px;align-items:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 13%,var(--paper)),var(--paper))}
+.seerah .pph .arn{font-family:'Amiri';font-size:19px;color:var(--muted);direction:rtl;line-height:1.4}
+.seerah .pph h2{font-size:24px;line-height:1.3;font-weight:600}
+.seerah .pph .tt{color:var(--c);font-weight:600;font-size:14px;margin-top:2px}
+.seerah .ptags{display:flex;flex-wrap:wrap;gap:6px;padding:0 26px}
+.seerah .ptags span{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.seerah .vq{background:var(--cream);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:15px;line-height:1.75}
+.seerah .vq .rb{display:inline-block;margin-top:6px;font-size:12px;padding:1px 8px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.seerah .evlist{display:flex;flex-direction:column;gap:6px}
+.seerah .evchip{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;transition:.2s}
+.seerah .evchip:hover{border-color:var(--c);background:var(--cream)}
+.seerah .evchip .y{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.seerah .letter{margin:22px 26px 10px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--cream);position:relative}
+.seerah .seal{width:92px;height:92px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-family:'Amiri';font-size:15px;line-height:1.25;text-align:center;color:var(--accent-ink);margin:0 auto 16px;background:var(--paper)}
+.seerah .lrow{display:grid;grid-template-columns:100px 1fr;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.seerah .lrow:last-child{border-bottom:none}
+.seerah .lrow span{color:var(--muted)}
+.seerah .outc{margin:6px 26px 0;padding:12px 16px;border-radius:14px;font-weight:600;font-size:14.5px}
+.seerah .outc.yes{background:color-mix(in srgb,var(--p5) 14%,var(--paper));color:var(--p5)}
+.seerah .outc.no{background:color-mix(in srgb,var(--p4) 14%,var(--paper));color:var(--p4)}
+.seerah .outc.mid{background:var(--soft);color:var(--accent-ink)}
+.seerah .infh{padding:26px 26px 14px;display:flex;gap:16px;align-items:center}
+.seerah .infh .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:var(--cream);border:1px solid var(--line)}
+.seerah .infh h2{font-size:24px;font-weight:600;line-height:1.3}
+.seerah .infh small{color:var(--c);font-weight:600;font-size:13px}
+
+.seerah footer{border-top:1px solid var(--line);padding:30px 0 50px;text-align:center;color:var(--muted);font-size:14px}
+.seerah footer .ar{font-family:'Amiri';font-size:22px;color:var(--accent-ink);display:block}
+
+@media (max-width:960px){
+  .seerah .grid2,.seerah .hgrid{grid-template-columns:1fr}
+  .seerah .stats{grid-template-columns:repeat(3,1fr)}
+  .seerah .cards6{grid-template-columns:1fr 1fr}
+  .seerah .sermon{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .seerah .hero{grid-template-columns:1fr;gap:4px}.seerah .hero .big{font-size:64px}
+  .seerah .stats{grid-template-columns:1fr 1fr}
+  .seerah .cards6,.seerah .sermon{grid-template-columns:1fr}
+  .seerah .block{padding:20px 16px;border-radius:18px}
+  .seerah .lifebar .seg{font-size:11px;padding:0 6px}.seerah .lifebar .seg small{display:none}
+  .seerah .bar{grid-template-columns:88px 1fr}
+  .seerah .drawer{top:auto;bottom:0;height:92vh;width:100%;border-radius:22px 22px 0 0;transform:translateY(104%);border-left:none;border-top:1px solid var(--line)}
+  .seerah .brand small{display:none}
+  .seerah .toggle span.tx{display:none}
+}
+
+/* Site integration */
+.seerah{position:relative}
+
+/* Section tabs sit directly under the site header and fit on one row on desktop */
+.seerah .tabs .wrap{justify-content:safe center}
+.seerah .tab{padding:14px 9px 12px;font-size:14.5px;gap:6px}
+.seerah .tab::after{left:8px;right:8px}
+/* Closed drawer: fully hidden (its shadow peeked in at the right edge; keeps it out of tab order) */
+.seerah .drawer{visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.25,1),visibility 0s .45s}
+.seerah .drawer.on{visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.25,1),visibility 0s}
+/* Mi‘raj rows: short saying + open details */
+.seerah .lay[data-k]{cursor:pointer}
+.seerah .lay .lt{flex:1;min-width:0}
+.seerah .lay .say{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.seerah .lay .go{font-style:normal;color:var(--muted);opacity:0;transition:opacity .2s,transform .2s}
+.seerah .lay[data-k]:hover .go{opacity:1;transform:translateX(2px)}
+/* Compact family tree */
+.seerah .org ul{padding-top:12px}
+.seerah .org li{padding:12px 2px 0}
+.seerah .org li::before,.seerah .org li::after,.seerah .org ul ul::before{height:12px}
+.seerah .org .nd{padding:4px 9px;font-size:13px;border-radius:9px;line-height:1.3}
+.seerah .org .nd small{font-size:10.5px}
+.seerah .org .nd.me{font-size:15px;padding:5px 12px}
+.seerah .org .nd.f{border-left:1px solid var(--line);background:color-mix(in srgb,var(--p2) 9%,var(--paper))}
+.seerah .org .pair{gap:4px}
+/* Hijrah: day-by-day as one horizontal line (vertical on phones) */
+@media (min-width:761px){
+  .seerah .daytl.h{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;padding:22px 0 0}
+  .seerah .daytl.h::before{left:6px;right:6px;top:7px;bottom:auto;width:auto;height:2px}
+  .seerah .daytl.h .day{padding:0}
+  .seerah .daytl.h .day::before{left:0;top:-21px}
+  .seerah .daytl.h .day .dt{font-size:12.5px;line-height:1.45;margin-bottom:4px}
+  .seerah .daytl.h .day b{font-size:14.5px;line-height:1.35}
+  .seerah .daytl.h .day p{font-size:13px;line-height:1.55;margin-top:3px}
+}
+.seerah .daytl.h .day{cursor:pointer}
+/* Hijrah: the people behind it, as compact cards */
+.seerah .heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.seerah .heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.seerah .heroes{grid-template-columns:1fr}}
+.seerah .hcard{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;transition:border-color .2s,transform .2s}
+.seerah .hcard:hover{border-color:var(--c);transform:translateY(-2px)}
+.seerah .hcard i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-family:Amiri;font-size:19px;line-height:1;color:#fff;background:var(--c)}
+.seerah .hcard b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.seerah .hcard small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+/* Black Stone diagram */
+.seerah .kb{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px;align-items:center}
+.seerah .kb .kbd{width:100%;height:auto;display:block}
+.seerah .kbs{list-style:none;display:flex;flex-direction:column;gap:14px}
+.seerah .kbs b{display:block;color:var(--p2);font-weight:600;font-size:15px}
+.seerah .kbs span{color:var(--muted);font-size:14px;line-height:1.5}
+@media (max-width:460px){.seerah .kb{grid-template-columns:1fr;gap:12px}.seerah .kb .kbd{max-width:230px;margin:0 auto}}
+/* Bar chart: room for the number after the longest bar */
+.seerah .bar .tr{min-width:0;padding-right:64px}
+/* Grid items must be allowed to shrink, or the 760px mind maps push the page sideways */
+.seerah .block,.seerah .grid2>*,.seerah .hgrid>*{min-width:0}
+
+@media (max-width:1200px){
+  .seerah .tabs .wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+}
+/* Overview heading: subtitle under "Prophet Muhammad ﷺ", 2px larger than the intro paragraph */
+.seerah .intro{padding-top:26px}
+.seerah .intro p{font-size:16px}
+.seerah .intro h1 .sub{display:block;font-family:var(--fb);font-size:18px;font-weight:500;color:var(--accent-ink);line-height:1.5;margin-top:10px}
+
+@media (max-width:640px){
+  .seerah .wrap{padding:0 16px}
+  .seerah .wside{margin:0 -16px}
+  .seerah .tabs .wrap{padding:0 8px}
+  .seerah{--th:43px}
+  .seerah .tab{padding:12px 9px 10px;font-size:14px}
+  .seerah .bar .tr{min-width:0;padding-right:52px}
+  .seerah .intro{padding:18px 0 28px}
+  .seerah .intro p{font-size:15px}
+  .seerah .intro h1 .sub{font-size:17px}
+}
+.seerah .seo-idx{margin:10px 0 0;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:0}
+.seerah .seo-idx>summary{cursor:pointer;padding:14px 20px;font-family:var(--fh);font-weight:600;color:var(--muted);list-style:revert}
+.seerah .seo-idx>div{padding:0 22px 22px;font-size:14.5px}
+.seerah .seo-idx h2{font-size:18px;margin:18px 0 6px;color:var(--c,var(--ink))}
+.seerah .seo-idx ol,.seerah .seo-idx ul{padding-left:20px}
+.seerah .seo-idx li{margin:4px 0}
+.seerah .seo-idx li span{color:var(--muted)}
+
+/* Companions: the Ten — compact two-line chips */
+.seerah .tenl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.seerah .tn{display:flex;align-items:center;gap:11px;padding:8px 12px 8px 8px;border-radius:14px;background:color-mix(in srgb,var(--c) 6%,var(--paper));border:1px solid transparent;cursor:pointer;transition:border-color .2s,transform .2s}
+.seerah .tn:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);transform:translateY(-1px)}
+.seerah .tn .mono.msm{width:36px;height:36px;border-radius:11px;font-size:19px}
+.seerah .tn .tx{min-width:0;flex:1;line-height:1.35}
+.seerah .tn b{display:block;font-size:14.5px;font-weight:600}
+.seerah .tn small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:12px;color:var(--muted)}
+.seerah .tn .no{font-family:var(--fh);font-size:11.5px;font-weight:700;color:var(--c);opacity:.8}
+
+/* Companions: the four Caliphs — compact cards with a tenure line */
+.seerah .cal4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.seerah .cal4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.seerah .cal4{grid-template-columns:1fr}}
+.seerah .cl{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;gap:2px;line-height:1.4}
+.seerah .cl:hover{border-color:var(--c);transform:translateY(-1px)}
+.seerah .cl .tg{display:flex;align-items:center;gap:8px;font-family:var(--fh);font-size:12px;color:var(--muted)}
+.seerah .cl .tg span{color:var(--c);font-weight:700}
+.seerah .cl b{font-size:15px;font-weight:600;margin-top:2px}
+.seerah .cl p{font-size:13px;color:var(--muted);line-height:1.5}
+.seerah .cl .ln{height:3px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.seerah .cl .ln i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.seerah .cl small{font-family:var(--fh);font-size:11.5px;color:var(--muted)}
+
+/* Companions directory: search + chip filters + light rows */
+.seerah .dirbar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.seerah .dsearch{position:relative;flex:1;max-width:380px;display:block}
+.seerah .dsearch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.seerah .dsearch .sinput{max-width:none;margin:0;padding:9px 14px 9px 38px;border-radius:999px;font-size:14.5px;background:var(--bg)}
+.seerah .dirbar .cnt{margin:0 0 0 auto;font-family:var(--fh);font-size:12.5px;white-space:nowrap}
+.seerah #sfil{flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.seerah #sfil::-webkit-scrollbar{display:none}
+.seerah #sfil .fbtn{flex:0 0 auto;border-color:transparent;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:12.5px;padding:4px 11px;line-height:1.5}
+.seerah #sfil .fbtn.on{background:var(--ink);color:var(--bg)}
+.seerah .sgrid.dir{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.seerah .dc{position:relative;min-width:0;padding:9px 24px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;line-height:1.35;transition:border-color .2s,background .2s}
+.seerah .dc:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 4%,var(--paper))}
+.seerah .dc b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seerah .dc::after{content:"";position:absolute;top:11px;right:11px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.seerah .dc small,.seerah .dc span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.seerah .dc small{font-size:12.5px;margin-top:2px}
+.seerah .dc span{font-family:var(--fh);font-size:11.5px;opacity:.8;margin-top:1px}
+@media (max-width:560px){.seerah .dirbar{flex-wrap:wrap}.seerah .dsearch{max-width:none;flex-basis:100%}.seerah .dirbar .cnt{margin-left:4px}}
+
+/* Farewell: final days as one horizontal line (9 stops) on wide screens */
+@media (min-width:1024px){
+  .seerah .daytl.h9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;padding:22px 0 0}
+  .seerah .daytl.h9::before{left:6px;right:6px;top:7px;bottom:auto;width:auto;height:2px}
+  .seerah .daytl.h9 .day{padding:0}
+  .seerah .daytl.h9 .day::before{left:0;top:-21px}
+  .seerah .daytl.h9 .day .dt{font-size:12px;line-height:1.45;margin-bottom:4px}
+  .seerah .daytl.h9 .day b{font-size:14px;line-height:1.35}
+  .seerah .daytl.h9 .day p{font-size:12.5px;line-height:1.5;margin-top:3px}
+}
+.seerah .daytl.h9 .day{cursor:pointer}
+
+/* Farewell: full sermon text, collapsible */
+.seerah .sfull{padding:0}
+.seerah .sfull>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 26px}
+.seerah .sfull>summary::-webkit-details-marker{display:none}
+.seerah .sfull .sx{flex:1;min-width:0}
+.seerah .sfull .sx .lead{display:block;margin:4px 0 0}
+.seerah .sfull .chev{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .25s}
+.seerah .sfull .chev::before{content:"";position:absolute;left:50%;top:45%;width:8px;height:8px;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:translate(-50%,-50%) rotate(45deg)}
+.seerah .sfull[open] .chev{transform:rotate(180deg)}
+.seerah .sbody{padding:0 26px 24px;display:flex;flex-direction:column;gap:14px}
+.seerah .spart{border-top:1px solid var(--line);padding-top:16px}
+.seerah .spart .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--fh);font-size:13px}
+.seerah .spart .sh b{color:var(--c);font-weight:700}
+.seerah .spart .sh span{color:var(--muted)}
+.seerah .spart .ar{font-family:'Amiri',serif;font-size:22px;line-height:2.05;margin:10px 0 0;text-align:justify}
+.seerah .spart .tr{font-size:15px;line-height:1.8;margin-top:10px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 6%,var(--paper))}
+.seerah .snote{font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){
+  .seerah .sfull>summary{padding:16px;gap:10px}
+  .seerah .sbody{padding:0 16px 18px}
+  .seerah .spart .ar{font-size:19.5px;text-align:right}
+  .seerah .spart .tr{font-size:14.5px;padding:10px 12px}
+}
+
+/* Avatars: tinted monogram instead of a solid block */
+.seerah .mono{background:color-mix(in srgb,var(--c,var(--accent)) 15%,var(--paper));color:var(--c,var(--accent-ink))}
+
+/* Companions directory: three rows, then “show all” */
+.seerah .dc[hidden],.seerah .smore[hidden]{display:none}
+.seerah .smore{display:flex;align-items:center;gap:8px;margin:14px auto 0;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .2s}
+.seerah .smore:hover{border-color:var(--accent)}
+.seerah .smore i{width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.seerah .smore[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}

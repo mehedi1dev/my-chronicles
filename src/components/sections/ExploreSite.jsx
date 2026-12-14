@@ -124,7 +124,7 @@ function RotatingVerse() {
     <div className="relative z-10 mt-3 min-h-[96px]">
       <AnimatePresence mode="wait">
         <motion.figure key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4 }}>
-          <p dir="rtl" lang="ar" className="text-right font-display text-lg leading-relaxed">{v.arabic}</p>
+          <p dir="rtl" lang="ar" className="text-right font-arabic text-[21px] leading-[2]">{v.arabic}</p>
           <blockquote className="mt-1 text-sm italic opacity-80">“{tr.lang === "bn" && v.bnMeaning ? v.bnMeaning : v.translation}”</blockquote>
           <figcaption className="mt-1 font-mono text-[10px] opacity-50">{tr.tr(v, "reference")}</figcaption>
         </motion.figure>

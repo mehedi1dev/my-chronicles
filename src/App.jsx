@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { langSwitchScroll } from "./i18n";
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
@@ -32,6 +33,8 @@ const Faith = lazy(PAGES.faith);
 const Extras = lazy(PAGES.extras);
 const GamePlay = lazy(() => import("./pages/others/GamePlay"));
 const Contact = lazy(PAGES.contact);
+// Large (the full Seerah dataset), so it is not in the background prefetch list.
+const Prophet = lazy(() => import("./pages/Prophet"));
 
 // After the first page has settled, quietly download the main pages in the
 // background so clicking a menu link opens them instantly (no loader, no pause).
@@ -49,6 +52,9 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 // Remembered scroll position per history entry, so Back/Forward return to the
 // same place on the page instead of the top.
 const scrollPositions = new Map();
+// While a position is being restored the page may briefly be shorter (e.g. a
+// language switch re-rendering), which clamps scrollY; don't save that.
+let restoring = false;
 
 function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
@@ -60,7 +66,7 @@ function ScrollToTop() {
 
   // Keep saving where we are on the current entry.
   useEffect(() => {
-    const save = () => scrollPositions.set(key, window.scrollY);
+    const save = () => !restoring && scrollPositions.set(key, window.scrollY);
     window.addEventListener("scroll", save, { passive: true });
     return () => {
       save();
@@ -69,18 +75,29 @@ function ScrollToTop() {
   }, [key]);
 
   useEffect(() => {
-    // Back / Forward: restore the saved position once the page is tall enough.
-    if (navType === "POP" && scrollPositions.has(key)) {
+    // Language switch: same page, other language — stay where the reader is.
+    const fromLangSwitch = langSwitchScroll.y !== null;
+    if (fromLangSwitch) {
+      scrollPositions.set(key, langSwitchScroll.y);
+      langSwitchScroll.y = null;
+    }
+    // Back / Forward (and language switch): restore the saved position once the page is tall enough.
+    if ((navType === "POP" || fromLangSwitch) && scrollPositions.has(key)) {
       const y = scrollPositions.get(key);
       let tries = 0;
+      restoring = true;
       const t = setInterval(() => {
         const max = document.documentElement.scrollHeight - innerHeight;
         if (max >= y || ++tries > 40) {
           clearInterval(t);
           window.scrollTo({ top: y, behavior: "instant" in window ? "instant" : "auto" });
+          restoring = false;
         }
       }, 25);
-      return () => clearInterval(t);
+      return () => {
+        clearInterval(t);
+        restoring = false;
+      };
     }
     if (!hash) {
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
@@ -146,6 +163,7 @@ export default function App() {
             <Route path="/career" element={<Career />} />
             <Route path="/pastimes" element={<Travels />} />
             <Route path="/faith" element={<Faith />} />
+            <Route path="/faith/prophet" element={<Prophet />} />
             <Route path="/contact" element={<Contact />} />
 
             <Route path="/extras" element={<Extras />} />

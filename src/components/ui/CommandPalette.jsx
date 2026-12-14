@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   Search, Home, GraduationCap, Briefcase, Plane, Gamepad2, Moon as MoonIcon,
-  LayoutGrid, CalendarDays, Mail, Download, SunMoon,
+  LayoutGrid, CalendarDays, Mail, Download, SunMoon, BookOpen,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useTheme } from "../../hooks/useTheme";
@@ -17,6 +17,7 @@ const ROUTES = [
   { label: "Pastimes", labelBn: "অবসরে", path: "/pastimes", desc: "Travels, films, anime, books & games", descBn: "ভ্রমণ, সিনেমা, অ্যানিমে, বই ও গেমস", icon: Plane },
   { label: "Games", labelBn: "গেমস", path: "/extras/games", desc: "Snake, DX-Ball, Pac-Chase & more", descBn: "Snake, DX-Ball, Pac-Chase সহ আরও অনেক", icon: Gamepad2 },
   { label: "Faith", labelBn: "বিশ্বাস", path: "/faith", desc: "Qur'an, prayer times & hadith", descBn: "কুরআন, নামাজের সময় ও হাদিস", icon: MoonIcon },
+  { label: "Our Prophet ﷺ", labelBn: "আমাদের নবী ﷺ", path: "/faith/prophet", desc: "Seerah: a visual roadmap of his life", descBn: "সীরাত: জীবনের ভিজ্যুয়াল রোডম্যাপ", icon: BookOpen },
   { label: "Extras", labelBn: "এক্সট্রা", path: "/extras", desc: "Free tools & games", descBn: "ফ্রি টুলস ও গেমস", icon: LayoutGrid },
   { label: "Calendar", labelBn: "ক্যালেন্ডার", path: "/extras/calendar", desc: "Bangladesh govt holidays & countdown", descBn: "বাংলাদেশের সরকারি ছুটি ও কাউন্টডাউন", icon: CalendarDays },
   { label: "Contact", labelBn: "যোগাযোগ", path: "/contact", desc: "Email, socials & FAQ", descBn: "ইমেইল, সোশ্যাল ও প্রশ্নোত্তর", icon: Mail },
