@@ -22,7 +22,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, y: 20 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label={t("Back to top", "উপরে ফিরে যান")}
-          className="glass fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-lg"
+          className="btt glass fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-lg"
         >
           <ArrowUp size={18} />
         </motion.button>
