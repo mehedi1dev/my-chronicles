@@ -2,6 +2,43 @@
   "_readme": "Pastimes page. watched[].category: movies | anime | books. imdb.rating comes from IMDb's public ratings dataset (Dec 2026); image = any poster URL (currently Wikipedia copies; replace freely). Add \"imageFit\": \"contain\" for logos so they are not cropped, and \"imageBg\" to set the colour behind them (default near-black). games[].series lists the games inside a series card. Every field except title is optional.",
   "watched": [
     {
+      "id": "avengers-doomsday",
+      "category": "movies",
+      "title": "Avengers: Doomsday",
+      "titleBn": "অ্যাভেঞ্জার্স: ডুমসডে",
+      "type": "Film",
+      "typeBn": "চলচ্চিত্র",
+      "year": "2026",
+      "credit": {
+        "label": "Directed by",
+        "labelBn": "পরিচালনা:",
+        "names": [
+          "Anthony Russo",
+          "Joe Russo"
+        ],
+        "namesBn": [
+          "অ্যান্থনি রুসো",
+          "জো রুসো"
+        ]
+      },
+      "desc": "The Russo brothers return to Marvel — when Doctor Doom sets off the collapse of the multiverse, the Avengers, the Fantastic Four and the X-Men unite to save their worlds.",
+      "descBn": "রুসো ভাইদের মার্ভেলে প্রত্যাবর্তন — ডক্টর ডুম মাল্টিভার্সের ধস ঘটালে অ্যাভেঞ্জার্স, ফ্যান্টাস্টিক ফোর আর এক্স-মেন একজোট হয় নিজেদের জগৎ বাঁচাতে।",
+      "tags": [
+        "Superhero",
+        "Action",
+        "Marvel"
+      ],
+      "tagsBn": [
+        "সুপারহিরো",
+        "অ্যাকশন",
+        "মার্ভেল"
+      ],
+      "imdb": {
+        "id": "tt21357150"
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg"
+    },
+    {
       "id": "the-odyssey",
       "category": "movies",
       "title": "The Odyssey",
@@ -331,42 +368,6 @@
         "rating": 7.7
       },
       "image": "https://upload.wikimedia.org/wikipedia/en/7/7c/Lalsalu_movie.jpeg"
-    },
-    {
-      "id": "pather-panchali",
-      "category": "movies",
-      "title": "Pather Panchali",
-      "titleBn": "পথের পাঁচালী",
-      "type": "Film",
-      "typeBn": "চলচ্চিত্র",
-      "year": "1955",
-      "credit": {
-        "label": "Directed by",
-        "labelBn": "পরিচালনা:",
-        "names": [
-          "Satyajit Ray"
-        ],
-        "namesBn": [
-          "সত্যজিৎ রায়"
-        ]
-      },
-      "desc": "Satyajit Ray's debut — young Apu and his sister Durga growing up in a poor Bengal village, from Bibhutibhushan Bandyopadhyay's novel.",
-      "descBn": "সত্যজিৎ রায়ের প্রথম ছবি — বাংলার এক দরিদ্র গ্রামে ছোট্ট অপু আর তার দিদি দুর্গার বেড়ে ওঠা, বিভূতিভূষণ বন্দ্যোপাধ্যায়ের উপন্যাস থেকে।",
-      "tags": [
-        "Drama",
-        "Bengali",
-        "Classic"
-      ],
-      "tagsBn": [
-        "ড্রামা",
-        "বাংলা",
-        "ক্লাসিক"
-      ],
-      "imdb": {
-        "id": "tt0048473",
-        "rating": 8.2
-      },
-      "image": "https://upload.wikimedia.org/wikipedia/en/7/77/Pather_panchali_poster_in_color_1.jpg"
     },
     {
       "id": "feluda-films",
