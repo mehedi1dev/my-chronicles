@@ -26,7 +26,7 @@ export class Heroes {
     this.core = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 10), glow); this.core.position.set(.14, 1.33, 0); this.core.visible = false; bike.body.add(this.core);
     // helmet front: a gold face plate with a glowing visor
     this.face = new THREE.Group(); const plate = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshStandardMaterial({ color: J.trim, metalness: .85, roughness: .25 })); plate.scale.set(.05, .1, .088); plate.position.set(.125, 1.6, 0); const visor = new THREE.Mesh(new THREE.BoxGeometry(.012, .016, .11), glow); visor.position.set(.17, 1.64, 0); this.face.add(plate, visor); this.face.visible = false; bike.body.add(this.face);
-    // aim marker: where a blast would land, red when it has locked on to a vehicle
+    // aim marker: where a blast would land, red when that is a vehicle
     this.aimMat = new THREE.MeshBasicMaterial({ color: J.glow, transparent: true, opacity: .9, depthTest: false, depthWrite: false, side: THREE.DoubleSide }); this.reticle = new THREE.Group(); const rg = new THREE.Mesh(new THREE.RingGeometry(.78, 1, 40), this.aimMat); this.reticle.add(rg, new THREE.Mesh(new THREE.CircleGeometry(.12, 16), this.aimMat)); for (let i = 0; i < 4; i++) { const t = new THREE.Mesh(new THREE.PlaneGeometry(.12, .55), this.aimMat), a = i * Math.PI / 2; t.position.set(Math.cos(a) * 1.25, Math.sin(a) * 1.25, 0); t.rotation.z = a + Math.PI / 2; this.reticle.add(t); } this.reticle.traverse(o => { o.renderOrder = 999; o.frustumCulled = false; }); this.reticle.visible = false; scene.add(this.reticle);
     this.jlight = new THREE.PointLight(J.glow, 0, 14, 2); this.jlight.position.set(0, .4, 0); bike.lean.add(this.jlight);
     // shared effect pieces
@@ -93,14 +93,12 @@ export class Heroes {
     for (const f of this.flung) { const dx = f.x - p.x, dz = f.z - p.z, d = Math.hypot(dx, dz); if (d < R) this.kick(f, dx / (d || 1), dz / (d || 1), (1 - d / R) * k); }
   }
 
-  // where a shot leaves the hand and which way it goes. Aim assist locks on to a vehicle close to where you look
+  // where a shot leaves the hand and which way it goes: straight at the centre of the view, no aim assist
   aim() {
     const b = this.bike, c = this.cam, J = HEROES.jet, dir = new THREE.Vector3(); c.updateMatrixWorld(); c.getWorldDirection(dir);
     const ch = Math.cos(b.h), sh = Math.sin(b.h), start = new THREE.Vector3(b.p.x + ch * .7 - sh * .3, b.p.y + (b.air ? 1.0 : 1.25), b.p.z + sh * .7 + ch * .3);
     const target = c.position.clone().addScaledVector(dir, 240), d = target.sub(start).normalize();
-    // aim assist: lock on to a vehicle close to where you look
-    let best = .978, to = new THREE.Vector3(), lock = null; const pick = new THREE.Vector3(); const range = J.speed * J.life; for (const o of this.traffic.v) { if (o.dead) continue; const t0 = Math.hypot(o.x - start.x, o.z - start.z) / J.speed, lead = (o.v || 0) * t0; to.set(o.x + Math.cos(o.h) * lead - start.x, o.y + .6 - start.y, o.z + Math.sin(o.h) * lead - start.z); const L = to.length(); if (L < 4 || L > range) continue; const k = to.dot(d) / L; if (k > best) { best = k; lock = o; pick.copy(to).divideScalar(L); } } if (lock) d.copy(pick); this.lock = lock;
-    return { start, d, lock, range };
+    return { start, d, range: J.speed * J.life };
   }
   blast() {
     const J = HEROES.jet, { start, d } = this.aim();
@@ -165,12 +163,11 @@ export class Heroes {
   // the aim marker follows the shot's path to the first thing it would hit
   marker(show) {
     const M = this.reticle; M.visible = show; if (!show) return;
-    const { start, d, lock, range } = this.aim(); let at = null;
-    if (lock) at = new THREE.Vector3(lock.x, lock.y + 1, lock.z);
-    else { const p = start.clone(), q = { x: 0, y: 0, z: 0 }; for (let u = 3; u <= range && !at; u += 3) { p.copy(start).addScaledVector(d, u); const fl = floorAt(p.x, p.z, p.y + .3); if (p.y <= fl + .05) at = p.clone().setY(fl + .1); else { q.x = p.x; q.y = p.y; q.z = p.z; if (collide(q, .25) > .01) at = p.clone(); } } }
+    const { start, d, range } = this.aim(), near = this.traffic.v.filter(o => !o.dead && Math.hypot(o.x - start.x, o.z - start.z) < range + 10), p = start.clone(), q = { x: 0, y: 0, z: 0 }; let at = null, car = false;
+    for (let u = 2; u <= range && !at; u += 2) { p.copy(start).addScaledVector(d, u); const fl = floorAt(p.x, p.z, p.y + .3); if (p.y <= fl + .05) { at = p.clone().setY(fl + .1); break; } q.x = p.x; q.y = p.y; q.z = p.z; if (collide(q, .25) > .01) { at = p.clone(); break; } for (const o of near) if (Math.abs(o.y + 1 - p.y) < 2.4 && Math.hypot(o.x - p.x, o.z - p.z) < o.len / 2 + .9) { at = p.clone(); car = true; break; } }
     const far = !at; if (far) at = start.clone().addScaledVector(d, range);
-    const D = at.distanceTo(this.cam.position); M.position.copy(at); M.quaternion.copy(this.cam.quaternion); M.scale.setScalar(Math.max(.4, D * .026) * (lock ? .8 + Math.sin(performance.now() * .015) * .12 : 1));
-    this.aimMat.color.set(lock ? '#ff3b30' : HEROES.jet.glow); this.aimMat.opacity = far ? .45 : .9;
+    const D = at.distanceTo(this.cam.position); M.position.copy(at); M.quaternion.copy(this.cam.quaternion); M.scale.setScalar(Math.max(.4, D * .026));
+    this.aimMat.color.set(car ? '#ff3b30' : HEROES.jet.glow); this.aimMat.opacity = far ? .45 : .9; // red means the shot will hit a vehicle
   }
 
   // ---- every frame ----
