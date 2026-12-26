@@ -1,13 +1,21 @@
 // Games shown under Other → Games. Each game loads only when it's opened.
 // controls: "dpad" (4 arrows), "leftright" (2 arrows) or null (tap/click game).
 import { lazy } from "react";
-import { Grid3x3, Brain, Hand, Worm, Ghost, Square } from "lucide-react";
+import { Grid3x3, Brain, Hand, Worm, Ghost, Square, Bike } from "lucide-react";
 
-export const GAME_CATEGORIES = ["All", "Arcade", "Puzzle", "Classic"];
+export const GAME_CATEGORIES = ["All", "3D", "Arcade", "Puzzle", "Classic"];
 // Bangla display labels for the categories (the English values are used for filtering).
-export const GAME_CATEGORIES_BN = { All: "সব", Arcade: "আর্কেড", Puzzle: "পাজল", Classic: "ক্লাসিক" };
+export const GAME_CATEGORIES_BN = { All: "সব", "3D": "থ্রিডি", Arcade: "আর্কেড", Puzzle: "পাজল", Classic: "ক্লাসিক" };
 
 export const games = [
+  {
+    id: "dhaka-ride", title: "Dhaka Ride", titleBn: "ঢাকা রাইড", category: "3D", icon: Bike, color: "var(--tx-amber)", wide: true,
+    desc: "Ride across all of Dhaka District in 3D: bicycle, motorbike, helicopter or metro, with 58 missions.",
+    descBn: "থ্রিডিতে পুরো ঢাকা জেলা ঘুরে বেড়ান: সাইকেল, মোটরবাইক, হেলিকপ্টার বা মেট্রোয়, সঙ্গে ৫৮টি মিশন।",
+    howTo: ["W A S D or arrow keys to ride, Shift to go faster", "V changes the ride: bicycle, motorbike, helicopter, or a hero: Titan and Jet Suit", "E gets off to walk, back on, or into a metro station", "As a hero, G uses your power: Titan smashes (F leaps), Jet Suit fires a blast", "Space / X: helicopter up / down; Space jumps on foot", "1–4 start a nearby mission, J lists all missions", "H for the bell or horn, C changes the camera", "Drag or click the small map to look around or jump"],
+    howToBn: ["চালাতে W A S D বা অ্যারো কী, দ্রুত যেতে Shift", "V দিয়ে বাহন বদলান: সাইকেল, মোটরবাইক, হেলিকপ্টার, বা হিরো: টাইটান ও জেট স্যুট", "E দিয়ে নেমে হাঁটুন, আবার উঠুন বা মেট্রো স্টেশনে ঢুকুন", "হিরো হলে G-তে শক্তি: টাইটান মাটিতে আঘাত করে (F-এ বড় লাফ), জেট স্যুট ব্লাস্ট ছোড়ে", "Space / X: হেলিকপ্টার ওপরে / নিচে; হাঁটার সময় Space-এ লাফ", "১–৪ দিয়ে কাছের মিশন শুরু, J-তে সব মিশন", "H-এ বেল বা হর্ন, C-তে ক্যামেরা বদল", "ছোট ম্যাপ টেনে চারপাশ দেখুন বা ক্লিক করে সেখানে যান"],
+    controls: null, Component: lazy(() => import("../components/games/DhakaRide")),
+  },
   {
     id: "snake", title: "Snake", category: "Arcade", icon: Worm, color: "var(--tx-teal)",
     desc: "Eat, grow, and don't bite your own tail.",

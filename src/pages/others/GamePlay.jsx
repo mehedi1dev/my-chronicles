@@ -74,7 +74,7 @@ export default function GamePlay() {
                 >
                   {/* key: fresh game state when switching between games */}
                   <div key={game.id} className="flex justify-center">
-                    <div className="w-full max-w-xl [&_canvas]:h-auto [&_canvas]:max-w-full">
+                    <div className={game.wide ? "w-full" : "w-full max-w-xl [&_canvas]:h-auto [&_canvas]:max-w-full"}>
                       <game.Component />
                     </div>
                   </div>

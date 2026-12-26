@@ -25,3 +25,6 @@ dist-ssr
 
 # build-time pre-render bundle (deleted after build)
 dist-ssr
+
+# Dhaka Ride map source data (2.7 GB): kept locally to rebuild the map, never committed
+game-src/dhaka-ride/osm-data/

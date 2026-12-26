@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../game-src";
+@source not "../public/games";
 
 /* Bangla: Noto Sans Bengali (variable, all weights in one file, SIL OFL), self-hosted
    so Bangla pages can preload it. unicode-range = only downloaded when Bangla text appears. */

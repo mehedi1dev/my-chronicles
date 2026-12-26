@@ -42,4 +42,6 @@ function homeSummary() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), homeSummary()],
+  // The game copy and its 2.7 GB map source are plain files: don't watch them
+  server: { watch: { ignored: ['**/game-src/**', '**/public/games/**'] } },
 })
