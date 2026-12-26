@@ -30,6 +30,8 @@ export const RIDES = {
   heli: { n: 'Helicopter', top: 40, boost: 72, climb: 9, turn: 1.15, eye: [-.75, 2, -.16], chase: [13, 4.6], radius: 2.3, ceiling: 700 },
   moto: { n: 'Motorbike', top: 22, boost: 33, acc: 6.5, brake: 12, drag: .0012, roll: .35, coast: .5, base: 1.35, steer: .5, grip: 8.5, eye: [.42, 1.5, -.2], chase: [5.2, 2.2], radius: .5 },
   // heroes ride on the walker (Titan) and the helicopter's flight (Jet Suit); same meanings as above
+  car: { n: 'Car', top: 17, boost: 30, acc: 5, brake: 11, drag: .0011, roll: .25, coast: .5, base: 2.55, steer: .6, grip: 9, eye: [.12, 1.2, -.08, .37], chase: [6.8, 2.6], radius: .95 }, // eye[3]: the driver sits to the right
+  plane: { n: 'Jet plane', top: 60, boost: 95, acc: 10, stall: 18, climb: 20, turn: .8, eye: [-1.8, 2.14, -.05], chase: [17, 5.8], radius: 2.2, ceiling: 1200 }, // stall: below this speed (m/s) it cannot climb
   titan: { n: 'Titan', top: 4.4, boost: 12, turn: 2.1, eye: [-.2, 4.25, -.1], chase: [8.5, 5.4], radius: .75, jump: 12, leap: 36, fly: 38, fall: [18, 21] },
   jet: { n: 'Jet Suit', top: 34, boost: 85, climb: 16, turn: 1.9, eye: [-.25, 1.62, -.1], chase: [6, 2.1], radius: .6, ceiling: 900 },
 };
@@ -37,7 +39,7 @@ export const RIDES = {
 export const HEROES = {
   throwUp: 9,
   titan: { scale: 2.6, skin: '#5d8c3a', shorts: '#3a3346', smash: 16, cool: .8 },
-  jet: { armour: '#5a6573', trim: '#2c323a', glow: '#5ee7ff', blast: 11, speed: 150, life: 2, cool: .3 },
+  jet: { armour: '#b3141c', trim: '#e3a62b', glow: '#7beeff', lift: 8, blast: 11, speed: 150, life: 2, cool: .3 },
 };
 // Motorbike mirrors: every = redraw every n frames (0 = off, faster) · width: picture size
 export const MIRROR = { every: { low: 4, medium: 2, high: 2 }, width: { low: 384, medium: 640, high: 896 } };

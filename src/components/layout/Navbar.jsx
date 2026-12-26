@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu, X, ChevronDown, Home, GraduationCap, Briefcase, Bus,
-  Star, LayoutGrid, BookOpen,
+  Star, LayoutGrid, BookOpen, Gamepad2,
 } from "lucide-react";
 import ThemeToggle from "../ui/ThemeToggle";
 import LangToggle from "../ui/LangToggle";
@@ -22,7 +22,9 @@ const NAV = [
       { label: "Our Prophet ﷺ", labelBn: "আমাদের নবী ﷺ", path: "/faith/prophet", icon: BookOpen, color: "var(--tx-teal)" },
     ],
   },
-  { label: "Extras", labelBn: "এক্সট্রা", path: "/extras", icon: LayoutGrid, color: "var(--tx-violet)" },
+  { label: "Games", labelBn: "গেমস", path: "/extras/games", icon: Gamepad2, color: "var(--tx-teal)" },
+  // Games lives under /extras, so Extras should not light up on a games page
+  { label: "Extras", labelBn: "এক্সট্রা", path: "/extras", not: "/extras/games", icon: LayoutGrid, color: "var(--tx-violet)" },
 ];
 
 function NavLabel({ label, Icon, isActive, color }) {
@@ -51,6 +53,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const { pathname } = useLocation();
+  const on = (item, isActive) => isActive && !(item.not && pathname.startsWith(item.not));
 
   // Close the submenu after navigating
   useEffect(() => setDropdown(false), [pathname]);
@@ -135,13 +138,13 @@ export default function Navbar() {
                 to={item.path}
                 className={({ isActive }) =>
                   `group relative rounded-full px-3.5 py-2 text-sm transition-opacity hover:opacity-100 ${
-                    isActive ? "opacity-100" : "opacity-70"
+                    on(item, isActive) ? "opacity-100" : "opacity-70"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <span className="relative">
-                    <NavLabel label={t.tr(item, "label")} Icon={item.icon} isActive={isActive} color={item.color} />
+                    <NavLabel label={t.tr(item, "label")} Icon={item.icon} isActive={on(item, isActive)} color={item.color} />
                   </span>
                 )}
               </NavLink>
@@ -190,10 +193,10 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm hover:bg-current/5 ${
-                      isActive ? "font-bold opacity-100" : "opacity-80"
+                      on(item, isActive) ? "font-bold opacity-100" : "opacity-80"
                     }`
                   }
-                  style={({ isActive }) => ({ color: isActive ? "var(--color-amber)" : undefined })}
+                  style={({ isActive }) => ({ color: on(item, isActive) ? "var(--color-amber)" : undefined })}
                 >
                   <item.icon size={14} style={{ color: item.color }} />
                   {t.tr(item, "label")}

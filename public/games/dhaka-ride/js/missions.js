@@ -11,7 +11,7 @@ const $ = id => document.getElementById(id), R = Math.random, any = l => l[Math.
 const cap = t => t[0].toUpperCase() + t.slice(1), ICON = { 'Catch the thief': 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4', 'Save someone': 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z', Traffic: 'M9 3h6v18H9zM12 7v.01M12 12v.01M12 17v.01', Deliveries: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9', Neighbourhood: 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6', Races: 'M6 21V4M6 5h12v8H6M12 5v8M6 9h12', 'See Dhaka': 'M4 20h16M6 20V11M10 20V11M14 20V11M18 20V11M3 11h18L12 4z', Helicopter: 'M4 6h16M12 6v3M6 15a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6zM9 19h11M6 13H2' };
 class Fail { constructor(t) { this.t = t; } }
 // typical speed (m/s), distance factor, and how close counts as "there"
-const PACE = { moto: 9, cycle: 4.6, walk: 3, heli: 24 }, FAR = { moto: 1, cycle: .65, walk: .28, heli: 1 }, NEAR = { moto: 7, cycle: 5.5, walk: 3.2, heli: 40 }, RUN = { moto: 10, cycle: 5.2, walk: 3.7, heli: 10 };
+const PACE = { moto: 9, cycle: 4.6, walk: 3, heli: 24 }, FAR = { moto: 1, cycle: .65, walk: .28, heli: 1 }, NEAR = { moto: 7, car: 7.5, cycle: 5.5, walk: 3.2, heli: 40, plane: 40 }, RUN = { moto: 10, car: 10, cycle: 5.2, walk: 3.7, heli: 10, plane: 10 };
 
 // ---- finding the way on the real roads ----
 const okE = e => !e.foot && e.cls !== 14;
@@ -158,7 +158,7 @@ export class Missions {
   pick(i) { const d = !this.run && !$('near').hidden && this.nl?.[i]; if (d) this.start(d.id); }
   no() { if (!this.run) this.suggest(); }
   bell() { if (this.run) this.run.whistles++; }
-  start(id) { const G = this.G, d = LIST.find(q => q.id === id), b = G.bike; G.openList(false); if (!d) return; this.end(null); if (b.air && !(d.ride === 'heli' || !d.ride && d.not !== 'heli')) return G.toast('Land first to start this one'); let k = d.ride || (d.not === b.kind ? 'moto' : b.kind); if (k !== b.kind) { const roof = b.kind === 'heli' && b.p.y > .5; G.setKind(k); if (roof || k === 'heli') b.place(b.p.x, b.p.z, b.h); }
+  start(id) { const G = this.G, d = LIST.find(q => q.id === id), b = G.bike; G.openList(false); if (!d) return; this.end(null); if (b.air && !(d.ride === 'heli' || !d.ride && d.not !== 'heli')) return G.toast('Land first to start this one'); let k = d.ride || (d.not === b.kind || b.kind === 'plane' ? 'moto' : b.kind); // jobs on the street are not done in a jet if (k !== b.kind) { const roof = b.kind === 'heli' && b.p.y > .5; G.setKind(k); if (roof || k === 'heli') b.place(b.p.x, b.p.z, b.h); }
     const m = this.run = new Run(G, d); this.gen = d.run(m); m.jump = (x, z, n) => this.jump(x, z, n); $('task').hidden = false; $('near').hidden = true; document.body.dataset.task = 1; $('tk-n').textContent = d.n; m.say('Get ready'); m.dt = 0; }
   * jump(x, z, n) { let w = true; this.G.travel(x, z, undefined, 0, n, undefined, null, true).finally(() => w = false); while (w) yield; }
   jumped() { if (this.run) this.end(null, 'Mission stopped: you jumped away'); }
