@@ -89,6 +89,7 @@ body.flash::after{content:"";position:fixed;inset:0;background:#fff;z-index:9;op
 #touch .sB{display:block!important;right:calc(var(--R) + 94px)!important;bottom:calc(var(--B) + 8px)!important}
 #touch .sC{display:block!important;right:calc(var(--R) + 8px)!important;bottom:calc(var(--B) + 96px)!important}
 #touch .sD{display:block!important;right:calc(var(--R) + 96px)!important;bottom:calc(var(--B) + 88px)!important}
+#touch .sE{display:block!important;right:calc(var(--R) + 8px)!important;bottom:calc(var(--B) + 176px)!important}#t-halt{--bc:#fff}
 #t-go{--bc:var(--amber)}#t-stop{--bc:rgba(255,255,255,.4)}#t-jump{--bc:var(--amber)}#t-leap{--bc:var(--violet)}#t-fast{--bc:var(--teal)}#t-fast[aria-pressed=true]{background:var(--teal)!important;color:var(--ink)!important}
 [data-hero=titan] #t-pow{--bc:#8fd16a}[data-hero=jet] #t-pow{--bc:#ff6a5c}
 #tools #b-ride{background:var(--amber);color:var(--ink)}#tools #b-ride:hover{background:#f5b06a}
