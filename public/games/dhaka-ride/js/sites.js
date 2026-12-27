@@ -73,7 +73,7 @@ function solid(k, P, h) { for (let i = 0; i < P.length; i++) { const a = P[i], b
 function sign(k, lines, w, h, x, y, z, nx, nz, bg) {
   const t = canvasTex(1024, Math.max(64, Math.round(1024 * h / w)), (g, W, H) => { if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W, H); } g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach(([s, f, c], i) => { g.fillStyle = c; g.font = f; g.fillText(s, W / 2, H * (i + .55) / lines.length, W * .96); }); }, true, false);
   const m = new THREE.MeshStandardMaterial({ map: t, alphaTest: bg ? 0 : .45, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .12, roughness: .6, side: THREE.DoubleSide });
-  m.userData = { glow: .85, day: .12 }; NIGHT.push(m);
+  m.userData = { glow: .85, day: .12, own: 1 }; NIGHT.push(m);
   const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x + nx * .4, y, z + nz * .4); o.rotation.y = Math.atan2(nx, nz); k.add(o); o.castShadow = false; return o;
 }
 const F = (px, w = 800) => `${w} ${px}px "Anek Bangla","Baloo Da 2",sans-serif`;
@@ -120,7 +120,10 @@ function sena(k) {
 // ---- graveyards: real outline, boundary wall, gate, mosque, thousands of graves under trees ----
 const BANANI = [[-65, 59], [-103, 88], [-116, 145], [-230, 124], [-317, 112], [-307, 3], [-249, 11], [-248, -3], [-137, -1], [-59, 13], [-33, 18], [-15, 13], [-21, -43], [-21, -47], [66, -88], [193, -88], [193, -53], [203, -53], [203, -51], [203, -39], [193, -41], [182, -41], [173, -38], [162, -32], [153, -23], [59, -26], [0, 21]];
 const AZIMPUR = [[102, 233], [160, 237], [147, 67], [94, 72], [92, 13], [90, -51], [81, -258], [65, -261], [65, -344], [6, -340], [-11, -335], [-68, -296], [-160, -232], [-101, -194], [-95, -187], [-50, -102], [-44, -55], [-57, 17], [-65, 66], [-67, 105], [-67, 118], [-66, 125], [-63, 135], [-61, 140], [-45, 176], [-33, 211], [-26, 237], [21, 235], [53, 235]];
-const GRAVE_GEO = { box: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), mound: new THREE.CylinderGeometry(.5, .5, 1, 3, 1, false, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2) };
+const GRAVE = (() => { const g = new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > .9) p.setXYZ(i, p.getX(i) * .84, 1, p.getZ(i) * .96); g.computeVertexNormals(); return g; })();
+// where the line z = const crosses an outline: [[x0, x1], ...] inside it
+const spans = (P, z) => { const xs = []; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z)) xs.push(xi + (z - zi) * (xj - xi) / (zj - zi)); } xs.sort((a, b) => a - b); const o = []; for (let i = 0; i + 1 < xs.length; i += 2) o.push([xs[i], xs[i + 1]]); return o; };
+const cut = (A, B) => { const o = []; for (const [a0, a1] of A) for (const [b0, b1] of B) { const x0 = Math.max(a0, b0), x1 = Math.min(a1, b1); if (x1 > x0) o.push([x0, x1]); } return o; };
 const graveMat = new THREE.MeshLambertMaterial({ color: '#ffffff' });
 // where the gate is: the point of the outline nearest the road, with the wall direction and the outward normal
 const gateOf = (P, road) => { const g = near(P, ...road), a = P[g.i], b = P[(g.i + 1) % P.length], [tx, tz] = unit(b[0] - a[0], b[1] - a[1]); let nx = -tz, nz = tx; if ((road[0] - g.x) * nx + (road[1] - g.z) * nz < 0) nx = -nx, nz = -nz; return { x: g.x, z: g.z, i: g.i, tx, tz, nx, nz }; };
@@ -137,22 +140,31 @@ function graveyard(k, P, road, en, bn, seed) {
   sign(k, [[bn, F(100), '#1d5e3b']], 8.6, 1.5, G.x - G.nx * .3, 5.8, G.z - G.nz * .3, -G.nx, -G.nz, '#f7f4ea');
   // mosque inside the gate
   if (inside(P, ...M)) { const m = new Shift(S, M[0], M[1]); m.box(0, 0, 0, 18, .6, 14, '#cfc9bb').box(0, .6, 0, 16, 6.4, 12, '#f3f0e8').box(0, 7, 0, 16.6, .6, 12.6, '#2f7a52'); arch(S, M[0] + 8, .6, M[1], 1, 0, 2.6, 4.2, '#2b2a28', .5); for (const z of [-3.5, 3.5]) arch(S, M[0] + 8, .6, M[1] + z, 1, 0, 1.8, 3.4, '#2b2a28', .5); dome(m, 0, 7.6, 0, 4, '#f3f0e8'); minaret(new Shift(S, M[0] + 7, M[1] - 7), 0, 0, 15, .8, '#f3f0e8', '#2f7a52'); k.solid(16, 12, 7, M[0], M[1]); }
-  // graves: rows running north to south, paths every few dozen metres, a clear lane from the gate to the mosque
-  const xs = P.map(p => p[0]), zs = P.map(p => p[1]), L = [[], [], []], cols = [[], [], []], q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), m4 = new THREE.Matrix4();
-  const lane = (x, z) => { const dx = M[0] - G.x, dz = M[1] - G.z, l2 = dx * dx + dz * dz, t = Math.max(0, Math.min(1, ((x - G.x) * dx + (z - G.z) * dz) / l2)); return Math.hypot(G.x + dx * t - x, G.z + dz * t - z) < 4.5; };
-  for (let x = Math.min(...xs) + 2; x < Math.max(...xs); x += 1.9) for (let z = Math.min(...zs) + 2; z < Math.max(...zs); z += 3.3) {
-    const X = x + (r() - .5) * .3, Z = z + (r() - .5) * .4;
-    if (r() > .82 || ((x % 38) + 38) % 38 < 3.4 || ((z % 47) + 47) % 47 < 3.6 || !inside(P, X, Z) || near(P, X, Z).d < 3.2 || lane(X, Z) || Math.abs(X - M[0]) < 13 && Math.abs(Z - M[1]) < 11) continue;
-    const t = r(); if (t < .56) { L[0].push([X, Z, .9 + r() * .15, .55 + r() * .25, 2 + r() * .3]); cols[0].push(r() < .7 ? '#7d5f43' : '#5f7a3a'); } else { L[1].push([X, Z, .95, .3 + r() * .3, 2.2]); cols[1].push(['#f1efe9', '#e4e0d6', '#d9dcdc', '#c8c3b8', '#efe9dc'][Math.floor(r() * 5)]); if (t > .86) { L[1].push([X, Z - 1, .8, .9 + r() * .4, .14]); cols[1].push(r() < .5 ? '#f4f2ee' : '#3a3a3a'); } }
+  // graves in rows running north to south, found row by row (fast), kept 3 m off the wall, with paths and a lane to the mosque.
+  // They are split into 90 m squares and a square is drawn only within 200 m of the rider.
+  const zs = P.map(p => p[1]), cells = new Map(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), c = new THREE.Color(), WH = ['#f1efe9', '#e4e0d6', '#d9dcdc', '#c8c3b8', '#efe9dc'];
+  const dx = M[0] - G.x, dz = M[1] - G.z, l2 = dx * dx + dz * dz, lane = (x, z) => { const t = Math.max(0, Math.min(1, ((x - G.x) * dx + (z - G.z) * dz) / l2)); return Math.hypot(G.x + dx * t - x, G.z + dz * t - z) < 4.5; };
+  const add = (x, z, sx, sy, sz, col) => { const key = Math.floor(x / 90) + ',' + Math.floor(z / 90); let e = cells.get(key); if (!e) cells.set(key, e = { m: [], c: [] }); e.m.push(m4.compose(ps.set(x, 0, z), q, sc.set(sx, sy, sz)).clone()); e.c.push(col); };
+  for (let z = Math.min(...zs) + 4; z < Math.max(...zs) - 4; z += 3.3) {
+    if (((z % 47) + 47) % 47 < 3.6) continue;
+    let sp = spans(P, z); for (const o of [-3.2, 3.2]) sp = cut(sp, spans(P, z + o));
+    for (const [x0, x1] of sp) for (let x = x0 + 3.2; x < x1 - 3.2; x += 1.9) {
+      const X = x + (r() - .5) * .3, Z = z + (r() - .5) * .4;
+      if (r() > .82 || ((x % 38) + 38) % 38 < 3.4 || lane(X, Z) || Math.abs(X - M[0]) < 13 && Math.abs(Z - M[1]) < 11) continue;
+      const t = r(); if (t < .56) add(X, Z, .9 + r() * .15, .32 + r() * .16, 2 + r() * .3, r() < .7 ? '#7d5f43' : '#5f7a3a');
+      else { add(X, Z, .95, .3 + r() * .3, 2.2, WH[Math.floor(r() * 5)]); if (t > .86) add(X, Z - 1, .8, .9 + r() * .4, .14, r() < .5 ? '#f4f2ee' : '#3a3a3a'); }
+    }
   }
-  [GRAVE_GEO.mound, GRAVE_GEO.box, GRAVE_GEO.box].forEach((geo, j) => { if (!L[j].length) return; const o = new THREE.InstancedMesh(geo, graveMat, L[j].length), c = new THREE.Color(); L[j].forEach(([x, z, sx, sy, sz], i) => { o.setMatrixAt(i, m4.compose(p.set(x, 0, z), q, s.set(sx, sy, sz))); o.setColorAt(i, c.set(cols[j][i])); }); o.computeBoundingSphere(); k.add(o); o.castShadow = j === 2; });
+  const parts = [];
+  for (const [key, e] of cells) { const o = new THREE.InstancedMesh(GRAVE, graveMat, e.m.length); e.m.forEach((m, i) => { o.setMatrixAt(i, m); o.setColorAt(i, c.set(e.c[i])); }); o.computeBoundingSphere(); k.add(o); o.castShadow = false; const [i, j] = key.split(',').map(Number); parts.push([o, i * 90 + 45, j * 90 + 45]); }
+  k.tick = (u, v) => { for (const [o, x, z] of parts) o.visible = Math.hypot(x - u, z - v) < 200; };
   k.night = lights;
 }
 // trees for the tree system: [x, z, size]
 function graveTrees(P, road, seed, per) {
   const r = rand(seed + 1), G = gateOf(P, road), M = mosqueAt(G), xs = P.map(p => p[0]), zs = P.map(p => p[1]), o = [];
   let A = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; A += a[0] * b[1] - b[0] * a[1]; } const n = Math.abs(A / 2) / per;
-  for (let i = 0; i < n * 8 && o.length < n; i++) { const x = Math.min(...xs) + r() * (Math.max(...xs) - Math.min(...xs)), z = Math.min(...zs) + r() * (Math.max(...zs) - Math.min(...zs)); if (inside(P, x, z) && near(P, x, z).d > 2 && Math.hypot(x - M[0], z - M[1]) > 16 && Math.hypot(x - G.x, z - G.z) > 10) o.push([x, z, .9 + r() * 1.1]); }
+  for (let i = 0; i < n * 8 && o.length < n; i++) { const x = Math.min(...xs) + r() * (Math.max(...xs) - Math.min(...xs)), z = Math.min(...zs) + r() * (Math.max(...zs) - Math.min(...zs)); if (inside(P, x, z) && Math.hypot(x - M[0], z - M[1]) > 16 && Math.hypot(x - G.x, z - G.z) > 10) o.push([x, z, .9 + r() * 1.1]); }
   return o;
 }
 
@@ -219,7 +231,7 @@ function fantasyTrees() { const r = rand(77), o = []; for (let i = 0; i < 400 &&
 export const SITES = [
   { n: 'Bashundhara City', bn: 'বসুন্ধরা সিটি', at: 'Panthapath', x: -704.1, z: 409.5, a: 0, zone: 1, clear: zone(BC, BCT, BCD), view: 22, start: [8, 98, -90], build: bashundhara },
   { n: 'Sena Shopping Complex', bn: 'সেনা শপিং কমপ্লেক্স', at: 'Savar, Nabinagar', x: -13982.9, z: -17506, a: 0, zone: 1, clear: zone(SN), view: 20, start: [-48, 70, -50], build: sena },
-  { n: 'Banani Graveyard', bn: 'বনানী কবরস্থান', at: 'Banani', x: 839.3, z: -5000.9, a: 0, zone: 1, clear: zone(BANANI), start: [186, -27, -90], grove: () => graveTrees(BANANI, [186, -34], 5, 260), build(k) { graveyard(k, BANANI, [186, -34], 'Banani Graveyard', 'বনানী কবরস্থান', 5); } },
-  { n: 'Azimpur Graveyard', bn: 'আজিমপুর কবরস্থান', at: 'Azimpur', x: -1577.4, z: 2875.6, a: 0, zone: 1, clear: zone(AZIMPUR), start: [-58, -12, 0], grove: () => graveTrees(AZIMPUR, [-56, -10], 9, 260), build(k) { graveyard(k, AZIMPUR, [-56, -10], 'Azimpur Graveyard', 'আজিমপুর কবরস্থান', 9); } },
+  { n: 'Banani Graveyard', bn: 'বনানী কবরস্থান', at: 'Banani', x: 839.3, z: -5000.9, a: 0, zone: 1, clear: zone(BANANI), start: [186, -27, -90], grove: () => graveTrees(BANANI, [186, -34], 5, 320), build(k) { graveyard(k, BANANI, [186, -34], 'Banani Graveyard', 'বনানী কবরস্থান', 5); } },
+  { n: 'Azimpur Graveyard', bn: 'আজিমপুর কবরস্থান', at: 'Azimpur', x: -1577.4, z: 2875.6, a: 0, zone: 1, clear: zone(AZIMPUR), start: [-58, -12, 0], grove: () => graveTrees(AZIMPUR, [-56, -10], 9, 320), build(k) { graveyard(k, AZIMPUR, [-56, -10], 'Azimpur Graveyard', 'আজিমপুর কবরস্থান', 9); } },
   { n: 'Fantasy Kingdom', bn: 'ফ্যান্টাসি কিংডম', at: 'Ashulia', x: -10718.8, z: -20037.8, a: 0, zone: 1, clear: zone(FK), view: 18, start: [-95, -110, 90], grove: fantasyTrees, build: fantasy },
 ];

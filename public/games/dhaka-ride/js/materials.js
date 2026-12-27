@@ -58,6 +58,8 @@ export const signUV = i => { const x = (i % 4) / 4, y = 1 - ((i >> 2) + 1) / 16;
 const leaf = canvasTex(256, 256, (g, W) => { const r = rng(3); g.clearRect(0, 0, W, W); for (let i = 0; i < 230; i++) { const a = r() * 6.3, d = Math.sqrt(r()) * 104, x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d, l = 78 + r() * 70 + (128 - y) * .16; g.fillStyle = `rgb(${l * .72 | 0},${l | 0},${l * .34 | 0})`; g.save(); g.translate(x, y); g.rotate(r() * 6.3); g.beginPath(); g.ellipse(0, 0, 13 + r() * 5, 5 + r() * 2, 0, 0, 7); g.fill(); g.restore(); } }, true, false);
 const sway = s => { s.uniforms.uT = U.time; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat sw=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2;transformed.x+=sin(uT*1.1+sw+position.y)*.022*position.y;transformed.z+=cos(uT*.9+sw)*.016*position.y;\n#endif'); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;'); };
 mats.leaf = new THREE.MeshLambertMaterial({ map: leaf, alphaTest: .35, side: THREE.DoubleSide, vertexColors: true }); mats.leaf.onBeforeCompile = sway; mats.leaf.alphaToCoverage = true;
+// solid tree crowns: no see-through leaf cards, so phones draw each pixel once
+mats.crown = new THREE.MeshLambertMaterial({ vertexColors: true }); mats.crown.onBeforeCompile = sway;
 mats.trunk = new THREE.MeshLambertMaterial({ vertexColors: true });
 
 // ---- buildings ----

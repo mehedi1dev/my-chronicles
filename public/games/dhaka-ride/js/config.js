@@ -5,7 +5,7 @@
 
 // view: draw distance (m) · det: signs, balconies, wires · trees: full trees · sh: shadow map · shR: shadow radius · dpr: sharpness · tr: traffic · fog: haze
 export const QUALITY = {
-  low: { view: 750, det: 170, trees: 90, sh: 1024, shR: 90, dpr: 1, tr: .4, fog: .0019 },
+  low: { view: 750, det: 170, trees: 90, sh: 0, shR: 90, dpr: 1, tr: .4, fog: .0019 },
   medium: { view: 1100, det: 260, trees: 150, sh: 2048, shR: 130, dpr: 1.25, tr: .75, fog: .0013 },
   high: { view: 1600, det: 380, trees: 190, sh: 4096, shR: 130, dpr: 2, tr: 1, fog: .0009 },
 };
@@ -21,8 +21,8 @@ export const COLORS = {
   ground: '#a89a80', road: '#726f68', lane: '#8b8374', deck: '#6c6964', walk: '#b9ac98', grass: '#5d6f2f', pitch: '#8a7f4c', sand: '#cdbb94', water: '#2c3a2c', concrete: '#a8a298',
   vehicles: { rickshaw: ['#1b8fa8', '#d42a5b', '#2f9e5b', '#e07b1f', '#6a3fa0', '#c21f2e', '#2459a8'], car: ['#e8e8e6', '#c9ccce', '#2b2d31', '#7d8387', '#7a1c22', '#203a5c', '#d9d2c0', '#e8e8e6'], bus: ['#b0232a', '#1f5fa8', '#1d7f57', '#d9d6cb', '#6b2d7d', '#c96a1c'], moto: ['#b3202a', '#22242a', '#1f4f9c', '#22242a'], man: ['#dcd8cc', '#6c8fb3', '#a8463a', '#48705a', '#d6b052', '#4b4f63', '#9fb8c6', '#e9e6de'], woman: ['#c23a63', '#2c8a86', '#d98a2b', '#6b3f94', '#b5272d', '#3c6e47', '#1d1d24'], cng: ['#ffffff'] },
 };
-/* Phones: same look as the desktop level, tuned for small screens (fewer pixels, smaller shadow map, a little more haze). */
-export const PHONE = { high: { view: 1250, trees: 170, sh: 2048, dpr: 1.5, fog: .0011 }, medium: { view: 950, trees: 140, sh: 1024, dpr: 1.25, fog: .0015 } };
+/* Phones and small laptops (4 GB memory or less): same models, fewer pixels, shadows only close by on High and none on Medium or Low, a little more haze. sh: 0 means no shadows. */
+export const PHONE = { high: { view: 1250, trees: 160, sh: 1024, shR: 70, dpr: 1.5, fog: .0011, tr: .65 }, medium: { view: 950, trees: 130, sh: 0, dpr: 1.25, fog: .0015, tr: .5 } };
 export const TRAFFIC = { vehicles: 190, people: 130 }; // at High quality in the densest areas
 
 // How the two rides handle. top/boost: m/s · acc: pull · brake · drag · wheelbase · lean · eye: rider camera (back, height, tilt) · chase: camera distance, height

@@ -5,11 +5,22 @@ import { useT } from "../../i18n";
 // Dhaka Ride is a separate static 3D game (three.js) served from /games/dhaka-ride/.
 // It runs in an iframe so its keyboard handling and WebGL stay isolated from the site.
 const SRC = "/games/dhaka-ride/index.html";
+// Phones and small-memory computers get the game in its own tab: the site page then does not share its memory.
+const ownTab = () => typeof window !== "undefined" && (window.matchMedia?.("(pointer: coarse)").matches || (navigator.deviceMemory || 8) <= 4);
 
 export default function DhakaRide() {
   const t = useT();
   const frame = useRef(null);
   const [started, setStarted] = useState(false);
+  const start = () => {
+    if (ownTab()) {
+      const w = window.open(SRC, "_blank");
+      if (w) w.opener = null;
+      else window.location.href = SRC;
+      return;
+    }
+    setStarted(true);
+  };
 
   const fullscreen = () => {
     const el = frame.current;
@@ -35,7 +46,7 @@ export default function DhakaRide() {
           // The game is ~40 MB of map data, so it only loads once someone chooses to play
           <button
             type="button"
-            onClick={() => setStarted(true)}
+            onClick={start}
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-amber)_28%,transparent),transparent_70%)] text-white"
           >
             <span className="flex items-center gap-2 rounded-full bg-[var(--color-amber)] px-6 py-3 font-display text-base font-semibold text-[var(--color-ink)] shadow-lg transition-transform hover:scale-105">
@@ -51,7 +62,7 @@ export default function DhakaRide() {
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
         <button
           type="button"
-          onClick={() => (started ? fullscreen() : setStarted(true))}
+          onClick={() => (started ? fullscreen() : start())}
           className="flex items-center gap-1.5 rounded-full border border-current/15 px-3.5 py-1.5 transition-colors hover:bg-current/10"
         >
           <Maximize2 size={14} /> {t("Full screen", "ফুল স্ক্রিন")}
