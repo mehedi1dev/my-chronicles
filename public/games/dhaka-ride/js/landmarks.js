@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Builder, canvasTex } from './core.js';
 import { mats } from './materials.js';
 import { soudho } from './soudho.js';
+import { SITES } from './sites.js';
 import { poly, offsets, along, surfaceAt, nearestEdge } from './world.js';
 
 const WHITE = '#e9e6dc', BRICK = '#8b5e4c', RED = '#c01c24', DARK = '#1b1a1c', STONE = '#b9b3a4', PINK = '#c9727a';
@@ -51,13 +52,14 @@ export const LANDMARKS = [
   { n: 'Jahangirnagar University Shaheed Minar', bn: 'জাবি শহীদ মিনার', at: 'Ashulia', x: -13165, z: -13826, a: 0, clear: 30, start: [44, 0, 180], build(k) { const { B } = k; B.tube([0, 0, 0], [0, .5, 0], 21, 21, BRICK, 32).tube([0, .5, 0], [0, 1, 0], 15, 15, '#926552', 32).tube([0, 1, 0], [0, 1.5, 0], 9, 9, '#926552', 32); for (let i = 0; i < 3; i++) { const a = i * 2.094, c = Math.cos(a), s = Math.sin(a); B.quad([c * 6, 1.5, s * 6], [c * .8 - s * .7, 1.5, s * .8 + c * .7], [c * .6 - s * .2, 21.6, s * .6 + c * .2], [c * 1.6, 21.6, s * 1.6], '#935343').quad([c * .8 + s * .7, 1.5, s * .8 - c * .7], [c * 6, 1.5, s * 6], [c * 1.6, 21.6, s * 1.6], [c * .6 + s * .2, 21.6, s * .6 - c * .2], '#874b3c').quad([c * .8 - s * .7, 1.5, s * .8 + c * .7], [c * .8 + s * .7, 1.5, s * .8 - c * .7], [c * .6 + s * .2, 21.6, s * .6 - c * .2], [c * .6 - s * .2, 21.6, s * .6 + c * .2], '#784135'); } k.solid(9, 9, 20); } },
   { n: 'Armenian Church', bn: 'আর্মেনিয়ান চার্চ', at: 'Armanitola', x: 468, z: 4710, a: 180, clear: 20, start: [34, 0, 0], build(k) { const { S } = k, c = '#e7dfc4'; S.box(-3, 0, 0, 24, 7, 11, c).box(-3, 7, 0, 24.8, .5, 11.8, WHITE); arches(S, 9, 5.5, -15, 5.5, .6, 7, 1.7, 4.4, '#4a3b30'); arches(S, -15, -5.5, 9, -5.5, .6, 7, 1.7, 4.4, '#4a3b30'); S.box(11, 0, 0, 5, 12, 5, c).box(11, 12, 0, 5.6, .5, 5.6, WHITE).tube([11, 12.5, 0], [11, 19, 0], 2.7, .1, '#9a968c', 4).box(11, 19, 0, .12, 1.4, .12, '#d9b13b').box(11, 19.7, 0, .12, .12, .8, '#d9b13b'); arch(S, 13.5, .3, 0, 1, 0, 2, 4, '#3a2a22'); arch(S, 13.5, 8, 0, 1, 0, 1.6, 2.8, '#3a2a22'); k.solid(29, 11, 9, -1, 0); } },
 ];
-for (const l of LANDMARKS) { l.a *= Math.PI / 180; if (l.rect) l.clear = 1e-9 + 0; }
+LANDMARKS.push(...SITES); for (const l of LANDMARKS) { l.a *= Math.PI / 180; if (l.rect) l.clear = 1e-9 + 0; }
+export { dome, minaret, arch, arches, tri, Shift };
 const local = (l, x, z) => { const c = Math.cos(l.a), s = Math.sin(l.a), dx = x - l.x, dz = z - l.z; return [dx * c + dz * s, -dx * s + dz * c]; }, near = (l, x, z) => Math.abs(x - l.x) < 450 && Math.abs(z - l.z) < 450;
 // paving that lies above the ground at a monument
 export const ground = (x, z) => { for (const l of LANDMARKS) if (l.level && l.g && near(l, x, z)) return l.level(...local(l, x, z)); return 0; };
 // extra trees that belong to a monument, as [x, z, kind, size]
 export const groves = () => LANDMARKS.filter(l => l.grove).flatMap(l => { const c = Math.cos(l.a), s = Math.sin(l.a); return l.grove().map(([u, v, k]) => [l.x + u * c - v * s, l.z + u * s + v * c, 0, k]); });
-export const cleared = (x, z, pad = 0) => LANDMARKS.some(l => l.level ? near(l, x, z) && l.clear(...local(l, x, z), pad) : l.rect ? x > l.rect[0] - pad && z > l.rect[1] - pad && x < l.rect[2] + pad && z < l.rect[3] + pad : Math.abs(x - l.x) < l.clear + pad && Math.abs(z - l.z) < l.clear + pad);
+export const cleared = (x, z, pad = 0) => LANDMARKS.some(l => l.level || l.zone ? near(l, x, z) && l.clear(...local(l, x, z), pad) : l.rect ? x > l.rect[0] - pad && z > l.rect[1] - pad && x < l.rect[2] + pad && z < l.rect[3] + pad : Math.abs(x - l.x) < l.clear + pad && Math.abs(z - l.z) < l.clear + pad);
 // open sight line from the start point to the monument: no trees here
 export const sight = (x, z) => LANDMARKS.some(l => { if (!l.view) return false; const [a, b] = viewOf(l), d = Math.hypot(l.x - a, l.z - b), u = ((x - a) * (l.x - a) + (z - b) * (l.z - b)) / d, v = Math.abs((x - a) * (l.z - b) - (z - b) * (l.x - a)) / d; return u > -20 && u < d && v < l.view; });
 // moves everything drawn through it

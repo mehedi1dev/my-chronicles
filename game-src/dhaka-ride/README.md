@@ -38,6 +38,7 @@ The small map always has north at the top. Drag it to look around, use its butto
 | Wall, road, water, ground and leaf textures and shaders | `game/js/materials.js` |
 | Monuments, metro line and station halls | `game/js/landmarks.js` (one entry each) |
 | National Martyrs' Memorial (Sriti Soudho) | `game/js/soudho.js` |
+| Shopping malls, graveyards and Fantasy Kingdom on their real map outlines | `game/js/sites.js` |
 | Metro entrances, platforms, train interior, riding | `game/js/metro.js` |
 | Rickshaws, CNGs, buses, cars, people | `game/js/traffic.js` (`M`) |
 | Bicycle and motorbike shapes | `game/js/bike.js` (`Bike`, `moto`) |

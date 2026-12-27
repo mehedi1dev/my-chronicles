@@ -80,6 +80,8 @@ body.flash::after{content:"";position:fixed;inset:0;background:#fff;z-index:9;op
 @media(pointer:coarse){
 :root{--R:max(18px,env(safe-area-inset-right));--B:max(26px,env(safe-area-inset-bottom))}
 #stick{width:144px!important;height:144px!important;border-radius:50%!important;left:max(20px,env(safe-area-inset-left))!important;bottom:var(--B)!important;background:radial-gradient(circle,rgba(11,15,25,.12) 0 34%,rgba(11,15,25,.45) 35%)!important;border:2px solid rgba(255,255,255,.38)!important;box-shadow:inset 0 0 0 12px rgba(255,255,255,.04)}
+#tzone{display:none}[data-mode=ride] #tzone{display:block;position:absolute;left:0;bottom:0;width:50vw;top:42vh;pointer-events:auto;touch-action:none;z-index:1}
+#stick{opacity:.6;transition:opacity .15s}#stick.on{opacity:1;transition:none}
 #stick::before{content:'';position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(255,255,255,.18)}
 #knob{width:60px!important;height:60px!important;background:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 0 5px var(--amber);transition:transform .05s}
 #touch button{display:none!important;width:64px!important;height:64px!important;font-size:14px;font-weight:700;color:#fff!important;background:rgba(11,15,25,.58)!important;border:2px solid var(--bc,rgba(255,255,255,.35))!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -97,3 +99,21 @@ body[data-hero] #touch #t-pow{background:var(--bc)!important;color:var(--ink)!im
 #act{bottom:calc(var(--B) + 190px)!important}
 }
 @media(max-width:620px){.plate{padding:20px 16px 14px}.pick button{padding:8px 2px 6px}.pick button svg{width:34px;height:34px;padding:7px}.plate h1{font-size:32px}}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 12px;padding:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;position:sticky;top:0;z-index:2}
+.tabs button{transition:background .1s,color .1s;display:grid;justify-items:center;gap:3px;min-height:0;padding:8px 2px 6px;background:none;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--dim)}
+.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tabs button[aria-selected=true]{background:var(--amber);color:var(--ink)}
+.tabs button[data-tab=hero][aria-selected=true]{background:var(--coral)}
+.tabs button[data-tab=place][aria-selected=true]{background:var(--teal)}
+.tabs button[data-tab=set][aria-selected=true]{background:var(--violet)}
+.pane[hidden]{display:none}
+.pane{min-height:150px}
+.pane>h2:first-child,.pane .head{margin-top:0}
+.pane[data-pane=place] #places{max-height:clamp(180px,calc(100vh - 380px),460px)}
+.pane[data-pane=set]{max-height:calc(100vh - 330px);overflow:auto;scrollbar-width:thin}
+.pick.heroes{display:grid;grid-template-columns:1fr 1fr}
+.pick.heroes button{padding:16px 4px 12px}
+.pick.heroes button svg{width:52px;height:52px;padding:11px}
+@media(max-width:620px){.tabs{margin:10px 0}.tabs button{font-size:12px;padding:7px 1px 5px}.pane[data-pane=place] #places{max-height:calc(100vh - 330px)}}
